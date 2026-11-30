@@ -10,11 +10,14 @@ The **Controls** section of the admin panel governs what agents can reach — do
 Every integration (240+) can be tuned per tool:
 
 - Tools are grouped into **read-only** and **write/delete** — so you see at a glance what's harmless and what acts in your systems.
-- Each tool can be **allowed or blocked** individually, and scoped to **everyone or specific groups**.
-- Whole integrations can be moved to a **Restricted** section — usable only on request.
+- Each tool can be allowed or blocked for everyone with its **Allow** and **Restrict** buttons, and overridden for specific teams or people.
+- Each tool group, **Read-only tools** and **Write/delete tools**, has an **Allowed to:** menu that sets all its tools at once: **Everyone**, **No Access**, or the teams you tick under **Restrict to specific groups:**. **Everyone** and **No Access** also remove the group's team and user overrides. Click **Save** to apply your changes.
+- Integrations where you've changed any tool's access from the default are listed first, under **Restricted**. When **Block all integrations by default** is on, that section is called **Allowed**. The rest are under **All Integrations**.
+
+Integrations & Permissions is part of Enterprise plans. **Owners**, **Admins**, and custom roles with **Agent controls** set to **Manage** change it. **Security reviewers**, and custom roles with **Agent controls** set to **View**, can look at it but not change anything. See [Organization roles](/admin/users-and-roles#organization-roles).
 
 <Frame caption="Per-integration, per-tool control: read-only vs. write tools, allowed audiences, restricted integrations.">
-  <img src="/images/admin-integrations-permissions.svg" alt="The Integrations & Permissions page showing an integration's read-only and write tools, each individually allowed or blocked, with the Restricted section above the list of all integrations" />
+  <img src="/images/admin-integrations-permissions.svg" alt="The Integrations & Permissions page showing an integration's read-only and write tools, each individually allowed or restricted, with the Restricted section above the list of all integrations" />
 </Frame>
 
 ### Change the defaults for all integrations
@@ -23,20 +26,39 @@ Click the settings icon next to the **Integrations & Permissions** title to open
 
 | Switch | What it does |
 |---|---|
-| **Block all integrations by default** | When on, every integration is blocked until you explicitly allow it. When off, every integration is allowed until you explicitly restrict it. |
-| **Make blocked integrations invisible to users** | Hides an integration from someone when none of its tools are allowed for them through personal, team, or organization permissions. Admins still see and manage every integration on this page. |
+| **Block all integrations by default** | When on, every integration you haven't set rules for is blocked until you allow it. When off, every integration you haven't set rules for is allowed until you block it. |
+| **Make blocked integrations invisible to users** | Hides an integration from someone when none of its tools are allowed for them through personal, team, or organization permissions. You still see and manage every integration on this page. |
 
-Click **Save changes** to apply them.
+Turning **Block all integrations by default** on or off doesn't change an integration where you already allowed or blocked a tool, or added a team or user override. Every tool there keeps its access, including tools you never changed.
+
+Turning on **Block all integrations by default** can turn off agents that use the tools it blocks. See [What blocking a tool does to agents](#what-blocking-a-tool-does-to-agents). Before you save a change to **Block all integrations by default**, the dialog shows how many agents that run on their own will be turned off. Click **Save changes** to apply your changes.
+
+<Frame caption="Turning on Block all integrations by default: before you save, the dialog shows how many agents the change turns off.">
+  <img src="/images/admin-integrations-settings.png" width="496" alt="The Integrations & Permissions Settings dialog with Block all integrations by default switched on and Make blocked integrations invisible to users off. Under a small preview of the integration list, a warning reads: Saving will turn off 3 agents that run on their own and block tools for 7 agents across 42 integrations. Reset and Save changes are at the bottom." />
+</Frame>
 
 ### What blocking a tool does to agents
 
-Blocking a tool can stop agents that already use it. This happens whether you block a single tool, block it for a team or a user, or turn on **Block all integrations by default**.
+Blocking a tool can stop agents that already use it. Any change that takes a tool away counts:
 
-- Every enabled agent that runs on its own, on a trigger such as a schedule, is turned off if it uses a newly blocked tool. A run in progress stops.
-- The owner of each personal agent that was turned off gets an email listing the agents.
-- Allowing the tool again doesn't turn these agents back on. Their owners turn them back on with the switch next to the agent's triggers.
+- Blocking a single tool.
+- Blocking it for a team or a person.
+- Removing an override that allowed it.
+- Setting a tool group's **Allowed to:** to **No Access** or to specific teams.
+- Turning on **Block all integrations by default**.
 
-Before you save a change to **Block all integrations by default**, the settings show how many agents that run on their own will be turned off. When you block tools one at a time, you don't see that count before you click **Save**.
+When you block a tool for a team, its members' personal agents lose it too, unless the member has their own override that allows the tool or another of their teams allows it.
+
+Here's what happens to the agents that use the tool:
+
+- If an agent runs on its own, on a trigger such as a schedule, is on, and uses a newly blocked tool, it's turned off. Runs in progress stop for every affected agent.
+- Chat agents are never turned off, and the agent's own chat keeps going without the blocked tool. A reply in progress in a chat someone has through **Can use** access stops.
+- Every affected agent gets a message in its chat naming the blocked tools. An agent that was turned off also shows an **Agent needs attention** banner on its page until someone dismisses it.
+- The owner of each personal agent that was turned off gets an email listing their agents that were turned off. Nobody gets an email about team agents.
+
+Allowing the tool again doesn't turn these agents back on. Allow the tool before you turn an agent back on, because nothing stops an agent from being turned on while its tool is still blocked. Anyone with **Can edit** on an agent can turn it back on with the switch next to its triggers. The switch's tooltip reads **Enable this agent**. **Owners** and **Admins** can also use **Turn on** in the agent's row menu on the admin panel's **Analytics** page.
+
+When you block tools one at a time, you don't see how many agents will be turned off before you click **Save**.
 
 ## Tool Requests
 
