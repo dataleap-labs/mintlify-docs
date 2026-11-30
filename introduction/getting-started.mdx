@@ -11,17 +11,15 @@ Use this page to get set up and find your way around the app.
 
 ## First-time setup
 
-Open `https://app.dataleap.ai` and sign in — some workspaces ask you to complete your profile (first and last name) before you continue. After that you land in the main app:
-
-<Frame caption="The start screen: describe a task, and everything else lives in the sidebar.">
-  <img src="/images/app-start-screen.png" alt="The Dataleap start screen with the prompt box in the center and the sidebar showing New Agent, Agents, Skills, Templates, Usage, and Teams" />
-</Frame>
+Open `https://app.dataleap.ai` and sign in — some workspaces ask you to complete your profile (first and last name) before you continue. After that you land on **Home**: a prompt box where you describe a task, with your recent agents below it.
 
 ## Find your way around
 
+The sidebar starts with **Search**, then **Home**, **Agents**, **Skills**, **Templates**, and **Activity**. Below them are your **Teams** and your **Recent** agents.
+
 ### Agents
 
-**Agents** shows the agents you already created. **New Agent** starts a new one from a prompt.
+**Agents** shows the agents you already created. To start a new one, describe a task on **Home**, click **New Agent** on the **Agents** page, or click **+** next to **Recent** in the sidebar.
 
 ### Agent settings
 
@@ -39,9 +37,12 @@ Reference files your agents can use while they work, uploaded in the agent's **K
 
 **Templates** shows pre-built workflows you can deploy and adapt.
 
-### Usage
+### Activity
 
-**Usage** shows your credit usage and agent activity — what your agents are spending, per run and over time.
+**Activity** shows how your agents' runs went and what they cost. It has two tabs:
+
+- **Runs** counts your agents' runs as **Success**, **Degraded**, or **Failed**, per agent and per day, and lists the runs themselves. The number on the tab is how many runs were **Degraded** or **Failed**. Narrow it to **Your agents** or one of your teams, and pick a date range within the last 30 days. See [Check your runs](/build/check-your-runs) for what each status means.
+- **Cost** shows your weekly budget, a chart of your chat and run costs over time, and what each of your agents costs. If you're in a team, your teams' weekly budgets show here too, and you can switch from **Your agents** to a team to see that team's spend.
 
 ## What to do next
 
@@ -57,4 +58,5 @@ Reference files your agents can use while they work, uploaded in the agent's **K
 {/* Sources:
    https://www.notion.so/38f22bd1f6b6817ab2fcce2528a1bc96?pvs=1
    https://www.notion.so/a0822bd1f6b68301a250818d30e8ab93
-   Simon's review (Jul 2026): removed duplicate process checklist */}
+   Simon's review (Jul 2026): removed duplicate process checklist
+   Sidebar and Activity: tahoe PR #1114 + commit 90205547 (Nov 2026) */}
