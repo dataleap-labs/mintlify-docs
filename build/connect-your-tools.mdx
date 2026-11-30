@@ -21,7 +21,7 @@ You can connect an integration while building an agent or from **Settings** > **
   </Step>
 
   <Step title="Choose where to save the connection">
-    Select **Personal** for a connection that belongs to you. If you're in a team, you can select the team instead. Dataleap then asks **Whose account is this?**: choose **My own account** for your own login, or **A shared account** for a team or service login. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
+    Select **Personal** for a connection that belongs to you. If you're in a team, you can select the team instead. Dataleap then asks **Who can use it?**: choose **Agents you approve** to keep your own login as your Personal account, or **Any team agent** for a team or service login, which becomes a Team account. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
   </Step>
 
   <Step title="Find the integration">
@@ -76,7 +76,7 @@ An integration's available actions depend on the integration, the connection typ
 ### Personal and team connections
 
 - A **Personal** connection runs with the account you authorized. It's yours, and your personal agents use it.
-- In a team, an account is either a **Shared account**, which any team member can use on the team's agents, or a **Personal account**: someone's own login added to the team. A team agent can use a Personal account only after its owner approves it for that agent. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
+- In a team, an account is either a **Team account**, which any team agent can use without asking, or a **Personal account**: someone's own login added to the team. A team agent can use tools from a Personal account only after its owner approves them. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
 - If the same integration appears more than once, check the account and team labels before approving access. They may refer to different accounts or credentials.
 
 ## Which Slack connection to use
@@ -118,23 +118,23 @@ Disconnect an integration when you no longer want Dataleap to use the connection
   </Step>
 
   <Step title="Review the impact">
-    Review the account label, team information, and the list of agents that use the connection. If you added the account to a team, that team's agents lose it too.
+    Review the account and the agents that use it, grouped by whose agents they are. If you added the account to a team, that team's agents lose it too.
   </Step>
 
   <Step title="Choose what happens to affected agents">
-    **Deactivate affected agents** is selected by default. Leave it selected unless you have already replaced the connection and are ready to update the affected agents.
+    The option to **Turn off all** the affected agents, such as **Turn off all 3 agents**, is selected by default. Leave it selected unless you have already replaced the connection and are ready to update the affected agents.
 
     Clear the option only if you intentionally want the agents to remain enabled while you replace or reconfigure their connection. An enabled agent without a usable connection may fail when it runs or may wait for a new connection.
   </Step>
 
   <Step title="Confirm the disconnect">
-    Click **Disconnect Integration**. Dataleap removes the connection, removes its access from affected agents, and notifies those agents. If deactivation was selected, affected agents are also disabled.
+    Click **Disconnect**. Dataleap removes the connection from every agent that uses it. If you left the option selected, those agents are also turned off.
   </Step>
 </Steps>
 
 For supported managed integrations, Dataleap also removes the managed provider connection. Some providers keep a separate authorization record. If the provider still lists Dataleap under **Authorized apps**, **Connected applications**, or a similar setting, remove Dataleap there to complete provider-side deauthorization.
 
-Disconnecting a team's Shared account affects every team agent that depends on it. Coordinate with the team before removing it. To take your own account out of one team without disconnecting it, use **Remove from team** on the team's page instead.
+Disconnecting a team's Team account affects every team agent that depends on it. Coordinate with the team before removing it. To take your own account out of one team without disconnecting it, choose **Remove from** and the team's name on the team's page instead.
 
 ## Delete your data
 
