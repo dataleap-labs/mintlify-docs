@@ -9,7 +9,7 @@ Admins get their own area at `app.dataleap.ai/admin`. The **Management** section
 
 Invite people, assign roles, and manage access:
 
-- **Roles:** every member has one organization role, which decides what they can do in the admin panel. You change it per person in the **Role** column. See [Organization roles](#organization-roles).
+- **Roles:** every member has at least one organization role, which decides what they can do in the admin panel. You change someone's roles in the **Role** column. See [Organization roles](#organization-roles).
 - **Team admins:** members can additionally administer specific teams (shown per user). Whoever creates a team becomes its admin.
 - **Invite Members** handles new joiners. You choose each person's role as you invite them. Access requests and invites that haven't been accepted yet have their own tabs: **Pending requests** and **Pending invites**.
 
@@ -21,31 +21,35 @@ Invite people, assign roles, and manage access:
 
 Every role includes everything a **Member** can do: build agents, run them, and work in teams. The role decides what else someone can do in the admin panel.
 
-Free, Pro, and Max plans have two roles, **Admin** and **Member**. There, **Admin** is the top role. Enterprise plans have five:
+Free, Pro, and Max plans have two roles, **Admin** and **Member**. There, **Admin** is the top role. Enterprise plans have five predefined roles:
 
 | Role | What they can do in the admin panel |
 |---|---|
-| **Owner** | Everything, including **Integration Activity**. Only Owners can make someone an Owner or a Security reviewer. |
+| **Owner** | Everything, including **Integration Activity**. Only Owners can make someone an Owner or a Security reviewer, and only they can create custom roles. |
 | **Admin** | Runs the organization day to day: members, teams, budgets, billing, analytics, models, integrations, API keys, and organization settings. Has no access to **Integration Activity**. |
 | **Finance admin** | **Budgets** and budget requests, **Billing**, and the cost figures on **Analytics**. Nothing else. |
-| **Security reviewer** | Can look at, but not change, **Organization**, **Analytics** without cost figures, **Models**, **Model Providers**, **Skills**, **Integration Activity**, **Integrations & Permissions**, **Tool Requests**, **Custom Integrations**, **API Keys**, and **Slack**. |
+| **Security reviewer** | Can look at, but not change, **Organization**, **Members**, **Analytics** without cost figures, **Models**, **Model Providers**, **Skills**, **Integration Activity**, **Integrations & Permissions**, **Tool Requests**, **Custom Integrations**, **Slack**, and **Microsoft Teams**. Can create and revoke keys on **API Keys**. |
 | **Member** | No admin panel access. |
 
-<Frame caption="On Enterprise plans, the Role menu offers all five roles.">
-  <img src="/images/admin-members-roles.svg" width="514" alt="The Role column on the Members page with one member's menu open, listing Owner, Admin, Finance admin, Security reviewer, and Member" />
-</Frame>
+On Enterprise plans, Owners can also create [custom roles](#custom-roles).
 
 A page your role can only look at opens with its controls turned off. Search, filters, and paging still work.
 
 Who can change what:
 
-- **Owners** can give anyone any role.
-- **Admins** can give the **Admin**, **Finance admin**, and **Member** roles. They can't change or remove an Owner or a Security reviewer.
+- **Owners** can give anyone any role, custom roles included.
+- **Admins** can give and remove the **Admin**, **Finance admin**, and **Member** roles. They can't give or remove **Security reviewer** or custom roles, and they can't change or remove an **Owner**.
 - Nobody can change their own role or remove themselves.
-- Emails and approval requests about an area go to everyone whose role manages it. Budget requests, for example, go to Owners, Admins, and Finance admins.
+- Emails and approval requests about an area go to everyone whose roles manage that area, including through a custom role. For example, budget requests go to Owners, Admins, Finance admins, and anyone whose custom role sets **Budgets and spend** to **Manage**. Emails about tool changes on your custom MCP servers go to Owners and Admins only.
+
+On Enterprise plans, someone can hold several roles and gets the most access any of them gives. Click their cell in the **Role** column, tick the roles they should hold, and close the list to save. Someone with no role ticked is a Member. **Owner** can't be combined with other roles: ticking it clears the rest. When you invite someone with **Invite Members**, Owners can also pick a custom role for them there.
+
+<Frame caption="On Enterprise plans, the Role list shows every predefined role except Member, plus your custom roles, as checkboxes.">
+  <img src="/images/admin-members-roles.png" alt="On the Members page, one member's Role cell is open, showing Admin and Finance analyst. The list has Owner, Admin, Finance admin, and Security reviewer under Predefined, and Finance analyst and Support lead under Custom, each with its description. Admin and Finance analyst are ticked." />
+</Frame>
 
 <Note>
-  When your organization moves to an Enterprise plan, its Admins become Owners. If it leaves Enterprise, Owners become Admins, and Finance admins and Security reviewers become Members.
+  When your organization moves to an Enterprise plan, its Admins become Owners. If it leaves Enterprise, Owners become Admins. Everyone loses the Finance admin, Security reviewer, and custom roles, so each person ends up an Admin or a Member. Dataleap keeps the custom roles themselves. If you return to Enterprise, they're back on the **Roles** page, but nobody holds them.
 </Note>
 
 ### Follow up on a pending invite
@@ -64,6 +68,65 @@ Hover over an invite to see its actions:
 - **Cancel** withdraws the invite.
 
 You can also invite the same email again with **Invite Members**. If the earlier invitation has expired or can no longer be used, Dataleap sends a new one. You only get an error if the person has already joined, or if their invite is still **Pending** — use **Send again** for that.
+
+## Custom roles
+
+A custom role gives someone the admin access their job needs and no more, such as budgets without billing. Custom roles are part of Enterprise plans, including an Enterprise trial. Only **Owners** create, edit, and delete them, on the **Roles** page under **Management** in the admin panel, and only Owners assign them, on the **Members** page.
+
+A custom role sets each area of the admin panel to **None**, **View**, or **Manage**. The **Roles** page shows some areas under a shorter column name:
+
+| Area | Column on the **Roles** page | What it covers |
+|---|---|---|
+| **Roles and ownership** | **Roles** | Assigning roles and appointing owners, on the **Members** page. Can be set to **None** or **View**, not **Manage**. |
+| **Groups and directory** | **Groups and directory** | Groups of members, the roles they give, and the identity provider, where your organization has them. Can be set to **None** or **View**, not **Manage**. |
+| **Teams** | **Teams** | The **Teams** page. |
+| **Billing** | **Billing** | The **Billing** page. |
+| **Budgets and spend** | **Budgets** | Organization, team, and member budgets, limits, alerts, and reporting, on the **Budgets** page, and the cost figures on **Analytics**. |
+| **Usage and adoption analytics** | **Usage** | The **Analytics** page. With **Manage**, someone can also edit other members' Agent Impact estimates. |
+| **Agent controls** | **Agent controls** | Which integrations, tools, and models agents may use, and the organization's model credentials, on the **Integrations & Permissions**, **Tool Requests**, **Models**, and **Model Providers** pages. With **Manage**, also turning any agent on or off from **Analytics**, which needs **Usage and adoption analytics** or **Budgets and spend** too. |
+| **Shared integrations and resources** | **Integrations** | Organization integrations, MCP servers, skills, and templates, on the **Custom Integrations**, **Skills**, **Slack**, and **Microsoft Teams** pages. |
+| **Organization API keys** | **API keys** | The **API Keys** page. |
+| **App Activity** | **App Activity** | The **Integration Activity** page. Can be set to **None** or **View**, not **Manage**. |
+| **Organization settings** | **Settings** | The **Organization** page. |
+
+The **Roles** page shows every role by area: the predefined roles first, then your custom roles under **Custom**. Predefined roles are fixed. Their row menu only offers **Duplicate**. The member count on each row opens the **Members** page, filtered to that role.
+
+<Frame caption="The Roles page: predefined roles first, then custom roles, with one level menu open.">
+  <img src="/images/admin-roles.png" alt="The Roles page with a New role button and a table of roles by area. The five predefined roles are listed under Predefined, and the custom roles Finance analyst and Support lead under Custom, each with a member count. A menu with None, View, and Manage is open on Support lead's Teams cell." />
+</Frame>
+
+### Create a custom role
+
+To start from a role that already exists, choose **Duplicate** in its row menu instead of **New role**.
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Roles** page, click **New role**.
+  </Step>
+  <Step title="Choose a starting point">
+    Under **Start from**, pick **Blank**, a predefined role, or another custom role.
+  </Step>
+  <Step title="Name it">
+    Enter a **Name** of up to 48 characters. It must be unique and can't be a predefined role's name. Add an optional **Description** of up to 150 characters. It shows under the role's name in the **Role** list.
+  </Step>
+  <Step title="Set its access">
+    Under **Access**, set each area to **None**, **View**, or **Manage**, then click **Create role**.
+  </Step>
+</Steps>
+
+<Frame caption="The New role dialog: a name, a description, and one level per area.">
+  <img src="/images/admin-new-role.png" width="567" alt="The New role dialog with Start from set to Blank, the name Support lead, a description, and an Access list of eleven areas, each set to None, View, or Manage. Teams is set to Manage and Agent controls to View. Manage is greyed out for Roles and ownership, Groups and directory, and App Activity." />
+</Frame>
+
+To give someone the role, tick it under **Custom** in their **Role** cell on the **Members** page. See [Organization roles](#organization-roles).
+
+### Change a custom role
+
+Click a cell in the role's row and choose **None**, **View**, or **Manage**. A bar at the bottom shows how many changes you made and how many members they apply to. Click **Save** to apply your changes, or **Discard** to drop them. When you save, the change applies right away to everyone who holds the role. To rename the role or change its description, choose **Edit** in its row menu.
+
+### Delete a custom role
+
+Choose **Delete role** in the role's row menu. Everyone who holds it loses it. Anyone left with no other role becomes a Member.
 
 ## Teams
 
