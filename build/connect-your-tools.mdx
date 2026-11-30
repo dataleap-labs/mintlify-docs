@@ -21,15 +21,17 @@ You can connect an integration while building an agent or from **Settings** > **
   </Step>
 
   <Step title="Choose where to save the connection">
-    Select **Personal** for a connection that belongs to you. If you're in a team, you can select the team instead. Dataleap then asks **Who can use it?**: choose **Agents you approve** to keep your own login as your Personal account, or **Any team agent** for a team or service login, which becomes a Team account. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
+    Click **Add Integrations**. At the top of the dialog, choose **Personal** or one of your teams.
   </Step>
 
   <Step title="Find the integration">
-    Click **Add Integrations**, search for the integration, and select it. Review its description, available tools, available triggers, and any credit notice before connecting.
+    Search for the integration and select it. Review its description, available tools, available triggers, and any credit notice before connecting.
   </Step>
 
   <Step title="Start the connection">
-    Click **Connect**. The setup screen depends on the integration:
+    Click **Connect**. For a team, the button names the team, such as **Connect to Sales**, and Dataleap also asks **Who can use it?** If you see the question above the button, answer it before you click. Choose **Agents you approve** to make it your Personal account, or **Any team agent** to make it a Team account. See [Choose the kind when you connect](/share/connected-accounts#choose-the-kind-when-you-connect).
+
+    The setup screen depends on the integration:
 
     - OAuth integrations open an authorization window. Sign in to the provider, review the requested access, and approve it.
     - Some integrations ask for credentials or other configuration in a Dataleap dialog. Enter the requested details and submit the form.
@@ -65,18 +67,18 @@ An integration's available actions depend on the integration, the connection typ
   </Step>
 
   <Step title="Approve access">
-    Click **Approve All** to activate the requested connections and let the agent continue. The approval applies to that agent's workflow. Dataleap asks again if the agent later needs a different set of tools.
+    Click **Approve all** to activate the requested connections and let the agent continue. If the card lists only one connection, the button reads **Approve**. The approval applies to that agent's workflow. Dataleap asks again if the agent later needs a different set of tools.
   </Step>
 </Steps>
 
 <Frame caption="Review the requested tools before activating a connection for an agent.">
-  <img src="/images/connections-workflow-permissions.png" alt="The agent requests to activate connections: Gmail and Notion, each listing the exact tools requested, with an Approve All button" />
+  <img src="/images/connections-workflow-permissions.png" alt="An Activate connections card in an agent's chat. Gmail, alice.martin@example.com, requests access to 2 tools. Notion requests access to 4 tools, listed below it: Search Notion, Fetch, Create Pages, and Update Page. Below is an Approve all button." />
 </Frame>
 
 ### Personal and team connections
 
 - A **Personal** connection runs with the account you authorized. It's yours, and your personal agents use it.
-- In a team, an account is either a **Team account**, which any team agent can use without asking, or a **Personal account**: someone's own login added to the team. A team agent can use tools from a Personal account only after its owner approves them. See [Accounts in a team](/share/team-spaces#accounts-in-a-team).
+- In a team, an account is either a **Team account**, which any team agent can use without asking, or a **Personal account**: someone's own account added to the team. A team agent can use tools from a Personal account only after the account's owner approves them. If a request needs both kinds, each kind has its own card, so you can approve the Team accounts without waiting for that person. See [Who can use your connected accounts](/share/connected-accounts).
 - If the same integration appears more than once, check the account and team labels before approving access. They may refer to different accounts or credentials.
 
 ## Which Slack connection to use
@@ -118,13 +120,13 @@ Disconnect an integration when you no longer want Dataleap to use the connection
   </Step>
 
   <Step title="Review the impact">
-    Review the account and the agents that use it, grouped by whose agents they are. If you added the account to a team, that team's agents lose it too.
+    Review the account and the agents that use it, grouped by whose agents they are. Agents you don't have access to show as a number. If you added the account to a team, that team's agents lose it too.
   </Step>
 
   <Step title="Choose what happens to affected agents">
-    The option to **Turn off all** the affected agents, such as **Turn off all 3 agents**, is selected by default. Leave it selected unless you have already replaced the connection and are ready to update the affected agents.
+    If agents use the account, the dialog offers to turn them off, for example with **Turn off all 3 agents**. This is selected by default. Leave it selected unless you have already replaced the connection and are ready to update the affected agents.
 
-    Clear the option only if you intentionally want the agents to remain enabled while you replace or reconfigure their connection. An enabled agent without a usable connection may fail when it runs or may wait for a new connection.
+    If you clear it, the agents stay on without the account's tools. An agent left without a trigger is still turned off, unless it's [shared with **Can use**](/share/share-an-agent#change-or-remove-someones-access). Either way, the triggers on the account are removed, and each agent's setup chat gets a notice about what was removed.
   </Step>
 
   <Step title="Confirm the disconnect">
@@ -134,7 +136,7 @@ Disconnect an integration when you no longer want Dataleap to use the connection
 
 For supported managed integrations, Dataleap also removes the managed provider connection. Some providers keep a separate authorization record. If the provider still lists Dataleap under **Authorized apps**, **Connected applications**, or a similar setting, remove Dataleap there to complete provider-side deauthorization.
 
-Disconnecting a team's Team account affects every team agent that depends on it. Coordinate with the team before removing it. To take your own account out of one team without disconnecting it, choose **Remove from** and the team's name on the team's page instead.
+Any member of a team can disconnect its Team accounts. That affects every team agent that depends on the account, and members' personal agents that use it, so coordinate with the team first. To take your own account out of one team without disconnecting it, [remove it from the team](/share/connected-accounts#remove-a-personal-account-from-a-team) instead.
 
 ## Delete your data
 
@@ -166,8 +168,8 @@ To remove Dataleap's access to an app and delete the data Dataleap received from
 | Dataleap says the credentials are invalid | Sign in to the intended provider account and verify the requested credentials or configuration. Then retry the connection. |
 | The integration connected but is not listed | Reopen **Settings** > **Integrations** and refresh the page. If it is still missing, try connecting again. |
 | A requested tool is unavailable | Expand the connection request to see which tools are unavailable. Your workspace admin may have blocked them, or the provider account may not grant the required access. |
-| An agent cannot use a connection after it was disconnected | Connect or authorize the integration again, approve the requested tools in the agent, and re-enable the agent if it was deactivated. |
-| A team connection or team option is missing | Confirm that you belong to the team and that your organization allows Team Connections. Contact your workspace admin if you need access. |
+| An agent cannot use a connection after it was disconnected | Connect or authorize the integration again, approve the requested tools in the agent, add back any triggers that were on the account, and turn the agent back on if it was turned off. |
+| A team connection or team option is missing | Confirm that you belong to the team. Only your own teams are listed. |
 | The connection has expired or access was revoked | Follow the agent's **Reconnect** prompt and complete authorization again. If the provider still shows Dataleap as authorized, check the provider's authorized-app settings. |
 
 If these steps do not resolve the issue, [contact Dataleap](https://www.dataleap.ai/contact-us) and include the integration name, the step that failed, and the exact error message. Do not include passwords, access tokens, or other secrets.

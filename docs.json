@@ -62,6 +62,7 @@
         "pages": [
           "share/overview",
           "share/team-spaces",
+          "share/connected-accounts",
           "share/share-an-agent",
           "share/templates",
           "share/locked-templates",
