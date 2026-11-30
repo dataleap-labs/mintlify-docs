@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "commit", "claims", "gaps", "shots"],
+  "properties": {
+    "round": { "type": "integer" },
+    "commit": { "type": "string", "description": "Full SHA every row was read at" },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "verdict", "ui_text", "visible_when", "evidence", "exception", "correction"],
+        "properties": {
+          "id": { "type": "string" },
+          "verdict": { "type": "string", "enum": ["confirmed", "imprecise", "wrong", "not_shipped", "unknown"] },
+          "ui_text": { "type": "array", "items": { "type": "string" }, "description": "Exact labels, each with its kind of control. Empty when the claim names none" },
+          "visible_when": { "type": "string" },
+          "evidence": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "path:line" },
+          "exception": { "type": "string", "description": "The case where it fails, or what you checked and ruled out" },
+          "correction": { "type": "string", "description": "Replacement sentence. Empty when confirmed" }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["what", "visible_when", "evidence"],
+        "properties": {
+          "what": { "type": "string" },
+          "visible_when": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "description": "Suggested shots",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state", "why"],
+        "properties": {
+          "state": { "type": "string" },
+          "why": { "type": "string" }
+        }
+      }
+    }
+  }
+}

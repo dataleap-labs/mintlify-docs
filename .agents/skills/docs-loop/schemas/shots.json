@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["round", "commit", "shots", "blocked", "faked", "retake", "left_on_disk"],
+  "properties": {
+    "round": { "type": "integer" },
+    "commit": { "type": "string", "description": "Full SHA of the checkout the shots were taken from" },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "width", "height", "differs"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string", "description": "Absolute path" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" },
+          "differs": { "type": "array", "items": { "type": "string" }, "description": "Where the UI disagrees with the message, and named controls the shot doesn't show" }
+        }
+      }
+    },
+    "blocked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason"],
+        "properties": { "id": { "type": "string" }, "reason": { "type": "string" } }
+      }
+    },
+    "faked": { "type": "array", "items": { "type": "string" } },
+    "retake": { "type": "string", "description": "Commands that retake the shots" },
+    "left_on_disk": { "type": "array", "items": { "type": "string" } }
+  }
+}

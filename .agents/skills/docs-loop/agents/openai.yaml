@@ -1,0 +1,5 @@
+interface:
+  display_name: "Docs Loop"
+  short_description: "Prove a docs change against the product and take it to an approved PR"
+policy:
+  allow_implicit_invocation: false
