@@ -18,7 +18,6 @@ Share an agent when other people should use it, or help you build it. Everyone y
 | **Can edit** | Change how it works and read everyone's chats | Everything in **Can use**, plus the setup chat: change the instructions, triggers, tools, and model, and turn the agent on or off. See **Runs** and everyone's chats. |
 | **Can manage** | Share, move and delete it | Everything in **Can edit**, plus change who has access, delete the agent, [move it](/share/team-spaces#move-an-agent-into-a-team), and publish it as a [template](/share/templates). |
 | **Owner** | Answers for it and gets its alerts | Everything in **Can manage**, and nothing more. It names the one person who answers for the agent. You don't hand it out like the other roles. See [The owner of an agent](#the-owner-of-an-agent). |
-| **No access** | Team members see it but can't open it. They can ask for access | Only for the team that owns an agent. See [Keep a team agent to a few people](#keep-a-team-agent-to-a-few-people). |
 
 ## Who can get which role
 
@@ -29,7 +28,7 @@ What you can hand out depends on whether the agent is yours or a team's.
 | A person | **Can use**, **Can edit**, or **Can manage** | **Can use** or **Can edit** |
 | A team | **Can use**, **Can edit**, or **Can manage** | **Can use** |
 | Everyone in your organization | **Can use** | **Can use** |
-| The team that owns it | **Can edit** (the default), **Can use**, or **No access** | — |
+| The team that owns it | Set under **General access**: **Can edit** (the default), **Can use**, **Can ask for access**, or hidden from the team. See [Keep a team agent to a few people](#keep-a-team-agent-to-a-few-people). | — |
 
 You're the owner of your personal agents, and the only person who can manage them. On a team agent, the team's admins always have **Can manage**, and so does anyone given it by name. Each team agent also has one **Owner**. See [Team spaces](/share/team-spaces#who-can-do-what-in-a-team).
 
@@ -125,9 +124,32 @@ When an agent uses someone's [Personal account](/share/team-spaces#accounts-in-a
 
 ## Keep a team agent to a few people
 
-By default, everyone in the team that owns an agent has **Can edit**. To limit that, open **Share** and change the owning team's role to **Can use** or **No access**. Then add the people who should have more.
+By default, everyone in the team that owns an agent has **Can edit**. To change that, open **Share** and go to **General access**, below the list of people and teams. You need **Can manage**.
 
-With **No access**, team members still see the agent in the team, but they can't open it. They can click **Request access to** the agent and say why. Everyone who can manage the agent gets an email and can approve it. You also see waiting requests under **Access requests** in the **Share** dialog. A request closes after 14 days if nobody decides.
+The first menu decides who finds the agent:
+
+| Choice | What happens |
+|---|---|
+| **Everyone in** followed by the team's name | Everyone in the team finds the agent. A second menu sets what they get. |
+| **People invited to this agent** | The agent is hidden from the team. Only the people and teams you invited, and the team's admins, see it. |
+
+While everyone in the team finds the agent, the second menu sets what they get:
+
+| Choice | What team members can do |
+|---|---|
+| **Can ask for access** | See what the agent does, but not open it. They can ask for access. |
+| **Can use** | Chat with it in their own chat. See [Roles](#roles). |
+| **Can edit** | Also change how it works and see everyone's chats. This is the default. |
+
+Then add the people who should have more. When you switch from **People invited to this agent** back to the whole team, the team starts at **Can ask for access**.
+
+Before you take **Can use** or **Can edit** away from the team, Dataleap asks you to confirm. **Who can access** lists the team members who keep access another way, and why. **Who loses access** shows how many people lose it, and which of the team's agents call this one. Agents in the team work with the team's access, so they can't call it anymore. Other changes apply right away.
+
+### What team members see
+
+With **Can ask for access**, team members find the agent in the team's lists and in search. Opening it shows its summary, its owner, the integrations it uses, and when it was last active, but not the agent itself. They click **Ask for access** and say what they'll use it for. Everyone who can manage the agent gets an email and can approve it. You also see waiting requests under **Access requests** in the **Share** dialog. A request closes after 14 days if nobody decides.
+
+With **People invited to this agent**, team members you didn't invite don't see the agent anywhere: not in the team's lists, not in search. A link to it behaves as if the agent didn't exist.
 
 ## Agents you can't share
 
@@ -145,4 +167,5 @@ Agents deployed from a [locked template](/share/locked-templates) can't be share
 {/* Sources:
    Product: dataleap-labs/tahoe PR #985 (Teams Phase 1) and follow-ups; ADRs 0084, 0093, 0094; read at tahoe main ceafa331 (2026-10-29).
    Owner role: dataleap-labs/tahoe PR #1317, ADRs 0143 and 0144; Share dialog grouped by role: PR #1295; read at tahoe main (2026-11-30).
+   General access: dataleap-labs/tahoe PRs #1348 and #1355, ADR 0147; read at tahoe main d5cdd105 (2026-11-30): lib/agents/general-access.ts, share-agent-access-section.tsx, lib/agents/share-agent-access.ts, visible-agent.tsx, request-approval-dialog.tsx.
    UI strings: lib/agents/agent-role.ts, lib/agents/agent-owner.ts, share-agent-owner.tsx, confirm-handover-dialog.tsx, agent-notification-banner.tsx, share-agent-access-section.tsx, share-agent/-helper/share-agent-access.ts, use-only-agent-view.tsx, agents/index.tsx, approval-requests/lib/request-copy.ts. */}
