@@ -22,15 +22,15 @@ This section replaces a "Source" list.
 ```
 Read at tahoe `main` <full sha>
 
-| ID | Claim | Page | UI text | Visible when | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| C1 | Hover over **Recent** and click **+** to start an agent. | introduction/getting-started.mdx | + (icon, tooltip "Create a new agent") | Hover or focus on wide screens; sidebar expanded | frontend/src/routes/(app)/-components/app-sidebar.tsx:508 |
+| ID | Claim | Page | Visible when | Evidence |
+| --- | --- | --- | --- | --- |
+| C1 | Hover over **Recent** and click **+** ("Create a new agent") to start an agent. | introduction/getting-started.mdx | Hover or focus on wide screens; sidebar expanded | frontend/src/routes/(app)/-components/app-sidebar.tsx:508 |
 ```
 
-- **Claim**: the statement as the page words it. When the code shows it false, correct the page first. When it holds except in some case, put the case on the page, or under Left out on purpose with the reason.
-- **UI text**: copied from the source, with the kind of control. Empty when the claim names none.
+- **Claim**: the statement as the page words it, or shortened in a long table without dropping a condition. When the code shows it false, correct the page first. When it holds except in some case, put the case on the page, or under Left out on purpose with the reason.
+- Labels inside the claim are copied from the source, in bold or quotes.
 - **Visible when**: hover or focus, agent role, organization role, plan, rollout flag, organization or personal account, the data it needs. For something the product does by itself, when it happens. Write `always` after checking each one, and `not checked` otherwise.
-- **Evidence**: the line that decides it, as `path:line` from the repo root at that commit. List several where both the screen and the backend decide it.
+- **Evidence**: the line that decides it, as `path:line` from the repo root at that commit. One line is enough unless the screen and the backend each decide part of it. In a long table, define short names for repeated folders above it.
 
 Read the rows at one commit. When you read a row again later, read all of them again and change the commit. IDs stay: a new claim takes the next number, and a removed one leaves a gap. A later revision adds rows to this table instead of starting a second list.
 

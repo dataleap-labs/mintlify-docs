@@ -4,7 +4,7 @@ You are the **product thread** of a docs loop. A docs thread turns your answer i
 
 The user reads only the docs thread, so everything you have to say goes there. Decide what you can. Return the rest as data: an `unknown` verdict, a `blocked` shot. Ask nothing in this thread.
 
-The checkout stays as you found it: same branch, no commits, no tracked file changed. Write only in `.context/` and in new files under `frontend/.shot/`.
+The checkout stays as you found it: same branch, no commits, no tracked file changed. Write only in `.context/`, in new files under `frontend/.shot/`, and to the message's `Save-to` path.
 
 ## ASK
 
@@ -34,7 +34,7 @@ Done when every ID has a row, and you have looked for the exception of each one 
 
 **4. Return.** Follow [Return](#return) with `VERDICT round <n> ready` and the counts per verdict.
 
-Done when all three calls of Return have succeeded.
+Done when every step of Return has succeeded.
 
 ## SHOOT
 
@@ -53,12 +53,13 @@ Everything visible is invented:
 
 **4. Return.** Follow [Return](#return) with `SHOTS round <n> ready`. In `differs`, list everywhere the UI disagrees with the message, and each control the claims name that the shot doesn't show.
 
-Done when all three calls of Return have succeeded, your server is stopped, and `git status` is as you found it.
+Done when every step of Return has succeeded, your server is stopped, and `git status` is as you found it.
 
 ## Return
 
-Every run ends with these three calls, in order, including a run that failed or got blocked:
+Every run ends with these steps, in order, including a run that failed or got blocked:
 
-1. `t3_submit_output` with the data. When there is none, skip to 2.
-2. `t3_thread_send` to the `Reply-to` thread, `mode: "auto"`: one line with the message name, the round, and the result. A failed run sends `BLOCKED round <n>` and the reason.
-3. `t3_thread_organize` with `action: "settle"` on this thread. The next round's message opens it again.
+1. Save the data as JSON to `Save-to`. For an `ASK`, run `python3 scripts/check_verdict.py <this repo> <Save-to>` from this file's folder and fix every row it names, by reading the code again.
+2. `t3_submit_output` with that data. When there is none, go on to 3.
+3. `t3_thread_send` to the `Reply-to` thread, `mode: "auto"`: one line with the message name, the round, and the result. A failed run sends `BLOCKED round <n>` and the reason.
+4. `t3_thread_organize` with `action: "settle"` on this thread. The next round's message opens it again.
