@@ -1,6 +1,6 @@
 ---
 title: "Team spaces & team agents"
-description: "Create or join a team, add the accounts its agents use, and move agents into it."
+description: "Create or join a team, move agents into it, and leave it."
 ---
 
 Some workflows do work for a **whole team**. Put those agents in a team space. The team owns them, the team's members can work on them together, and they keep running when one person leaves.
@@ -73,68 +73,14 @@ Team admins rename or delete the team from the team's actions menu. A team's onl
 
 ## Accounts in a team
 
-A team agent can use two kinds of account. When you connect an integration for a team, Dataleap asks **Who can use it?**
+A team's agents use two kinds of account:
 
-<Frame caption="A Personal account stays yours, and agents ask you first. A Team account belongs to the team.">
-  <img className="block dark:hidden" src="/images/team-accounts-light.svg" alt="The two kinds of account in a team. A Personal account, chosen with Agents you approve, is your own login added to the team: team members ask you before an agent uses it, and the team loses it when you leave. A Team account, chosen with Any team agent, is a team or service login: any team agent can use it without asking, and the team keeps it after you leave." />
-  <img className="hidden dark:block" src="/images/team-accounts-dark.svg" alt="The two kinds of account in a team. A Personal account, chosen with Agents you approve, is your own login added to the team: team members ask you before an agent uses it, and the team loses it when you leave. A Team account, chosen with Any team agent, is a team or service login: any team agent can use it without asking, and the team keeps it after you leave." />
-</Frame>
+- A **Personal account** is a member's own account, added to the team. An agent can use its tools only after the account's owner approves them, and the team loses it when that person leaves.
+- A **Team account** belongs to the team. Any team agent can use it without asking, and the team keeps it when the person who connected it leaves.
 
-| | **Personal account** | **Team account** |
-|---|---|---|
-| What you choose | **Agents you approve** | **Any team agent**. In **Settings** > **Integrations**, the option names the team, such as **Any Sales agent**. |
-| What it is | Your own login, such as your own mailbox. | A team or service login, such as a shared sales mailbox. |
-| Who can use it | Team agents, after you approve the tools each one asks for. Your personal agents can use it too. | Any team agent, without asking you. |
-| When you leave the team | The team loses access. | The team keeps access. |
+When you connect an account for a team, Dataleap asks **Who can use it?**, and your answer sets the kind.
 
-Each answer says in one line what it means. When you connect from an agent's chat, a **What happens** list spells it out. Not sure? Keep **Agents you approve**, which is selected to start with. The account stays yours.
-
-Some integrations don't sign in to anyone's account, for example one that uses a credential your admin set up. Dataleap doesn't ask about those, and any team agent can use them.
-
-### Add an account you already connected
-
-You don't have to sign in again to use your own account in a team:
-
-- In **Settings** > **Integrations**, open the account's menu and choose **Add to team**. Pick the team. It stays your Personal account, and your personal agents keep using it.
-- When you connect an integration for a team agent, choose **Use an account you already connected**.
-
-A personal Slack account can't be added to a team. Team agents use your organization's Slack connection instead. See [Which Slack connection to use](/build/connect-your-tools#which-slack-connection-to-use).
-
-### Approve the tools an agent asks for
-
-When a team agent needs tools from someone else's Personal account, the person setting it up clicks **Ask** and the owner's name on the agent's chat card. They can add a note, then click **Send to** and the owner's name. The request names the tools it asks for.
-
-The owner gets an email and decides from it or from the request's page. Approving turns on those tools, on that one agent. If the agent later needs another tool from the same account, the owner is asked again, for that tool only. Tools they approved before show as **Already approved**. Turning tools off needs nobody's approval.
-
-### See where your account is used
-
-Open **Settings** > **Integrations** and click an account. Its details show the login it's signed in with and every agent that uses it, grouped by team. You see every agent that uses your account, even one you can't open.
-
-Click an agent to see which of the account's tools it uses and **Who can use it**. On a team agent that uses your Personal account, **Remove from this agent** stops it using your account.
-
-### Let personal agents use a Team account
-
-A Team account is for the team's agents only by default. To let team members use it in their personal agents too, open the team's **Settings**, go to the **Integrations** tab, and click the account. Under **Can be used in**, switch from the team's agents only (for a team called Sales, **Sales agents only**) to **Sales agents and members’ personal agents**. Any team member can change it.
-
-Switching back to the team's agents only first lists the members whose personal agents lose access. Each of them gets a notice.
-
-### Make a Team account your Personal account
-
-Sometimes a Team account is signed in with your own login, such as your own mailbox. Then the team's agents act as you through it, even after you leave. When Dataleap thinks an account is yours, it says so: right after you connect it (**This looks like your account**), and in the account's details.
-
-Click **Make it my Personal account** to take it back. It stays added to the same team, now as your Personal account:
-
-- The team's agents keep it, with the tools they use today.
-- New tools need your approval.
-- Team members' personal agents that used it lose access. Dataleap lists whose before you confirm.
-
-You can do this only for an account you connected yourself, signed in with the email you use for Dataleap. It isn't available for Slack. Right after you connect, **Keep as Team account** leaves it as it is.
-
-### Remove an account from a team
-
-Open the team's **Settings**, go to the **Integrations** tab, and in the account's menu choose **Remove from** followed by the team's name. Any team member can do this. The account stays its owner's, and only the owner can add it to the team again.
-
-Team agents that used it lose its tools, and its triggers on them are removed. An agent left without triggers is turned off.
+[Who can use your connected accounts](/share/connected-accounts) explains how to choose, how to approve the tools an agent asks for, and how to stop an agent or a team from using an account.
 
 ## Move an agent into a team
 
@@ -150,7 +96,7 @@ Open the agent's actions menu and choose **Move to team**. Pick one of your team
 
 Before you confirm, Dataleap lists what the move changes:
 
-- **Your own accounts** stay yours. They're added to the team, so the agent keeps using them. Other team agents need your approval to use them.
+- **Your own accounts** stay yours. They're added to the team, so the agent keeps using them. Other team agents need your approval to use them. A personal Slack account is the exception: it comes off the agent, and the agent turns off.
 - **Other people's accounts** and **another team's accounts** stay with their owners and come off the agent. Their tools stop working and their triggers are deleted.
 - **Past chats and runs** become visible to the team. They may contain data from your accounts.
 - **The agent turns off** if anything is removed, or if no trigger is left. Reconnect what's missing, then turn it back on.
@@ -191,7 +137,7 @@ Open the agent's actions menu and choose **Move to personal**. The destination i
 </Frame>
 
 - **Loses access** lists the team and the people who can't open the agent after the move. People it was shared with directly keep their access.
-- **Removed** lists the accounts that come off the agent. A team's Team account comes off unless it [can be used in personal agents](#let-personal-agents-use-a-team-account). Other people's accounts come off too. Their tools stop working and their triggers are deleted.
+- **Removed** lists the accounts that come off the agent. A Team account comes off unless it [can be used in personal agents](/share/connected-accounts#let-personal-agents-use-a-team-account). Other people's accounts come off too. Their tools stop working and their triggers are deleted.
 - **Your own accounts** stay on the agent.
 - **The agent turns off** if anything is removed, or if no trigger is left.
 
@@ -211,13 +157,17 @@ The agent is now a personal agent you own, and only you manage it. It runs on yo
 
 ## Leave a team
 
-Open the team's **Settings** and click **Leave team**. Your Personal accounts leave the team with you. Team agents that use them stop using them, and your triggers on them are removed. You also lose the access you had to the team's agents. If a Team account is signed in as you, the dialog offers to take it with you. Nothing is ticked to start with. Tick the account, click **Continue**, and check **Take your accounts with you?**: it becomes your Personal account, and the team loses access when you leave.
+Open the team's **Settings** and click **Leave team**. If you're the team's only admin, you don't see **Leave team**. Make someone else an admin first.
 
-If you're the team's only admin, you don't see **Leave team**. Make someone else an admin first.
+Your Personal accounts leave the team with you. Team agents stop using those accounts, and your triggers on those agents are removed. You also lose the access you had to the team's agents.
+
+If one of your personal agents uses one of the team's Team accounts, the account comes off that agent and the agent is turned off. The dialog doesn't list those agents.
+
+A Team account can come along if you connected it yourself with the email you use for Dataleap. The dialog lists it under **Team accounts that look like yours**, and nothing is chosen to start with. Choose the account and click **Continue**. Under **Take your accounts with you?**, check what changes, then click **Leave** and the team's name. The account becomes your Personal account, stays on your personal agents, and the team loses access.
 
 If you own any of the team's agents, the dialog lists them. Choose a new owner for each one. If there are several, you can hand them all to one person at once, and then change single ones. You can leave once every agent has a new owner. The new owners get an email and don't have to accept.
 
-When a team admin removes someone who owns agents, the admin chooses the new owners the same way.
+When a team admin removes someone who owns agents, the admin chooses the new owners the same way. The team keeps its Team accounts, even ones that act as that person. See [When an admin removes a member](/share/connected-accounts#when-an-admin-removes-a-member).
 
 <Card title="Watch: Team spaces & team agents" icon="clapperboard" href="/video-series/section-4#team-spaces-team-agents" horizontal>
   See team sharing in action.
