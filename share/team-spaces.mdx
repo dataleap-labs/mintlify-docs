@@ -19,7 +19,7 @@ Some workflows do work for a **whole team**. Put those agents in a team space. T
 | Who | On the team's agents |
 |---|---|
 | Team members | **Can edit** by default: they can chat with every team agent, change how it works, and see its runs and everyone's chats. |
-| Whoever created an agent | **Can manage** on that agent. |
+| The agent's owner | **Owner** on that agent: everything **Can manage** allows. Whoever creates a team agent, or moves one into the team, starts as its owner. See [The owner of an agent](/share/share-an-agent#the-owner-of-an-agent). |
 | Team admins | Always **Can manage** on every team agent. They also add members and rename or delete the team. |
 
 People with **Can manage** can [lower the team's role](/share/share-an-agent#keep-a-team-agent-to-a-few-people) on one agent to **Can use** or **No access**. They can also share a team agent with people outside the team. See [Share an agent](/share/share-an-agent) for what each role allows.
@@ -141,6 +141,8 @@ Click **Move**. The setup chat gets a note that records the move and the steps t
 </Step>
 </Steps>
 
+You become the agent's [owner](/share/share-an-agent#the-owner-of-an-agent) in the team.
+
 You can't move an agent while it's working. Stop what's running or let it finish, then check again.
 
 <Tip>
@@ -149,7 +151,7 @@ You can't move an agent while it's working. Stop what's running or let it finish
 
 ## Move a team agent to your personal space
 
-The reverse works too. When a team agent should become yours alone, move it into your personal space. You need **Can manage** on the agent. Team admins always have it, and so does anyone who was given **Can manage** on that agent, such as whoever created it.
+The reverse works too. When a team agent should become yours alone, move it into your personal space. You need **Can manage** on the agent. Team admins always have it, and so do the agent's owner and anyone who was given **Can manage** on it.
 
 <Steps>
 <Step title="Choose Move to personal">
@@ -184,6 +186,8 @@ The agent is now a personal agent again. It runs on your accounts, and it's turn
 
 Open the team's **Settings** and click **Leave team**. Your Personal accounts leave the team with you. Team agents that use them stop using them, and your triggers on them are removed. You also lose the access you had to the team's agents.
 
+If you own any of the team's agents, choose a new owner for each one before you leave. The dialog lists them, and with several you can hand them all to one person at once. You can leave once every agent has a new owner. When a team admin removes someone who owns agents, the admin chooses the new owners the same way.
+
 <Card title="Watch: Team spaces & team agents" icon="clapperboard" href="/video-series/section-4#team-spaces-team-agents" horizontal>
   See team sharing in action.
 </Card>
@@ -200,4 +204,5 @@ Open the team's **Settings** and click **Leave team**. Your Personal accounts le
 {/* Sources:
    https://www.notion.so/39522bd1f6b68172b8a9f57cf4fe754e
    Dataleap Workshop 2 deck + transcripts; Simon's review (Jul 2026): trimmed, purpose-first
-   Teams rewrite (Oct 2026): dataleap-labs/tahoe PR #985 and follow-ups, agent move (ENG-994), ADRs 0084 and 0098; read at tahoe main ceafa331 (2026-10-29); move-to-personal and what comes along re-read at ff429533 (2026-11-01). */}
+   Teams rewrite (Oct 2026): dataleap-labs/tahoe PR #985 and follow-ups, agent move (ENG-994), ADRs 0084 and 0098; read at tahoe main ceafa331 (2026-10-29); move-to-personal and what comes along re-read at ff429533 (2026-11-01).
+   Owner role and handover when leaving: dataleap-labs/tahoe PR #1317, ADR 0144 (leave-team-dialog.tsx, owner-handover-fields.tsx, owner-handover.ts); read at tahoe main (2026-11-30). */}
