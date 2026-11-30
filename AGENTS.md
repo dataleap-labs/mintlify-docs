@@ -7,7 +7,7 @@
 
 - This is Dataleap's end-user documentation site built on [Mintlify](https://mintlify.com)
 - The primary audience is regular app users who want to discover features and use the product successfully
-- The app source of truth is in `/Users/rizqitsani/Documents/Work/Dataleap/tahoe`
+- The app source of truth is `origin/main` of `/Users/rizqitsani/Documents/Work/Dataleap/tahoe` (`git show origin/main:<path>`). The checkout itself may be on any branch
 - Document the shipped product at `https://app.dataleap.ai`, not roadmap ideas or internal-only behavior
 - Pages are MDX files with YAML frontmatter
 - Configuration lives in `docs.json`
