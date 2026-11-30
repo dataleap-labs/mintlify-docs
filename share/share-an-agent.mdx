@@ -14,9 +14,10 @@ Share an agent when other people should use it, or help you build it. Everyone y
 
 | Role | What the Share dialog says | What it allows |
 |---|---|---|
-| **Can use** | Run it and ask it questions in their own chats | Chat with the agent in their own chat. See its files, and read its instructions, triggers, and tools. Open its [app](/scale/apps). |
-| **Can edit** | Also change how it works and see everyone's chats | Everything in **Can use**, plus the setup chat: change the instructions, triggers, tools, and model, and turn the agent on or off. See **Runs** and everyone's chats. |
-| **Can manage** | Also share it, delete it and move it to another team | Everything in **Can edit**, plus change who has access, delete the agent, [move it](/share/team-spaces#move-an-agent-into-a-team), and publish it as a [template](/share/templates). |
+| **Can use** | Run it and chat with it | Chat with the agent in their own chat. See its files, and read its instructions, triggers, and tools. Open its [app](/scale/apps). |
+| **Can edit** | Change how it works and read everyone's chats | Everything in **Can use**, plus the setup chat: change the instructions, triggers, tools, and model, and turn the agent on or off. See **Runs** and everyone's chats. |
+| **Can manage** | Share, move and delete it | Everything in **Can edit**, plus change who has access, delete the agent, [move it](/share/team-spaces#move-an-agent-into-a-team), and publish it as a [template](/share/templates). |
+| **Owner** | Answers for it and gets its alerts | Everything in **Can manage**, and nothing more. It names the one person who answers for the agent. You don't hand it out like the other roles. See [The owner of an agent](#the-owner-of-an-agent). |
 | **No access** | Team members see it but can't open it. They can ask for access | Only for the team that owns an agent. See [Keep a team agent to a few people](#keep-a-team-agent-to-a-few-people). |
 
 ## Who can get which role
@@ -30,7 +31,46 @@ What you can hand out depends on whether the agent is yours or a team's.
 | Everyone in your organization | **Can use** | **Can use** |
 | The team that owns it | **Can edit** (the default), **Can use**, or **No access** | — |
 
-You're the only person who can manage a personal agent. On a team agent, whoever created it gets **Can manage**, and the team's admins always have **Can manage**. See [Team spaces](/share/team-spaces#who-can-do-what-in-a-team).
+You're the owner of your personal agents, and the only person who can manage them. On a team agent, the team's admins always have **Can manage**, and so does anyone given it by name. Each team agent also has one **Owner**. See [Team spaces](/share/team-spaces#who-can-do-what-in-a-team).
+
+## The owner of an agent
+
+Every agent has one owner: the person who answers for it. A team agent shows its owner on its card, in its header, and at the top of the **Share** dialog. Being the owner doesn't let you do anything that **Can manage** doesn't.
+
+- **Personal agent.** You're always its owner. To hand it to someone else, [move it into a team](/share/team-spaces#move-an-agent-into-a-team) first.
+- **Team agent.** Whoever creates it, or moves it into the team, starts as its owner. Only a member of the team that owns the agent can be its owner.
+
+The owner gets the agent's alerts. On a team agent, so does everyone given **Can manage** on it by name. When nobody is, the team's admins get them.
+
+### Hand ownership to someone else
+
+You need **Can manage** on the team agent.
+
+<Steps>
+<Step title="Pick the new owner">
+
+Open **Share** and click the **Owner** row. **Change owner** lists the members of the team that owns the agent. Pick one.
+
+You can also open the menu next to a team member's name in the **Share** dialog and choose **Make owner**.
+
+</Step>
+<Step title="Choose the old owner's role">
+
+Dataleap asks you to confirm and says what the new owner gets. Below that, pick the role the old owner keeps, for example under **Your role after** when that's you. It starts on **Can manage**, which keeps their alerts. A lower role stops them.
+
+</Step>
+<Step title="Make owner">
+
+Click **Make owner**. The new owner gets an email. So does the old owner, if someone else made the change.
+
+</Step>
+</Steps>
+
+### An agent with no owner
+
+A team agent loses its owner only when its owner leaves your organization or deletes their account. Leaving a team doesn't, because Dataleap asks for a new owner first. See [Leave a team](/share/team-spaces#leave-a-team).
+
+The agent keeps running. Everyone who can manage it gets an email, and the agent shows **This agent has no owner.** Click **Choose owner** there, or **Choose** in the **Owner** row of the **Share** dialog, to pick a new one.
 
 ## Share an agent with people or teams
 
@@ -39,7 +79,7 @@ You need **Can manage** to change who has access. With **Can edit**, you can see
 <Steps>
 <Step title="Open Share">
 
-On the agent, click **Share**. The **Share** tab lists everyone who has access. **Always have access** shows the people you can't remove, such as the owner and the team's admins.
+On the agent, click **Share**. The **Share** tab starts with the agent's **Owner**. Under **Shared with**, everyone else who has access is grouped by role. You can't remove the team's admins: they always have **Can manage**.
 
 </Step>
 <Step title="Add people, teams, or everyone">
@@ -104,4 +144,5 @@ Agents deployed from a [locked template](/share/locked-templates) can't be share
 
 {/* Sources:
    Product: dataleap-labs/tahoe PR #985 (Teams Phase 1) and follow-ups; ADRs 0084, 0093, 0094; read at tahoe main ceafa331 (2026-10-29).
-   UI strings: lib/agents/agent-role.ts, share-agent-access-section.tsx, share-agent/-helper/share-agent-access.ts, use-only-agent-view.tsx, agents/index.tsx, approval-requests/lib/request-copy.ts. */}
+   Owner role: dataleap-labs/tahoe PR #1317, ADRs 0143 and 0144; Share dialog grouped by role: PR #1295; read at tahoe main (2026-11-30).
+   UI strings: lib/agents/agent-role.ts, lib/agents/agent-owner.ts, share-agent-owner.tsx, confirm-handover-dialog.tsx, agent-notification-banner.tsx, share-agent-access-section.tsx, share-agent/-helper/share-agent-access.ts, use-only-agent-view.tsx, agents/index.tsx, approval-requests/lib/request-copy.ts. */}
