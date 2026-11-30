@@ -18,6 +18,8 @@ Every run in the agent's **Runs** list shows one of four statuses. Open a run to
 
 A **Degraded** or **Failed** run comes with a one-line reason, such as *A connection, permission or quota problem blocked the work.* You see it in the **Runs** list and when you open the run.
 
+To check all your agents at once, open **Activity** in the sidebar. Its **Runs** tab counts runs as **Success**, **Degraded**, or **Failed** per agent and per day, so you can see which agents need a look without opening each one. Runs that have no status yet count as **Success** there.
+
 ## Correct a run's status
 
 If a run got the wrong status — say it's marked **Failed** for something you meant it to do — you can change it. You need [**Can edit**](/share/share-an-agent) on the agent, and the run has to be finished.
@@ -65,4 +67,5 @@ You can also do this in the agent's chat: tell the agent which run got the wrong
 
 {/* Sources:
    Run statuses: moved from build/your-first-agent (Nov 2026)
-   Correct a run's status: tahoe PRs #1300 + #1328 (Nov 2026) */}
+   Correct a run's status: tahoe PRs #1300 + #1328 (Nov 2026)
+   Activity Runs tab: tahoe commit 90205547 (Nov 2026) */}
