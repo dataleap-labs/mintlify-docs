@@ -78,7 +78,7 @@ Pick the role in the menu next to the search field. It starts on **Can use**. Cl
 To change someone's role or remove them, use the menu next to their name under **Shared with**.
 
 <Warning>
-  **Some agents turn off when you change who has access.** If an agent has no schedule, integration, or webhook trigger, sharing it with **Can use** is what keeps it on. **Can edit** and **Can manage** don't. The agent turns off when the last person or team set to exactly **Can use** is removed or raised to a higher role, for example when you raise the team from **Can use** to **Can edit**. Dataleap doesn't warn you. The agent stays off until someone gives it a trigger and turns it on.
+  **Some agents turn off when you change who has access.** If an agent has no schedule, integration, or webhook trigger, sharing it with **Can use** is what keeps it on. **Can edit** and **Can manage** don't. The agent turns off when nobody is left on exactly **Can use**: no person, no team, and not everyone in your organization. That can happen when you remove someone or raise them to a higher role, for example when you raise the team from **Can use** to **Can edit**. Dataleap doesn't warn you. The agent stays off until someone gives it a trigger and turns it on.
 </Warning>
 
 ### If they added their account
@@ -128,7 +128,7 @@ While everyone in the team finds the agent, the second menu sets what they get:
 
 Then add the people who should have more. When you switch from **People invited to this agent** back to the whole team, the team starts at **Can ask for access**.
 
-If your change leaves the team with neither **Can use** nor **Can edit**, Dataleap asks you to confirm:
+If the team has **Can use** or **Can edit** and your change leaves it with neither, Dataleap asks you to confirm:
 
 - **Who can access** lists the team members who keep access another way, and why.
 - **Who loses access** shows how many people lose access, and which of the team's agents call this agent. Those agents use the team's access, so they can't call this agent anymore, unless it's also shared with everyone in your organization.
@@ -137,7 +137,7 @@ If your change leaves the team with neither **Can use** nor **Can edit**, Datale
   <img src="/images/share-general-access-confirm.png" alt="A confirmation titled Remove access to Expense review for everyone in Finance? Who can access lists Alice Martin, Owner, Elena Rossi, Can manage, and Grace Okafor, Team admin. Who loses access lists 5 people and the agent Invoice matcher. Buttons: Cancel and Remove access." />
 </Frame>
 
-Other changes to **General access** apply right away. Some agents [turn off](#change-or-remove-someones-access) when the team loses **Can use** or gets a higher role.
+Other changes to **General access** apply right away, including hiding an agent that was set to **Can ask for access**. Some agents [turn off](#change-or-remove-someones-access) when the team loses **Can use** or gets a higher role.
 
 ### What team members see
 
