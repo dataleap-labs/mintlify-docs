@@ -5,6 +5,8 @@ description: "Sharing gives people, teams, or everyone in your organization a ro
 
 Share an agent when other people should use it, or help you build it. Everyone you add gets a role. Giving someone a role doesn't change who owns the agent.
 
+To set what your team can do with a team agent, see [Keep a team agent to a few people](#keep-a-team-agent-to-a-few-people). To hand an agent over, see [The owner of an agent](#the-owner-of-an-agent).
+
 ## Choose how to share
 
 Sharing an agent is one of several ways to give people your work. Pick the one that fits.
@@ -12,11 +14,11 @@ Sharing an agent is one of several ways to give people your work. Pick the one t
 | Choose | When | Details |
 |---|---|---|
 | **Personal agent** | You're experimenting, the workflow only serves you, or it works with personal data such as your inbox. | Stays private until you share it. |
-| **Team agent** | The work is the team's. The team should own it and keep it running when someone leaves. | Lives in a [team](/share/teams), on the team's budget. Team members can edit it by default. |
+| **Team agent** | The work is the team's. The team should own it and keep it running when someone leaves. | Lives in a [team](/share/teams), on the team's budget. Team members can edit it by default. It uses Team accounts, and someone's Personal account only after that person approves. See [Integrations](/agents/integrations#team-and-personal-accounts). |
 | **Share the agent** | Others should chat with this agent, or help you build it, while it stays where it is. | Add people or teams with **Can use**, **Can edit**, or **Can manage**. This page. |
 | **Template** | Others should start from a proven workflow and adapt it to their own work. | Each person deploys their own copy with their own accounts. See [Templates](/share/templates). |
 | **Locked template** | Many people must run the identical process. | The owner's updates reach every copy. See [Locked templates](/share/templates#locked-templates). |
-| **App** | People should see current data, fill in a form, or press a button without chatting with the agent. | Share the app itself. See [Share an App](/apps/share-an-app). |
+| **App** | People should see current data, fill in a form, or press a button without chatting with the agent. | Share the app itself. Everyone who opens it acts with the agent's integrations. See [Share an App](/apps/share-an-app). |
 | **Skill** | Two or more agents should follow the same standard or definition. | Write it once and share it. See [Skills](/agents/skills). |
 
 ## Roles
@@ -220,9 +222,11 @@ Once you're removed from your organization in Dataleap:
 | | What happens |
 |---|---|
 | **Your personal agents** | They're turned off, so they stop running. This includes agents you shared with others. |
-| **Team agents** | They stay with the team and keep running, as long as the team has another member. If you were the team's last member, its agents are turned off. Agents you still own have [no owner](#an-agent-with-no-owner) anymore. |
+| **Team agents** | They stay with the team and keep running, as long as the team has another member. If you were the team's last member, its agents are turned off. Agents you still own have [no owner](#an-agent-with-no-owner) anymore. People given **Can manage** on those agents by name get an email. If there are none, the team's admins get it. |
 | **Your own accounts** | They leave every team with you. Team agents that used them lose those tools and triggers. |
-| **Skills you own** | They're deleted, including skills you shared with a team. To keep one, export it first. See [Skills](/agents/skills). |
+| **Skills you own** | They're deleted, including skills you shared with a team, even if a team agent uses them. To keep one, export it first. See [Hand over your skills](/agents/skills#hand-over-your-skills). |
+
+So the agent itself is rarely the problem. What breaks is anything still tied to you: your personal space, your accounts, and your skills.
 
 Sharing an agent with **Can use** or **Can edit** doesn't hand it over. It's still your personal agent, so it's turned off when you leave.
 
@@ -234,32 +238,40 @@ Sharing an agent with **Can use** or **Can edit** doesn't hand it over. It's sti
 | Would help colleagues with their own work | Share it as a [template](/share/templates). Each colleague deploys their own copy and connects their own integrations. |
 | Does work for your team, or others rely on its results | Move it into a [team](/share/teams#move-an-agent-into-a-team) with **Move to team**. The team then owns it, so it keeps running after you leave. |
 
+Work that belongs to a team should live in a team anyway, not only when someone leaves.
+
 ### Move a team workflow into a team
 
 <Steps>
 <Step title="Pick or create the team">
 
-The agent goes into a team you're a member of. If no team fits, [create one](/share/teams#create-a-team) and add your successor, for example your manager. Add at least one member who stays. If the team's last member leaves the organization, the team's agents are turned off.
+The agent goes into a team you're a member of. Your teams are listed under **Teams** in the sidebar, and **All teams** shows every team in your organization. If no team fits, [create one](/share/teams#create-a-team) and add your successor, for example your manager. Add at least one member who stays. If the team's last member leaves the organization, the team's agents are turned off.
 
 </Step>
 <Step title="Move the agent">
 
-Open the agent's actions menu, choose **Move to team**, pick the team, review what the move changes, and click **Move**. The team gets the agent with its chats, runs, files, database, triggers, versions, app, and weekly budget limit. You become its owner in the team.
+Open the agent's actions menu, choose **Move to team**, pick the team, review what the move changes, and click **Move**. The team gets the agent itself. Its chats, runs, files, memory, database, triggers, versions, app, and weekly budget limit all come along, so you don't have to rebuild anything. See [Move an agent into a team](/share/teams#move-an-agent-into-a-team) for everything the review lists. You become the agent's owner in the team.
 
 </Step>
 <Step title="Replace your own accounts">
 
-Your own accounts stay on the agent after the move, so it keeps running for now. The exception is a personal Slack account: it comes off with the move, and the agent turns off. Before you go, have your successor connect the integrations with a Team account, or with their own account. Then tell the agent in its chat to use those instead of yours. See [Integrations](/agents/integrations).
+Your own accounts stay on the agent after the move, so it keeps running for now. The exception is a personal Slack account: it comes off with the move, and the agent turns off. Your accounts are still yours, and they leave the team when you leave.
+
+Before you go, have your successor connect the integrations with a Team account, or with their own account. Then tell the agent in its chat to use those instead of yours. See [Integrations](/agents/integrations).
 
 </Step>
 <Step title="Make your successor the owner">
 
-On the agent, open **Share**, click the **Owner** row, and pick your successor. Choose the role you keep, then click **Make owner**. See [Hand ownership to someone else](#hand-ownership-to-someone-else).
+On the agent, open **Share**, click the **Owner** row, and pick your successor. They have to be a member of the team. Choose the role you keep, then click **Make owner**. See [Hand ownership to someone else](#hand-ownership-to-someone-else).
+
+If you leave the team first, Dataleap asks you to choose a new owner for each agent you own. See [Leave a team](/share/teams#leave-a-team).
 
 </Step>
 <Step title="Make your successor a team admin">
 
-Open the team, click **Settings**, and under **Members** open the **⋯** menu next to your successor's name. Choose **Make team admin**. A team's only admin can't leave it.
+Open the team, click **Settings**, and under **Members** open the **⋯** menu next to your successor's name. Choose **Make team admin**.
+
+Team admins can manage every agent in the team and add new members. A team's only admin can't leave it.
 
 </Step>
 </Steps>

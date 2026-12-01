@@ -76,7 +76,6 @@
           {
             "group": "Troubleshooting",
             "pages": [
-              "troubleshooting",
               "faq"
             ]
           }
@@ -285,6 +284,10 @@
     {
       "source": "/video-series/section-4",
       "destination": "/share/share-an-agent"
+    },
+    {
+      "source": "/troubleshooting",
+      "destination": "/faq#common-problems"
     }
   ],
   "contextual": {

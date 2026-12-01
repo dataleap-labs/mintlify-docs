@@ -11,18 +11,18 @@ A finished run shows one of four statuses. A run that is still going shows **Run
 
 | Status | In the **Runs** list | What it means | What to do |
 | --- | --- | --- | --- |
-| **Success** | Green check | The run did its job. A run that correctly found nothing to do, such as no new emails, is a success too. | Nothing. |
+| **Success** | Green check | The run did its job. A run that correctly found nothing to do, such as no new emails or no matching records, is a success too. | Nothing. |
 | **Degraded** | Yellow warning | The main result arrived and is usable, but a smaller part fell short: an FYI wasn't sent, optional details are missing, or a few non-critical items were skipped. | Read the reason. If that part matters to you, tell the agent in chat. |
-| **Failed** | Red cross | The main result is missing or wrong. For example, a connection or permission problem blocked the work, the run stopped early, something went to the wrong place or went out twice, or the agent reported results that didn't happen. | Open the run and read the reason. Fix the cause, such as reconnecting an integration, or tell the agent in chat what it should have done. |
+| **Failed** | Red cross | The main result is missing or wrong. For example, a connection or permission problem blocked the work, the run stopped early, the agent only said it couldn't do the job, something went to the wrong place or went out twice, or the agent reported results that didn't happen. | Open the run and read the reason. Fix the cause, such as reconnecting an integration, or tell the agent in chat what it should have done. |
 | **Completed** | Grey check | The run finished, but it has no status yet. | If you need to know now, look at the output yourself. |
 
 A **Degraded** or **Failed** run comes with a one-line reason, such as *A connection, permission or quota problem blocked the work.* You see it in the **Runs** list and when you open the run.
 
 ## Open a run
 
-Open a run from the **Runs** list to see everything the agent did, step by step. The top shows the run's status, its **Cost** (hidden when the run cost nothing), how long it took, and when it was **Triggered at**. Use **Newer run** and **Older run** to step through the list, and **Back to runs** to return.
+Open a run from the **Runs** list to see everything the agent did, step by step. The top shows the run's status next to **Status**, its **Cost** (hidden when the run cost nothing), how long it took, and when it was **Triggered at**. Use **Newer run** and **Older run** to step through the list, and **Back to runs** to return.
 
-If a run failed, see [Troubleshooting](/troubleshooting) for the common causes.
+If a run failed, see [Common problems](/faq#common-problems) for the common causes.
 
 ## Check all your agents at once
 
@@ -109,3 +109,9 @@ You can also do this in the agent's chat: tell the agent which run got the wrong
     The **Runs** tab lists only agents where you have **Can edit** or **Can manage**. Agents where you have **Can use** aren't included.
   </Accordion>
 </AccordionGroup>
+
+{/* Sources:
+   Run statuses: moved from build/your-first-agent (Nov 2026)
+   Correct a run's status: tahoe PRs #1300 + #1328 (Nov 2026)
+   Activity Runs tab: tahoe commit 90205547 (Nov 2026)
+   Activity panels, filters, run counting, Home failed-runs line: tahoe origin/staging d6e75dc9f (Nov 30, 2026) */}

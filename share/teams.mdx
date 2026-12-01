@@ -58,7 +58,7 @@ Add colleagues under **Add Members**. You can also add people later.
 
 ## Join a team
 
-Open **All teams** in the sidebar. The page lists **Your teams** and **Other teams** in your organization. Click **Request to join** on the team you want, and say why. Every admin of that team gets an email and can approve it. A request closes after 14 days if nobody decides.
+Open **All teams** in the sidebar. The page lists **Your teams** and **Other teams** in your organization. Click **Request to join** on the team you want, and say why. Every admin of that team gets an email and can approve it. You become a member once a team admin approves. A request closes after 14 days if nobody decides.
 
 A team admin can also add you directly.
 
@@ -75,10 +75,10 @@ Team admins rename or delete the team from the team's actions menu. A team's onl
 
 A team's agents use two kinds of account:
 
-- A **Team account** belongs to the team. Any team agent can use it, and the team keeps it when the person who connected it leaves.
+- A **Team account** belongs to the team. Any team agent can use it without asking, and the team keeps it when the person who connected it leaves.
 - A **Personal account** is a member's own account, added to the team. An agent can use its tools only after the account's owner approves them, and the team loses it when that person leaves.
 
-When you connect an account for a team, Dataleap asks **Who can use it?**, and your answer sets the kind. See [Integrations](/agents/integrations) for how to choose and how to approve the tools an agent asks for.
+When you connect an account for a team, Dataleap asks **Who can use it?**, and your answer sets the kind. See [Integrations](/agents/integrations#team-and-personal-accounts) for how to choose, how to approve the tools an agent asks for, and how to stop an agent or a team from using an account.
 
 ## Move an agent into a team
 
@@ -97,10 +97,10 @@ Before you confirm, Dataleap lists what the move changes:
 - **Your own accounts** stay yours. They're added to the team, so the agent keeps using them. Other team agents need your approval to use them. A personal Slack account is the exception: it comes off the agent, and the agent turns off.
 - **Other people's accounts** and **another team's accounts** stay with their owners and come off the agent. Their tools stop working and their triggers are deleted.
 - **Past chats and runs** become visible to the team. They may contain data from your accounts.
-- **The agent turns off** if anything is removed, or if no trigger is left: "Add a trigger, then turn it back on."
+- **The agent turns off** if anything is removed, or if no trigger is left. Reconnect what's missing, or add a trigger, then turn it back on.
 - **Apps that call other agents** can only call agents in the same space. If an app calls another of your agents, move that agent too.
 
-Everything else comes along: chats, runs, files, database, triggers, versions, the app, and the weekly budget limit.
+Everything else comes along: chats, runs, files, memory, database, triggers, versions, the app, and the weekly budget limit.
 
 </Step>
 <Step title="Move">
@@ -120,7 +120,7 @@ You can't move an agent while it's working. Stop what's running or let it finish
 
 ## Move a team agent to your personal space
 
-When a team agent should become yours, move it into your personal space. You need **Can manage** on the agent.
+The reverse works too. When a team agent should become yours, move it into your personal space. You need **Can manage** on the agent. Team admins always have it, and so do the agent's owner and anyone who was given **Can manage** on it.
 
 <Steps>
 <Step title="Choose Move to personal">
@@ -135,9 +135,11 @@ Open the agent's actions menu and choose **Move to personal**. The destination i
 </Frame>
 
 - **Loses access** lists the team and the people who can't open the agent after the move. People it was shared with directly keep their access.
-- **Removed** lists the accounts that come off the agent. A Team account comes off unless it can be used in personal agents. Other people's accounts come off too. Their tools stop working and their triggers are deleted.
+- **Removed** lists the accounts that come off the agent. A Team account comes off unless it [can be used in personal agents](/agents/integrations#see-which-agents-use-an-account) (**Can be used in**). Other people's accounts come off too. Their tools stop working and their triggers are deleted.
 - **Your own accounts** stay on the agent.
 - **The agent turns off** if anything is removed, or if no trigger is left.
+
+Chats, runs, files, memory, database, triggers, versions, the app, and the weekly budget limit come along.
 
 People who keep access, and were added by name, keep at most **Can edit**. **Loses access** also lists those who drop from **Can manage** to **Can edit**. Other teams it was shared with keep **Can use**. The previous owner and the agent's creator lose their access, if they're someone other than you.
 
@@ -163,7 +165,7 @@ A Team account can come along if you connected it yourself with the email you us
 
 If you own any of the team's agents, the dialog lists them. Choose a new owner for each one. If there are several, you can hand them all to one person at once, and then change single ones. You can leave once every agent has a new owner. The new owners get an email and don't have to accept.
 
-When a team admin removes someone who owns agents, the admin chooses the new owners the same way. The team keeps its Team accounts, even ones that act as that person.
+When a team admin removes someone who owns agents, the admin chooses the new owners the same way. The team keeps its Team accounts, even ones that act as that person. The dialog lists those under **Team accounts that look like** followed by the person's first name. Only that person can make such an account their Personal account, and only while they're in the team. If the team shouldn't use it anymore, disconnect it.
 
 <AccordionGroup>
   <Accordion title="Who pays for a team agent?">

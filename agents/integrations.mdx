@@ -6,7 +6,7 @@ description: "An integration connects your agents to an external tool or data so
 Integrations give your agents access to external tools and data. You connect an integration once with your account, then approve the specific tools each agent needs.
 
 <Note>
-  Your workspace admin can restrict some integrations or tools. You need an account with the service you want to connect.
+  Your workspace admin can restrict some integrations or tools. See [Integrations & Permissions](/admin/connected-apps-management). You need an account with the service you want to connect.
 </Note>
 
 ## Find an integration
@@ -46,30 +46,33 @@ Describe the task in the agent's chat. When the agent needs an integration you h
 
 <Steps>
   <Step title="Open Integrations">
-    Open **Settings** and select **Integrations**. The tabs **All**, **Personal**, and **Team** filter your accounts.
+    Open **Settings** and select **Integrations**. It lists your own accounts and your teams' Team accounts. The tabs **All**, **Personal**, and **Team** filter them.
   </Step>
   <Step title="Choose where to save the connection">
     Click **Add Integrations**. At the top of the dialog, choose **Personal** or one of your teams.
   </Step>
   <Step title="Find the integration">
-    Search for the integration and select it. Review its tools, triggers, and any credit notice.
+    Search for the integration and select it. Review its description, tools, triggers, and any credit notice.
   </Step>
   <Step title="Connect">
-    Click **Connect**. For a team, Dataleap also asks **Who can use it?** Answer it before you click. See [Team and Personal accounts](#team-and-personal-accounts).
+    Click **Connect**. For a team, the button names the team, such as **Connect to Sales**, and Dataleap also asks **Who can use it?** above the button. Answer it before you click. See [Team and Personal accounts](#team-and-personal-accounts).
 
-    - OAuth integrations open a sign-in window. Sign in to the provider and approve the requested access.
-    - Some integrations ask for credentials in a Dataleap dialog.
+    - OAuth integrations open a sign-in window. Sign in to the provider, review the requested access, and approve it.
+    - Some integrations ask for credentials or other configuration in a Dataleap dialog. Enter the details and submit the form.
     - Integrations that need no authorization connect right away.
 
     Some integrations offer a second way to sign in, such as "Use a service account instead", below **Connect**.
   </Step>
+  <Step title="Check the connection">
+    Finish the provider's screen and return to Dataleap. The integration appears in **Integrations**. If it's already connected, Dataleap may reuse the existing connection.
+  </Step>
 </Steps>
 
-Connecting an integration doesn't give every agent access to it. Each agent asks for the tools it needs.
+Connecting an integration doesn't give every agent access to it. Each agent asks for the tools it needs. What an integration can do depends on the integration, the connection type, your account's access, and your workspace's policies.
 
 ## Approve tools for an agent
 
-When an agent needs tools from an integration, its chat shows **Activate connections**. Expand each integration to see the tools it wants to add or remove. Click **Approve all** to activate them, or **Approve** when the card lists one connection.
+Ask the agent to use the integration, for example: *"Find the open Jira issues assigned to me and summarize the blockers."* When it needs tools, its chat shows **Activate connections**. Expand each integration to see the names and descriptions of the tools it wants to add or remove. Some tools use additional credits. Click **Approve all** to activate them and let the agent continue, or **Approve** when the card lists one connection.
 
 <Frame caption="Review the requested tools before activating a connection for an agent.">
   <img src="/images/connections-workflow-permissions.png" alt="An Activate connections card in an agent's chat. Gmail, alice.martin@example.com, requests access to 2 tools. Notion requests access to 4 tools, listed below it: Search Notion, Fetch, Create Pages, and Update Page. Below is an Approve all button." />
@@ -101,14 +104,18 @@ Some built-in tools use credits per call. Integrations with such tools show "Som
 
 ## Team and Personal accounts
 
-Connections you make for yourself are personal, and your personal agents use them. When you connect an account for a team, Dataleap asks **Who can use it?**
+An agent works through the accounts connected to it. Anyone who can use the agent can have it do what its tools allow with those accounts, whoever's accounts they are. So for each account, it helps to know whose it is, which agents use it, who can use those agents, and how to stop it.
+
+Connections you make for yourself are personal. They run with the account you authorized, and your personal agents use them. When you connect an account for a team, Dataleap asks **Who can use it?**
 
 | Option | What it means | When you leave the team |
 |---|---|---|
 | **Agents you approve** | Your own account, added to the team. A team agent can use its tools only after you approve them. Your personal agents can use it too. | The team loses access. |
-| **Any team agent** | An account the team shares, such as a sales mailbox. Any team agent can use it without asking. The option can name the team, such as **Any Sales agent**. | The team keeps access. |
+| **Any team agent** | An account the team shares, such as a sales mailbox. Any team agent can use it without asking. Members' personal agents can too, if the team [allows it](#let-personal-agents-use-a-team-account). The option can name the team, such as **Any Sales agent**. | The team keeps access. |
 
-In the account list, these show as a **Personal account** and a **Team account**. If you aren't sure, choose **Agents you approve**. Your organization can also have connections of its own, such as for Slack, that every agent can use.
+In the account list, these show as a **Personal account** and a **Team account**. If you aren't sure, choose **Agents you approve**, and check which option is selected before you continue. Your organization can also have connections of its own, such as for Slack, that every agent in the organization can use.
+
+Some integrations don't sign in to anyone's account, for example one that uses a credential your admin set up. Dataleap doesn't ask about those, and any team agent can use them.
 
 <Frame caption="A Personal account stays yours, and you approve the tools agents use. A Team account belongs to the team.">
   <img className="block dark:hidden" src="/images/team-accounts-light.svg" alt="The two kinds of account in a team. A Personal account, chosen with Agents you approve, is your own account added to the team: team members ask you before an agent uses it, and the team loses it when you leave. A Team account, chosen with Any team agent, is an account the team shares: any team agent can use it without asking, and the team keeps it after you leave." />
@@ -117,33 +124,98 @@ In the account list, these show as a **Personal account** and a **Team account**
 
 ### Add an account you already connected
 
-You don't have to sign in again to use your own account in a team. In **Settings** > **Integrations**, open the account's menu, choose **Add to team**, and pick the team. You can also pick it under **Use an account you already connected** when you add an integration for a team, or ask a team agent to use your account and approve its tools. It stays your Personal account.
+You don't have to sign in again to use your own account in a team. It stays your Personal account, and your personal agents keep using it.
 
-### Approve someone's request for your account
+| Where you are | What to do |
+|---|---|
+| **Settings** > **Integrations** | Open the account's menu, choose **Add to team**, and pick the team. |
+| Adding an integration with a team selected | Click your account under **Use an account you already connected**. |
+| A team agent's chat | Ask the agent to use your account. When you approve its tools, the account is added to the team. |
 
-When a team agent needs tools from someone's Personal account, its **Activate connections** card says **Needs** *name*'s **approval**. Anyone who can edit the agent asks the owner from the card. The owner gets an email naming the agent, the tools, and who can use the agent, and clicks **Approve** or **Decline**. An approval covers those tools on that one agent. A request closes after 14 days if nobody decides.
+A personal Slack account can't be added to a team. See [Which Slack connection to use](#which-slack-connection-to-use).
+
+### Approve tools from someone's Personal account
+
+A team agent can't use a Personal account until its owner approves the tools the agent asks for. An approval covers those tools on that one agent. If a request needs both a Team account and someone's Personal account, each kind gets its own card, so you can approve the Team account without waiting for that person.
+
+<Steps>
+<Step title="Ask the account's owner">
+
+You have to be in the team and able to edit the agent. When the agent needs someone else's Personal account, its **Activate connections** card names the owner, for example **Needs Nina's approval**. Click **Ask Nina**, add a note if you like, and click **Send to Nina**. The request names the tools.
 
 <Frame caption="The Team account can be approved right away. Nina's Personal account needs Nina's approval.">
   <img src="/images/accounts-ask-owner.png" alt="Two Activate connections cards in a team agent's chat. The first asks for 3 tools from HubSpot, a Team account: Search Contacts, Get Deal, and Create Note, with an Approve button. The second asks for Create Draft and Send Message from Gmail, the Personal account nina.alvarez@example.com. It says Needs Nina's approval, then Already approved: Get Thread Messages and Search Threads, with an Ask Nina button." />
 </Frame>
 
+</Step>
+<Step title="The owner decides">
+
+The account's owner gets an email naming the agent, the tools, and who can use the agent. Clicking **Approve** or **Decline** opens the request in Dataleap and decides right away. An owner who can edit the agent can also decide on the card in its chat.
+
+A request closes after 14 days if nobody decides. The person who asked can withdraw it before that.
+
+</Step>
+<Step title="The agent gets the tools">
+
+Approving turns on the tools in the request. To add another tool from the same account later, someone has to ask again, for that tool only. Tools the owner approved before show as **Already approved**.
+
+</Step>
+</Steps>
+
+Nobody has to ask the account's owner when:
+
+- The owner turns on tools from their own account.
+- Someone turns off a tool, or turns an approved tool back on while the account is still on the agent.
+- The owner [moves their agent into the team](/share/teams#move-an-agent-into-a-team). The tools it uses at that moment count as approved.
+- The owner [made a Team account their Personal account](#take-back-a-team-account-you-connected-with-your-own-email). The tools the team's agents used at that moment count as approved.
+
 ### See which agents use an account
 
-Click an account in **Settings** > **Integrations** to open its details. **Owned by** says who controls it, and the list below shows the agents that use it, grouped by team. Click an agent to see the tools it uses and who can use the agent. For a Personal account, **Remove from this agent** takes your account off that agent.
+Click an account in **Settings** > **Integrations** to open its details. To see all the accounts in a team, open the team, click **Settings**, and go to the **Integrations** tab.
+
+- **Account** is the email or name the account is signed in with. Some integrations don't provide one.
+- **Owned by** says who controls it: you, a teammate, a team, or your organization.
+- **Connected by** is the member who connected a Team account.
+
+Below, the details list the agents that use the account, grouped by team, with your own under **Your personal agents**. In a team's **Integrations** tab, they list that team's agents only. In **Settings** > **Integrations**, you see every agent that uses your Personal account, even one that's hidden from its team. For a Team account, agents you don't have access to show as a number.
 
 <Frame caption="The details of a Personal account: who owns it and which agents use it.">
   <img src="/images/accounts-details.png" alt="The Integrations settings with a Gmail account selected in the list. Its details show Account alice.martin@example.com and Owned by You. Below, Sales agents lists Inbound lead replies with 2 tools and Quote follow-up with 3 tools, and Your personal agents lists Meeting follow-ups with 2 tools." />
 </Frame>
 
+Click an agent to see the tools it uses from the account. Below, **Who can use it** lists who can use the agent:
+
+- The team, with its number of members and their role, when the team has **Can use** or **Can edit**.
+- People and other teams the agent is shared with, or everyone in your organization.
+- The agent's owner and the team's admins.
+
+For a Team account, you see people's names only if you can edit the agent. Otherwise, you see how many there are. To change who can use an agent, see [Share an Agent](/share/share-an-agent).
+
 <Frame caption="One agent that uses your Personal account: its tools, who can use it, and how to take your account off it.">
   <img src="/images/accounts-agent-access.png" alt="The details of the agent Quote follow-up, owned by the Sales team. It uses 3 tools from Gmail: Create Draft, Get Thread Messages, and Search Threads. Who can use it lists 6 Sales members with Can edit, Alice Martin (you) as Owner, Priya Nair with Can use, and Nina Alvarez with Can manage. Below is Remove from this agent." />
 </Frame>
 
-To see all the accounts in a team, open the team, click **Settings**, and go to the **Integrations** tab. There you can let members' personal agents use a Team account (**Can be used in**), or take a Personal account out of the team with **Remove from** *team*.
+### Let personal agents use a Team account
+
+Only the team's agents can use a Team account at first. To let members use it in their personal agents too, open the team's **Settings**, go to the **Integrations** tab, and click the account. Under **Can be used in**, choose the option for the team's agents and members' personal agents, such as **Sales agents and members' personal agents**, instead of **Sales agents only**. Any team member can change it.
+
+When you switch back, Dataleap first lists the members whose personal agents lose access. Each affected agent gets a notice in its setup chat.
 
 ### Take back a Team account you connected with your own email
 
-If you connected a Team account with the email you use for Dataleap, the team's agents act as you through it. Right after you connect, Dataleap may show **This looks like your account**. Click **Make it my Personal account** to keep it in the team as your Personal account, or find the same option later in the account's details. The team's agents keep the tools they use today, and new tools need your approval. This isn't available for Slack.
+If you connected a Team account with the email you use for Dataleap, the team's agents act as you through it, even after you leave the team. You can make it your Personal account while you're in the team, if you connected it yourself. A Team account with any other email, or one a teammate connected, can't become yours. This isn't available for Slack.
+
+For most integrations, Dataleap shows **This looks like your account** right after you connect. Click **Make it my Personal account**, or **Keep as Team account** to leave it as it is. Later, you find **Make it my Personal account** in the account's details.
+
+The account stays in the team, now as your Personal account:
+
+- The team's agents keep it, with the tools and triggers they have today.
+- New tools need your approval.
+- Team members' personal agents that used it lose access, and their owners get a notice. When you start from the account's details, Dataleap first lists whose agents those are and asks you to confirm.
+
+If a Team account can't become yours and shouldn't be used anymore, any member of the team can [disconnect](#disconnect-an-integration) it.
+
+When an admin removes a member from a team, the team keeps its Team accounts, including ones the member connected with their own email, so its agents can still act as that person through them. The dialog lists them under **Team accounts that look like** and the person's name. Only that person can make such an account personal, and only while they're in the team. If the team shouldn't use it anymore, disconnect it.
 
 ## Which Slack connection to use
 
@@ -163,12 +235,39 @@ If your agent can't find or read a private channel or DM, it's probably using th
 A personal Slack account can't be added to a team. Team agents use the organization's Slack connection.
 
 <Note>
-  If your admin installed Slack without user permissions, personal connections aren't available.
+  If your admin installed Slack without user permissions, personal connections aren't available, and the org-wide connection is your only option.
 </Note>
+
+## Stop an agent from using an account
+
+Pick what should stop using the account:
+
+| What should stop | What to do |
+|---|---|
+| One tool on an agent | Anyone who can edit the agent can ask it in its chat to stop using the tool, and approve the card. The account's owner isn't asked. |
+| One agent using your Personal account | In the account's details, click the agent and choose **Remove from this agent**. |
+| One agent using a Team account | If you can edit the agent, open **Workflow** > **Tools** and choose **Remove** in the account's menu. This also turns the agent off, unless you clear **Deactivate this agent**. |
+| One team using a Personal account | [Remove the account from the team](#remove-a-personal-account-from-a-team). |
+| Members' personal agents using a Team account | Under **Can be used in**, choose the team's agents only, such as [**Sales agents only**](#let-personal-agents-use-a-team-account). |
+| Every agent | [Disconnect](#disconnect-an-integration) the account. You can disconnect your own accounts, and any member of a team can disconnect its Team accounts. |
+
+When an account comes off an agent, its triggers there are removed too. An agent left without triggers is turned off, unless it's [shared with **Can use**](/share/share-an-agent#change-or-remove-someones-access). Turning off an account's last tool on an agent also takes the account off that agent.
+
+When your Personal account comes off an agent, the tools you approved there are forgotten. For someone else to use your account there again, they have to ask you. If your account was your only access to the agent, you lose the agent too.
+
+If you leave a team, your Personal accounts leave with you, and some Team accounts can come along. See [Leave a team](/share/teams#leave-a-team).
+
+### Remove a Personal account from a team
+
+Open the team's **Settings**, go to the **Integrations** tab, and choose **Remove from** and the team's name, such as **Remove from Sales**, in the account's menu. Any team member can do this. For your own account, the same choice is in **Settings** > **Integrations**, in the menu next to the team's agents.
+
+The account stays its owner's, and only the owner can add it to the team again. Before you confirm, Dataleap lists the agents that lose it. If it's not your account, the list leaves out agents you don't have access to, so more agents may lose it than you see.
+
+A Team account has **Disconnect** instead, because it belongs to the team.
 
 ## Disconnect an integration
 
-Disconnect an integration when Dataleap should stop using it.
+Disconnect an integration when Dataleap should stop using it. If agents use it, review them before you confirm.
 
 <Warning>
   Disconnecting removes the account from every agent that uses it, including your teams' agents if you added it to a team. It doesn't delete any data in the external app.
@@ -182,16 +281,18 @@ Disconnect an integration when Dataleap should stop using it.
     The dialog lists the agents that use the account, grouped by whose agents they are. Agents you can't open show as a number.
   </Step>
   <Step title="Choose what happens to those agents">
-    The dialog offers to turn them off, for example **Turn off all 3 agents**. It's selected by default. If you clear it, the agents stay on without the account's tools. Either way, the account's triggers are removed, and an agent left with no trigger is turned off unless it's [shared with **Can use**](/share/share-an-agent).
+    The dialog offers to turn them off, for example **Turn off all 3 agents**. It's selected by default. Leave it selected unless you've already replaced the connection and are ready to update the affected agents.
+
+    If you clear it, the agents stay on without the account's tools. Either way, the account's triggers are removed, and an agent left with no trigger is turned off unless it's [shared with **Can use**](/share/share-an-agent#change-or-remove-someones-access). Each agent's setup chat gets a notice about what was removed.
   </Step>
   <Step title="Confirm">
-    Click **Disconnect**.
+    Click **Disconnect**. Dataleap removes the account from every agent that uses it, and turns those agents off if you left the option selected.
   </Step>
 </Steps>
 
-Any member of a team can disconnect its Team accounts, which affects every agent that uses them. Coordinate with the team first. To take your own account out of one team without disconnecting it, remove it from the team instead.
+Any member of a team can disconnect its Team accounts. That affects every team agent that uses the account, and members' personal agents that use it, so coordinate with the team first. To take your own account out of one team without disconnecting it, [remove it from the team](#remove-a-personal-account-from-a-team) instead.
 
-Some providers keep their own record of the authorization. If the provider still lists Dataleap under **Authorized apps**, **Connected applications**, or similar, remove Dataleap there too.
+For supported integrations, Dataleap also removes the connection on the provider's side. Some providers keep their own record of the authorization. If the provider still lists Dataleap under **Authorized apps**, **Connected applications**, or similar, remove Dataleap there too.
 
 ## Delete your data
 
@@ -211,7 +312,7 @@ To remove Dataleap's access to an app and delete the data Dataleap received from
   </Step>
 </Steps>
 
-If a connection stops working, see [Troubleshooting](/troubleshooting).
+If a connection stops working, see [Common problems](/faq#common-problems).
 
 <AccordionGroup>
   <Accordion title="Does every agent get access when I connect an account?">
@@ -221,11 +322,12 @@ If a connection stops working, see [Troubleshooting](/troubleshooting).
     Only through team agents, and only for tools you approve, if you added it as a Personal account. A Team account can be used by any team agent without asking.
   </Accordion>
   <Accordion title="What happens to my accounts when I leave a team?">
-    Your Personal accounts leave with you, and team agents lose their tools. Team accounts stay with the team.
+    Your Personal accounts leave with you, and team agents lose their tools. Team accounts stay with the team. See [Leave a team](/share/teams#leave-a-team).
   </Accordion>
 </AccordionGroup>
 
 {/* Sources:
    build/connect-your-tools.mdx and share/connected-accounts.mdx (docs-loop at tahoe 6a6d4be0), merged for PR 3; re-read at tahoe 9f6eaadc4.
+   Content-preservation audit (Nov 30 2026): restored Rizqi's and Wina's facts from both old pages (who can use an account's agents, account details fields, approval request steps, no-ask cases, Can be used in, stop-using table, remove from team, admin removes a member, disconnect details).
    The "Delete your data" heading (#delete-your-data) is the data deletion URL registered in the Meta app for App Review. Do not rename it.
    Who can use it? options: frontend/src/components/connection-account-kind.tsx:80-91 (tags Personal account / Team account). */}

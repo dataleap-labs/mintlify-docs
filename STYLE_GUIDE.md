@@ -28,7 +28,7 @@ Aim for pages a reader can scan in a minute. If a page grows past a few screens,
 
 - Page titles and sidebar labels: **Title Case** ("Your First Agent", "Share an App", "Bring Your Own Keys").
 - Headings inside a page: **sentence case** ("Turn an agent off", "Why runs fail").
-- Prefer task or noun headings over questions, except in FAQ accordions and on the Troubleshooting page, where the question is the heading.
+- Prefer task or noun headings over questions, except in FAQ accordions (including its Common problems section), where the question is the heading.
 - Don't number pages or groups. There are no chapters.
 
 ## Formatting

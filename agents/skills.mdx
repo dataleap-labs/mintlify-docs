@@ -33,7 +33,7 @@ Inside, a skill is a set of clear instructions:
 
 When one part of an agent you built is reusable, tell Dataleap in the agent's chat: *"Create a skill out of the scoring logic for new candidates."* It drafts the name, description, and instructions from what you built, and saves the skill once you confirm.
 
-The agent decides who else gets the skill. A skill created through a personal agent stays private to you. A skill created through a [team agent](/share/teams) is still yours, but it's shared with that team as **Can edit**, so teammates can use it and refine it.
+The agent decides who else gets the skill. A skill created through a personal agent stays private to you. A skill created through a [team agent](/share/teams) is still yours, but it's shared with that team as **Can edit** in the same step. The agent can use it from your next message, and a teammate can ask the same agent to refine it.
 
 You can also ask for a script, a template, or a long reference document. The agent adds them as [bundled files](#bundled-files).
 
@@ -44,7 +44,7 @@ You can also ask for a script, a template, or a long reference document. The age
 </Tab>
 <Tab title="From the Skills section">
 
-Open **Skills** in the sidebar, click **Add Skill**, and choose **Create in Chat**, **Create Manually**, or **Import Skill**.
+Open **Skills** in the sidebar, click **Add Skill**, and choose **Create in Chat**, **Create Manually**, or **Import Skill** (if the standard already exists as a file).
 
 <Frame caption="Add Skill: create in chat, write it manually, or import a skill file.">
   <img src="/images/skills-add-skill-menu.svg" alt="The Add Skill dropdown with the options Create in Chat, Create Manually, and Import Skill" />
@@ -77,17 +77,21 @@ A skill can reach three levels:
 | Team | Everyone in a [team](/share/teams), with **Can view and use** or **Can edit**. |
 | Org | Everyone in your organization, with **Can view and use**. Use this for company-wide standards, such as metric definitions. |
 
-To share a skill, open it, open its actions menu, and choose **Share**. You can also share with individual people. The **Skills** section lists your own skills under **Your Skills**, and skills others shared with you under **Shared With You**.
+To share a skill, open it, open its actions menu, and choose **Share**. You can also share with individual people.
+
+A skill you create through a team agent is listed under **Your Skills** as **Shared**, with that team set to **Can edit**. You stay the owner. To change the team's access, open **Share** and set the team to **Can view and use**, or remove it. The **Skills** section lists your own skills under **Your Skills**, and skills others shared with you under **Shared With You**.
 
 Your workspace admin can turn off skills shared with the whole organization. See [Models](/admin/models).
 
 ## Import and export skills
 
+A skill doesn't have to start in Dataleap, and it doesn't have to stay there. Import a standard you already wrote somewhere else instead of retyping it, or export a skill as a file.
+
 ### Import a skill
 
 In **Skills**, click **Add Skill** and choose **Import Skill**. Drop a file onto the dialog or click **Browse files**. Dataleap accepts `.md`, `.zip`, and `.skill` files, including an Agent Skills ZIP exported from another platform.
 
-**Review Skill Import** shows the **Name**, **Description**, **Bundled Files**, and **Instructions** it found. Fix the name or description if needed. Skill names must be unique. Click **Import Skill** to save.
+Nothing is saved yet. **Review Skill Import** shows the **Name**, **Description**, **Bundled Files**, and **Instructions** it found. Fix the name or description if needed. Skill names must be unique, so rename it here if you already have a skill with that name. Click **Import Skill** to save, or **Cancel** to drop it.
 
 | Limit | Maximum |
 |---|---|
@@ -96,21 +100,21 @@ In **Skills**, click **Add Skill** and choose **Import Skill**. Drop a file onto
 | One bundled file | 25 MB |
 | The skill's instructions | 256 KB |
 
-An upload over a limit is refused with a message that names the limit. A larger file shows "File is too large. The maximum is 30 MB."
+An upload over a limit is refused with a message that names the limit, so nothing is half-imported. A larger file shows "File is too large. The maximum is 30 MB."
 
 ### Export a skill
 
-Open the skill, open its actions menu, and choose **Export**. You get a ZIP with the instructions and bundled files, in the Agent Skills format.
+Open the skill, open its actions menu, and choose **Export**. You get a ZIP with the instructions and bundled files, in the Agent Skills format. Use it to archive the skill, hand it to someone outside your team, or load it into another tool that reads the Agent Skills format.
 
 ### Replace a skill's contents
 
-Open the skill, click **Edit**, and choose **Upload**. **Upload Skill Content** accepts the same files as an import. You need edit access to the skill.
+When a skill's source of truth lives outside Dataleap, you don't have to delete the skill and import a new copy. Open the skill, click **Edit**, and choose **Upload**. **Upload Skill Content** accepts the same files as an import. You need edit access to the skill.
 
 <Frame caption="Edit: rewrite the skill here, take it to chat, or upload a file that replaces it.">
   <img src="/images/skills-upload-menu.svg" alt="The Edit dropdown on a skill page with the options Edit, Edit in Chat, and Upload" />
 </Frame>
 
-Under **Replace Skill Contents**, Dataleap lists the bundled files your upload doesn't include. Click **Replace Contents** to apply it.
+One upload replaces the instructions and the bundled files together, so you review it first. Under **Replace Skill Contents**, Dataleap lists the bundled files your upload doesn't include; they're removed when you confirm. Click **Replace Contents** to apply it.
 
 <Warning>
   Replacing swaps the whole skill. Bundled files missing from your upload are removed. Export the skill first if you want a backup.
@@ -118,7 +122,7 @@ Under **Replace Skill Contents**, Dataleap lists the bundled files your upload d
 
 ## Bundled files
 
-A skill can carry files next to its instructions. On the skill's page, they're under **Other Files**, with each file's path and size. The agent sorts them into three folders:
+A skill can carry files next to its instructions, which keeps the instructions short. On the skill's page, they're under **Other Files**, a row with the number of files and their total size. Open it to see each file's path and size. The agent sorts them into three folders:
 
 | Folder | What goes there |
 |---|---|
@@ -126,11 +130,13 @@ A skill can carry files next to its instructions. On the skill's page, they're u
 | `references/` | Longer documentation the agent reads only when it needs it. |
 | `assets/` | Templates and files the workflow uses. |
 
-You can download any bundled file, and edit Markdown files in place if you have edit access. To add or remove files, upload new contents, or ask the agent in chat:
+You can download any bundled file, and edit Markdown files in place if you have edit access. Other text files open read-only, and anything else is download-only.
+
+The skill's page doesn't let you add or remove a file. To change which files a skill carries, [replace its contents](#replace-a-skills-contents) with an upload, or ask the agent in chat:
 
 > "Add this report template to the *Pricing Methodology* skill, and point the instructions at it."
 
-The agent shows the name, description, instructions, and the resulting list of bundled files, and waits for your approval.
+The agent stages the files, shows the name, description, instructions, and the resulting list of bundled files, and waits for your approval before saving.
 
 <Warning>
   Read the file list before you approve. A file missing from it is removed from the skill.

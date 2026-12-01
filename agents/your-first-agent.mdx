@@ -101,7 +101,7 @@ Messages are numbered in the order they will be sent. Each has three actions:
 | Action | What it does |
 | --- | --- |
 | **Send now** | Sends that message into the running work instead of waiting its turn. |
-| **Edit** | Puts the message back in the message box so you can change it. |
+| **Edit** | Puts the message back in the message box so you can change it. Clear what you have typed first; it won't overwrite it. |
 | **Discard** | Removes the message. |
 
 The queue sends one message at a time, when the current work finishes or fails. If a message can't be sent, it stays at the top and holds the rest back until you **Retry** or discard it.
@@ -109,6 +109,8 @@ The queue sends one message at a time, when the current work finishes or fails. 
 <Note>
   The queue lives in your browser, for this chat. It survives a page reload and is shared between tabs in the same browser, but it doesn't follow you to another browser or device.
 </Note>
+
+A colleague with [**Can use**](/share/share-an-agent) on an agent gets the same two choices, with their own queue.
 
 When someone else's message is being worked on, you see "{Name}'s message is being worked on. Yours sends next."
 
@@ -134,7 +136,7 @@ When a result isn't what you wanted, say in the same chat what was wrong and wha
 
 Every correction is saved and applies to every run after it. The first version might disappoint you; a new coworker also needs time to learn your preferences.
 
-Every run gets a status, such as **Success**, **Degraded**, or **Failed**. [Runs](/agents/runs) explains each status and how to correct one that's wrong.
+Every run gets one of four statuses in the agent's **Runs** list: **Success**, **Degraded**, **Failed**, or **Completed**. [Runs](/agents/runs) explains each status and how to correct one that's wrong.
 
 <CardGroup cols={2}>
   <Card title="Integrations" icon="plug" href="/agents/integrations">

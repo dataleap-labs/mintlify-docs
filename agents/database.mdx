@@ -8,7 +8,7 @@ Every agent has a database of its own. When the agent saves something there, it'
 There is nothing to set up. Ask the agent to keep track of something, and it saves it.
 
 <Note>
-  You need **Can edit** or more on the agent to open its database. **Can use** isn't enough.
+  Access follows the agent: only people with **Can edit** or more on the agent can open its database, and the page asks them to sign in first. [**Can use**](/share/share-an-agent) isn't enough.
 </Note>
 
 <Frame caption="One database per agent, carried from one run to the next.">
@@ -39,13 +39,17 @@ Say what to remember and why. The agent works out the tables it needs.
 | Fix a wrong entry | "Remove the duplicate entry for invoice 1042 from your records." |
 | Start fresh | "Clear the weekly totals and start tracking again from today." |
 
+The agent reads that data back on later runs, so a comparison like the one above draws on real history instead of starting from zero.
+
 ## Open the data
 
 Open the agent, click **Workflow** in the top right, and select the **Storage** tab. **Database** lists the agent's tables under **Tables**. Pick a table to read its rows. Use **Refresh** to load the latest data.
 
-If the agent hasn't saved anything yet, you see "Database keeps the data your agent saves, like the leads or records it tracks." Click **Ask the agent to store data** to start in the chat.
+If the agent hasn't saved anything yet, you see "Database keeps the data your agent saves, like the leads or records it tracks." Click **Ask the agent to store data** to start in the chat. The agent creates its database the first time it saves data.
 
-Click **Open full view** to open the database on its own page. There you can sort by any column, search every row of a table, and page through with **Previous** and **Next**. The search covers the whole table, not just the page you see.
+Click **Open full view** to open the database on its own page. Choose a table from **Tables** on the left. Click any column heading to sort by it, and page through with **Previous** and **Next**.
+
+The search box above the table searches the whole table, not just the page you see. It matches your text against every column, so you can find a row by an order number, a name, or anything else it contains.
 
 <Frame caption="A table open in the full view.">
   <img src="/images/agent-database-view.png" alt="The read-only database viewer with a table open" />
@@ -55,7 +59,7 @@ The viewer is **Read only**. You can read, sort, search, and download, but not a
 
 ## Export a table
 
-Click **Export**, then choose **Export as CSV** or **Export as Excel**. If a search is active, you get only the matching rows, in the order shown. One export is capped at 32 MiB. For a very large table, choose CSV, the smaller format.
+Click **Export**, then choose **Export as CSV** or **Export as Excel**. The file matches what you see: if a search is active, you get only the matching rows, sorted the way you sorted them on screen. One export is capped at 32 MiB. For a very large table, choose CSV, the smaller format.
 
 ## Protect rows
 

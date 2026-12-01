@@ -29,7 +29,7 @@ Ask your agent for an app and it builds a small web app: a tracker, a review que
 
 ## Before you start
 
-- **Your agent can only show what it can reach.** For live data from a tool, [connect the integration](/agents/integrations) first. Anything people enter in the app is saved in the agent's database, so there is nothing to set up for that.
+- **Your agent can only show what it can reach.** For live data from a tool, [connect the integration](/agents/integrations) first. For figures from a file or from the chat, upload the file as [knowledge](/agents/add-knowledge) or paste the figures in, and ask your agent to save them in its database for the app. Anything people enter in the app is saved in the agent's database, so there is nothing to set up for that.
 - **One app per agent.** Your agent builds new requests into the app it already has. It replaces the app only when you confirm, and the old address stops working straight away.
 - **You need Can edit or Can manage** on the agent to build or change its app.
 
@@ -57,29 +57,50 @@ A dashboard is a typical use case for an app. Because an app reads current data 
 - "Show last month's support tickets as charts and a table the team can filter by category."
 - "Put our office locations on a map new starters can open."
 
-Ask for what the page should show by name:
+Your agent chooses the layout. Ask for what the page should show by name:
 
 | Ask for | What you get |
 |---|---|
-| Headline numbers | A summary across the top with the figures that matter |
+| Headline numbers | A summary across the top: the figures that matter, each with the context that makes it mean something |
 | Filters | Controls that narrow the page to a region, a period, or an owner |
-| Charts | Bar, line, area, and other charts of the data |
-| Detail tables | Tables people can search, sort, and group |
-| Maps | An interactive map with your locations marked on it |
+| Charts | Bar, line, area, and doughnut charts, and richer mixed charts when one page needs several views of the same data |
+| Detail tables | Grouped tables with units and aligned numbers, which people can search and sort |
+| Maps | An interactive map you can pan and zoom, with your locations marked on it |
+| Diagrams | Flows, org charts, and process maps |
+
+Filters are the ones worth asking for by name. A filter, a toggle between two views, or a search box over a long table lets everyone you share the app with ask their own follow-up question of the figures.
+
+When the figures come from data your agent collects and saves, such as weekly totals, a [trigger](/agents/triggers) can run the agent on a schedule so the app always shows the latest.
 
 ## Add a button that runs an agent
 
-An app can carry a button that asks an agent to do some work: refresh the figures, look into the row someone picked, or file what they typed as a ticket. Ask for it in those words, and name the agent:
+An app can carry a button that asks an agent to do some work: refresh the figures, look into the row someone picked, or file what they typed as a ticket. A **Refresh** button is the common case, but it can be any request you would otherwise type into a chat. Ask for it in those words, and name the agent:
 
 - "Add a Refresh button that asks you to update the figures."
 - "Add a Look into this button to each row that asks my Account Research agent to dig into that account."
 
 Your agent adds a button like this only when you ask for one. Asking for an app, a form, or filters never gets you one on its own.
 
+The agent you name can be the app's own agent. For a **Refresh** button that's usually what you want: the agent that built the app is the one that knows where its figures come from.
+
 - **Everyone who can open the app can press it.**
 - **It runs only when someone presses it.** An app never starts an agent on its own, for example when the page loads.
 - **The app shows how it went.** Your agent builds the button to show that the work is running. A quick answer can come straight back to the page, and the app says plainly if the agent needs more information or the run didn't finish.
 - **The agent you name pays for its run** and works the way it always does, with its own instructions and integrations. The app can call its own agent, or another agent with the same owner that its agent can call. See [Agent-to-Agent Communication](/agents/agent-to-agent).
+
+### What to use a button for
+
+Each button sends the agent a message. Most of the time that message is fixed: you say what it should be when you ask for the button, and every press sends the same request. It can also be built from the app, so the agent hears which filter is selected, which row was picked, or what someone typed in. A box to type into is optional. Plenty of useful buttons don't need one.
+
+| Ask for | What pressing it does |
+|---|---|
+| A **Refresh** button | The agent updates the figures with current data. |
+| A report for a different period or region | The button sends the choice along with the request, so the agent works on last quarter, or another region, instead of the default. |
+| A **Look into this** button next to each row | The agent digs into the one deal, ticket, or account that was picked. |
+| A **Report a problem** button | The agent files what was typed as a ticket in the tracker it's connected to. |
+| A **Send to the team** button | The agent posts the current summary wherever your team reads it. |
+
+What a button can achieve depends on the agent you name. It's a way to ask, not a new set of powers: if that agent can't reach your tracker, a button won't file the ticket. Pressing the button starts the run, so ask for a label that says plainly what pressing it does.
 
 ## Show each person their own view
 
@@ -114,3 +135,10 @@ Your agent builds views like this only when you ask. It never adds a login page 
     No. A copy of the agent, or an agent deployed from a [template](/share/templates), starts without an app.
   </Accordion>
 </AccordionGroup>
+
+{/* Sources:
+   Product: dataleap-labs/tahoe PR #917 and follow-ups; ADRs 0072, 0073, 0074, 0075, 0086; read at tahoe main 488c5f74 (2026-10-19).
+   UI strings: interface-section.tsx, share-interface-popover.tsx, interface-analytics-view.tsx, interface-preview-card.tsx, interface-gateway/src/pages.ts.
+   Requested in #docs-ideas by Wina Tungmiharja, 2026-10-20.
+   Guests and per-viewer views: tahoe PR #1011 (ADR 0096) and ADR 0102; share-interface-popover.tsx, interface-guests.ts, -guest-sign-in.tsx, guest_emails.go, grants.go, agent_access.go, apps SKILL.md; read at tahoe main 04b4aadd (2026-10-30).
+   Dashboard use case and button uses: carried over from the former scale/dashboards.mdx (Build a dashboard; a dashboard can carry a button that runs an agent). */}
