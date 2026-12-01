@@ -9,7 +9,7 @@ This file adds the working context from the docs rebuild (July 2026).
 - Preview: `mint dev` on localhost:3000, hot-reloads on save. Verify with `mint validate` and `mint broken-links` before finishing.
 - Simon has reviewed ALL chapters page by page (Jul 2026), including admin (rewritten from real admin-panel screenshots) and FAQ.
 - Sharing decisions: locked templates are a section of `share/templates.mdx`; NO "sharing by copying" anti-pattern anywhere; no trigger-copy warning on `share/teams.mdx` (canonical stays on `agents/triggers.mdx`); Teams kept short and purpose-first.
-- Admin chapter reflects the real admin panel (app.dataleap.ai/admin): Organization (org-wide system prompt), Members/Teams, Budgets (hard weekly caps, user→team→org-default resolution), Analytics (per-agent list with AI summaries), Integrations & Permissions (tool-level allow/deny), Tool Requests, Integration Activity, MCP servers. (Renamed from Apps & Permissions / App Activity in Oct 2026.)
+- Admin tab (PR 4, Nov 2026): one page per admin area in six groups (Workspace, Integrations, Manage Agents, Usage & Billing, Models, Security & Governance; see `docs-plan/research.md`). Click paths start at **Workspace Settings** and name the real sidebar section (**Management**, **Usage & Billing**, **Models & Skills**, **Integrations**, **Chat Apps**); never **Controls**. API keys are canonical on `developer/authentication.mdx`. Never document the API keys' ready-made agent instructions (Jan).
 - Upload limit is 50 MB for both a chat attachment and a Knowledge document (FAQ + add-knowledge, Aug 2026).
 
 ## Structure & storyline

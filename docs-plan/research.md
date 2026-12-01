@@ -1,7 +1,7 @@
 # Docs restructure: research and plan
 
 Date: 2026-11-30. Source of truth: tahoe `origin/main` @ `9f6eaadc4`.
-Status: approved plan (product owner decisions of 2026-11-30). User tab moved in PR 3; Admin and Developer pages not yet moved.
+Status: approved plan (product owner decisions of 2026-11-30). User tab moved in PR 3, Developer tab in PR 5, Admin tab in PR 4. Next: move the docs into tahoe (see the last section).
 Inputs: `.context/research/{decisions,user,admin,developer}.md`. Where a research file disagrees with `decisions.md`, this file follows `decisions.md`.
 
 How to use this file: one section per tab. Each page entry is the brief for whoever writes that page. Tahoe paths are relative to `tahoe/code`; shorthand `R/` = `frontend/src/routes/(app)/`, `A/` = `R/agents/$id/`, `AD/` = `R/admin/`.
