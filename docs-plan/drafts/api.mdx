@@ -1,0 +1,129 @@
+---
+title: "Use the Dataleap API"
+sidebarTitle: "Dataleap API"
+description: "Read your organization's cost, agent, and compliance data from your own tools with an organization API key."
+---
+
+The Dataleap API lets your own tools read your organization's data: a finance tool, a data warehouse, a scheduled report, or a SIEM. It only reads. It changes nothing in Dataleap.
+
+Every request uses an organization **API key**. The key belongs to the organization, not to a person, and reads data across the whole organization, limited to the key's scopes.
+
+<Info>
+  The Dataleap API is only available on Enterprise plans, including an Enterprise trial. **Owners**, **Admins**, **Security reviewers**, and custom roles with **Organization API keys** set to **Manage** can create and revoke keys. With **View**, a custom role can see the keys. See [Organization roles](/admin/users-and-roles#organization-roles).
+</Info>
+
+To work with Dataleap as yourself from an AI client instead, use the [MCP server](/developer/mcp-server).
+
+## Create an API key
+
+<Steps>
+  <Step title="Open API Keys">
+    Open **Workspace Settings** from your profile menu, choose **API Keys** under **Integrations**, and click **Create key**.
+  </Step>
+  <Step title="Name the key">
+    Under **Name**, enter a name that identifies its owner, such as the tool or team that will use it.
+  </Step>
+  <Step title="Choose scopes">
+    Set each data area the key needs to **Read**, and leave the rest at **None**. A key needs at least one scope. See [Scopes](#scopes).
+  </Step>
+  <Step title="Set an expiry">
+    Under **Expiration**, pick **Never**, **30 days**, **90 days**, **1 year**, or **Custom** to choose a date. A key with an expiry stops working at the end of that day.
+  </Step>
+  <Step title="Copy the key">
+    Click **Create key**, then copy the key before you click **Done**. Dataleap shows it only once.
+  </Step>
+</Steps>
+
+For tracking and revoking keys, see [Keep track of keys and revoke them](/admin/credits-and-usage#keep-track-of-keys-and-revoke-them).
+
+<Warning>
+  Treat the key like a password. Anyone who has it can read whatever its scopes allow, including member names and email addresses.
+</Warning>
+
+## Scopes
+
+Each scope lets the key read one area. You can only add a scope for data your own role can see. A scope you can't add is locked and shows **Your role can’t grant this access**. For example, an **Admin** can't add **Activities** or **Chats and Runs**, because Admins don't see **Integration Activity**.
+
+| Group | Scope | What the key reads |
+|---|---|---|
+| **Usage** | **Cost and usage** | Your organization's cost and usage data. |
+| **Usage** | **Agents** | Every agent's purpose, owner, status, triggers, integrations, apps, and daily run counts. Never the agent's instructions. |
+| **Compliance** | **Activities** | Admin, security, and tool-call events, for a SIEM. Never a tool's input or output. |
+| **Compliance** | **Members and roles** | The organization, its active members, and its roles with what each grants. |
+| **Compliance** | **Chats and Runs** | Every setup chat and run, with its messages, tool inputs, and tool results, for eDiscovery. |
+| **Legacy** | **Integration activity** | The [Integration Activity](/admin/connected-apps-management#integration-activity) record, for a SIEM. Being replaced by **Activities**. |
+
+## Make a request
+
+Send every request to this base URL:
+
+```text
+https://api.dataleap.ai
+```
+
+Put the key in the `Authorization` header as a bearer token. Never put it in the URL or the request body.
+
+```bash
+curl --get 'https://api.dataleap.ai/v1/admin/cost-usage' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'starting_date=2026-11-01' \
+  --data-urlencode 'ending_date=2026-12-01' \
+  --data-urlencode 'group_by=team,agent'
+```
+
+This returns November's daily cost and token usage, broken down by team and agent.
+
+## What you can read
+
+| Scope | Endpoint | Returns |
+|---|---|---|
+| **Cost and usage** | `GET /v1/admin/cost-usage` | Daily token usage, charged tool calls, and cost, for up to 31 days. Group by member or team, and by agent, model, or usage type. |
+| **Agents** | `GET /v1/admin/agents` | Every agent in the organization, archived ones included: purpose, owner, creator, status history, triggers, integrations, and who has access. |
+| **Agents** | `GET /v1/admin/agent-runs` | Daily run counts per agent, by outcome. |
+| **Agents** | `GET /v1/admin/runs` | One row per run, newest first, with its agent, trigger, status, and outcome. Never the run's content. |
+| **Agents** | `GET /v1/admin/interfaces` | The apps your agents built, with their sharing and usage. |
+| **Integration activity** | `GET /v1/admin/app-activity` | Tool calls as metadata, for up to 31 days at a time. |
+
+All responses are JSON:
+
+- Dates are `YYYY-MM-DD` in your organization's billing timezone. An ending date is exclusive.
+- Amounts are decimal strings in your organization's currency, with the currency code beside them.
+- Long lists come in pages. Pass `pagination.next_cursor` as `cursor` until it's `null`.
+
+For every parameter, field, and example response, copy the key's agent instructions: under **Setting up an agent?** right after you create the key, or with **Copy agent instructions** in the key's row menu. They document each endpoint the key's scopes allow, and you can paste them into an agent's chat so it can use the key. They contain a placeholder, not the key itself.
+
+## Limits and errors
+
+Each key can make up to 120 requests a minute, shared across every endpoint. Each page counts as a request.
+
+| Status | What it means |
+|---|---|
+| `401` | The key is missing, wrong, expired, or revoked. |
+| `403` | The key doesn't have the scope this endpoint needs, or your organization isn't on an Enterprise plan. |
+| `429` | Too many requests. Wait the number of seconds in the `Retry-After` header. |
+
+## Compliance API
+
+The Compliance API lets your security team load what happens in Dataleap into a SIEM or an eDiscovery tool. It uses the same base URL, header, and keys as the rest of the Dataleap API. Each of its three parts needs its own scope from the **Compliance** group, so a key for user sync can't read conversations.
+
+| Scope | Endpoints | Returns |
+|---|---|---|
+| **Activities** | `GET /v1/compliance/activities` | One feed of admin, security, and tool-call events, such as sign-ins, role changes, agent sharing, and API key use. Each event says who acted and from where. |
+| **Members and roles** | `GET /v1/compliance/organizations`, then `/v1/compliance/organizations/{org_id}/users` and `/roles` | Your organization, its active members with their roles, and each role with what it grants. |
+| **Chats and Runs** | `GET /v1/compliance/apps/sessions` and `/v1/compliance/apps/runs`, each with `/{id}/messages` | Every setup chat and run, with its messages, tool inputs, and tool results. |
+
+Good to know:
+
+- Activities include every call made through the [MCP server](/developer/mcp-server), with the member and the MCP key that made it.
+- An activity shows up once it's 30 seconds old. Poll with a cursor: send the last page's `last_id` as `after_id`.
+- Dataleap keeps activities for one year. Keep a longer history in your own system.
+- Activities never include a tool's input or output, agent instructions, or secrets. Only **Chats and Runs** reads conversation content.
+
+{/* Sources (app repo, origin/main):
+   docs/adr/0125-enterprise-organizations-pull-a-compliance-api-shaped-like-anthropics.md
+   docs/architecture/data-access.md, docs/guides/compliance-api.md
+   frontend/src/routes/(app)/admin/api-keys/index.tsx, -components/create-api-key-dialog.tsx, -lib/scopes.ts, -lib/agent-instructions.ts
+   frontend/src/routes/(app)/admin/-lib/admin-nav.ts (API Keys under Integrations)
+   backend/api/admin_cost_usage.go (route registration), backend/api/compliance*.go
+   backend/service/admin_api_key_service.go (grantable scopes)
+   worker/wrangler.jsonc (api.dataleap.ai) */}

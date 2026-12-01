@@ -11,3 +11,7 @@ CLAUDE.md
 
 # Agent scratch
 .context/
+
+# Restructure plan and drafts (not documentation)
+docs-plan/
+STYLE_GUIDE.md
