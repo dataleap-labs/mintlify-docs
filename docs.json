@@ -76,12 +76,7 @@
           {
             "group": "Troubleshooting",
             "pages": [
-              "troubleshooting"
-            ]
-          },
-          {
-            "group": "FAQ",
-            "pages": [
+              "troubleshooting",
               "faq"
             ]
           }

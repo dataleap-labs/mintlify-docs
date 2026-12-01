@@ -18,7 +18,7 @@ How to use this file: one section per tab. Each page entry is the brief for whoe
 6. **Dashboards are an app use case**, not a feature. No dashboards page; "a dashboard is a typical use case for an app".
 7. **n8n / Make: one SEO line, no import claim.** "What you used to build in n8n or Make, you can now do in Dataleap": describe it in chat, Dataleap builds it, deterministic where possible.
 8. **BYOK wording, option B:** "Use models from your own cloud account instead of Dataleap's. Connect **Google Cloud** (Claude + Gemini in your own Vertex AI project) or any **OpenAI-compatible** endpoint (OpenAI, Azure OpenAI, self-hosted). Amazon Bedrock and Anthropic are named too, with 'contact Dataleap' for setup." Shipped UI: only Google Cloud and OpenAI-compatible on **Model Providers** (Enterprise).
-9. **Troubleshooting is one page** with six accordion questions. No error-message catalog. FAQ stays its own last group, trimmed and refreshed.
+9. **Troubleshooting is one page** with six accordion questions. No error-message catalog. FAQ is trimmed and refreshed. Changed 2026-11-30 (Jan, PR 3 review): Troubleshooting is one shared last group, like Langdock's, holding the Troubleshooting page (sidebar "Common Problems") and the FAQ.
 10. **API reference pages are hand-written MDX**, one per endpoint. Frontmatter `api: "GET https://api.dataleap.ai/v1/..."` for sidebar method badges; playground hidden; **no** `openapi.yaml`. A repo skill documents the tahoe sources, the template, a check script (page tables vs. code) and `mint validate`.
 11. **PR order:** 1 layout (tabs, anchors, logo, fonts, changelog), 2 this plan, 3 User tab, 4 Admin tab, 5 Developer tab.
 
@@ -60,8 +60,7 @@ MCP
 ├── Connect Your AI Client       mcp/connect-your-ai-client.mdx    ← developer/mcp-server.mdx draft (user parts)
 └── Use MCP Servers in Agents    mcp/use-mcp-servers.mdx           ← new
 Troubleshooting
-└── Troubleshooting              troubleshooting.mdx               ← new (+ tables from connect-your-tools, apps)
-FAQ
+├── Common Problems              troubleshooting.mdx               ← new (+ tables from connect-your-tools, apps)
 └── FAQ                          faq.mdx                           ← faq.mdx
 ```
 
