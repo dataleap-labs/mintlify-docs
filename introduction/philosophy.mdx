@@ -1,0 +1,74 @@
+---
+title: "Dataleap's Philosophy"
+description: "Dataleap is an AI work automation platform where you build agents that connect your tools and do recurring work for you."
+---
+
+In Dataleap you build **agents**. An agent combines integrations, knowledge, instructions, and triggers into one job, and then does that job without you. You build, refine, and fix an agent by talking to it in its chat.
+
+## Anatomy of an agent
+
+<Frame caption="An agent is a model that orchestrates three kinds of capability.">
+  <img className="block dark:hidden" src="/images/agent-anatomy-light.svg" alt="Diagram: the LLM harness orchestrates built-in tools, integrations, and a sandbox computer" />
+  <img className="hidden dark:block" src="/images/agent-anatomy-dark.svg" alt="Diagram: the LLM harness orchestrates built-in tools, integrations, and a sandbox computer" />
+</Frame>
+
+Every agent combines the same three kinds of capability, and the model decides when to use each:
+
+- **Built-in tools**: capabilities that need no account, such as web search, knowledge search, webhooks, API calls, transcription, and image generation. See [Integrations](/agents/integrations).
+- **Integrations**: your existing tools, such as Outlook, Microsoft Teams, Excel, Salesforce, Snowflake, Jira, and many more. Each integration brings its own actions and events, which can trigger the agent.
+- **Sandbox computer**: a computer the agent uses to store and transform files and to write and run code.
+
+When you browse what an agent can use, the **Supported Apps** dialog groups it as **New**, **Workspace**, **Built-in**, **Dataleap**, **Official MCP**, and **Partner**.
+
+## Think of an agent as a coworker
+
+An agent works like a new coworker. It has a job description (its instructions), the tools to do that job (its integrations), and a reason to start working (its triggers). You onboard it, give it feedback, and trust it with more over time.
+
+Another way to picture it:
+
+<Frame>
+  <img className="block dark:hidden" src="/images/brain-body-arms-light.svg" alt="Illustration: a brain (the model and instructions), a robot body (the runtime), and arms reaching out to chat, calendar, and database tools" />
+  <img className="hidden dark:block" src="/images/brain-body-arms-dark.svg" alt="Illustration: a brain (the model and instructions), a robot body (the runtime), and arms reaching out to chat, calendar, and database tools" />
+</Frame>
+
+- The **brain** is the instructions and the model: how the agent thinks and decides.
+- The **body** is the sandbox and runtime: where the work happens.
+- The **arms** are the integrations and tools: how the agent reads from and acts in your systems.
+
+## Build in the chat
+
+Each agent has one chat, and everything about the agent happens there. You describe the job, Dataleap builds the agent, and you refine it by saying what to change. Connecting integrations, adding a trigger, and correcting a result all start with a message.
+
+## One agent, one responsibility
+
+Give each agent one clear job. One chat is one agent. When you want a second, unrelated workflow, build a new agent instead of adding it to a working one.
+
+## Train it, don't judge it
+
+The first version of an agent is rarely the final one. Like a new coworker, it needs to learn your preferences. Every correction you give is saved and applies to every run after it. Build the agent, test it once, let it run, and refine it from real results.
+
+## Common agent shapes
+
+Agents come in recurring shapes:
+
+| Shape | What it is |
+|---|---|
+| **Personal agent** | Automates your own daily and weekly work. Most people start here. |
+| **Team agent** | Belongs to a [team](/share/teams), so the team owns it and its members can edit it by default. |
+| **Agent with an app** | Hosts a web app that other people open and use. See [Build an App](/apps/build-an-app). |
+| **Business process agent** | Runs a whole process from start to finish, beyond one person's tasks. |
+| **Templated agent** | A shared starting point others deploy and adapt. See [Templates](/share/templates). |
+| **Admin-controlled agent** | One owner builds and maintains it, and everyone else runs a copy that receives the owner's updates. See locked templates on [Templates](/share/templates). |
+
+## From one agent to the whole organization
+
+Most people start with one agent for themselves. In every team, some people go on to build agents the whole team uses. Shared as team agents and templates, those agents get copied and adapted by colleagues, until agents run across the organization, governed with budgets and permissions.
+
+<CardGroup cols={2}>
+  <Card title="Getting Started" icon="rocket" href="/introduction/getting-started">
+    Set up your account and find your way around.
+  </Card>
+  <Card title="Your First Agent" icon="sparkles" href="/agents/your-first-agent">
+    Build an agent from a plain-language description.
+  </Card>
+</CardGroup>

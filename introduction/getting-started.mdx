@@ -1,72 +1,62 @@
 ---
-title: "Getting started"
-description: "Sign in, learn the navigation, and know where everything lives."
+title: "Getting Started"
+description: "Sign in to Dataleap, set up your profile, and find your way around the app."
 ---
 
-Use this page to get set up and find your way around the app.
-
-<Info>
-  You need a Dataleap account and access to `https://app.dataleap.ai`.
-</Info>
+You need a Dataleap account and access to `https://app.dataleap.ai`.
 
 ## First-time setup
 
-Open `https://app.dataleap.ai` and sign in — some workspaces ask you to complete your profile (first and last name) before you continue. After that, you land on **Home**. It has a prompt box where you describe a task, and your recent agents are below the box.
+Open `https://app.dataleap.ai` and sign in. The first time, **Welcome to Dataleap** asks for your **First name** and **Last name**. Click **Continue**.
+
+If you are creating a new workspace, **Set up your workspace** asks for a **Workspace name** and a **Region**, which decides where the workspace stores its data: **European Union** or **United States**. Dataleap then prepares the workspace and creates your first agent. You see **Initializing your workspace**, **Creating your first agent**, and **Almost ready** while it works.
+
+After setup you land on **Home**. It has a prompt box where you describe a task, and your recent agents are below it.
 
 <Frame caption="Home, with the sidebar on the left.">
   <img src="/images/app-home.png" alt="The Home page with a prompt box, a notice about a failed run with a Review button, and cards for recent agents. The sidebar lists Search, Home, Agents, Skills, Templates, Activity, three teams, and recent agents." />
 </Frame>
 
-## Find your way around
+## The sidebar
 
-The sidebar starts with **Search**, then **Home**, **Agents**, **Skills**, **Templates**, and **Activity**. Below them are your **Teams** and your **Recent** agents.
+| Item | What it shows |
+|---|---|
+| **Search** | Finds agents, skills, templates, teams, and integrations, or jumps to a page. |
+| **Home** | The prompt box for starting a new agent, and your recent agents. |
+| **Agents** | All agents you can open. **New Agent** starts one; if you're in an organization, the menu next to it lets you choose **Personal** or one of your teams. |
+| **Skills** | Reusable parts of agents. See [Skills](/agents/skills). |
+| **Templates** | Starting points you can deploy and adapt. See [Templates](/share/templates). |
+| **Activity** | How your agents' runs went (**Runs**) and what they cost (**Cost**). See [Runs](/agents/runs) and [Budgets](/agents/budgets). |
+| **Teams** | Your teams and their agents. See [Teams](/share/teams). |
+| **Recent** | The agents you opened last. |
 
-### Agents
+To start an agent from the sidebar, hover over **Recent** and click **+** ("Create a new agent"), or hover over a team and click **+** to create the agent in that team.
 
-**Agents** shows the agents you already created. You can start a new agent in any of these ways:
+## Settings
 
-- On **Home**, describe a task in the prompt box.
-- On the **Agents** page, click **New Agent**. If you're in an organization, the menu next to the button lets you choose **Personal** or one of your teams.
-- In the sidebar, hover over **Recent** and click **+**.
-- In the sidebar, hover over a team and click **+** to create the agent in that team.
+Open **Settings** from your profile menu at the bottom of the sidebar.
 
-### Agent settings
+| Tab | What it's for |
+|---|---|
+| **Account** | Your name, email, and organization. |
+| **Switch Org** | Move between organizations. Shown only when you belong to more than one. |
+| **Usage** | Your weekly budget and what you have used. See [Budgets](/agents/budgets). |
+| **Integrations** | The accounts you have connected. Connect an account once and your agents reuse it; Dataleap also asks for what it needs while you build. See [Integrations](/agents/integrations). |
+| **MCP** | Keys for using Dataleap from an AI client. See [Connect Your AI Client](/mcp/connect-your-ai-client). |
 
-Open an agent and use the side panel to review its instructions, tools, and triggers — the definition of what it does and when.
+## The agent page
 
-### Integrations
-
-The external tools your agents can access. Connect once — Dataleap asks for what it needs while you build, or manage everything under **Settings** > **Integrations** — and agents reuse the connection. See [Connect, use, and disconnect integrations](/build/connect-your-tools) for the full connection lifecycle.
-
-### Knowledge
-
-Reference files your agents can use while they work, uploaded in the agent's **Knowledge** panel.
-
-### Templates
-
-**Templates** shows pre-built workflows you can deploy and adapt.
-
-### Activity
-
-**Activity** shows how your agents' runs went and what they cost. It has two tabs, **Runs** and **Cost**.
-
-The **Runs** tab counts runs as **Success**, **Degraded**, or **Failed** for each agent and each day. It also lists the runs. The number on the tab is the number of runs that were **Degraded** or **Failed**. See [Check all your agents at once](/build/check-your-runs#check-all-your-agents-at-once).
-
-The **Cost** tab shows your weekly budget, a chart of your chat and run costs over time, and what each of your agents costs. See [Your own usage](/admin/credits-and-usage#your-own-usage).
-
-## What to do next
+Each agent opens with its chat on the left. The **Workflow** button opens a side panel with the agent's setup: its triggers, instructions, and tools, plus tabs for its **App**, **Storage** (knowledge and database), **Usage**, and **Versions**. [Your First Agent](/agents/your-first-agent#a-tour-of-the-agent-page) walks through each tab.
 
 <CardGroup cols={2}>
-  <Card title="Your first agent" icon="sparkles" href="/build/your-first-agent">
-    Next: build an agent from a plain-language description.
+  <Card title="Your First Agent" icon="sparkles" href="/agents/your-first-agent">
+    Build an agent from a plain-language description.
   </Card>
   <Card title="Templates" icon="shapes" href="/share/templates">
-    Want ideas first? Start from a structured workflow.
+    Start from a ready-made workflow instead.
   </Card>
 </CardGroup>
 
 {/* Sources:
-   https://www.notion.so/38f22bd1f6b6817ab2fcce2528a1bc96?pvs=1
-   https://www.notion.so/a0822bd1f6b68301a250818d30e8ab93
    Simon's review (Jul 2026): removed duplicate process checklist
    Sidebar and Activity: tahoe PR #1114 + commit 90205547 (Nov 2026) */}

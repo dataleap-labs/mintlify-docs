@@ -1,0 +1,96 @@
+---
+title: "Share an App"
+description: "Give people access to an agent's app without giving them the agent."
+---
+
+Everyone with a role on the agent can open its app, including **Can use**. To let anyone else open it, add them in the app's own **Share** dialog. People outside your organization confirm their email address before the app opens.
+
+<Note>
+  You need **Can manage** on the agent to change who can open its app. With **Can edit**, you see who can open it but can't change it.
+</Note>
+
+## Share your app
+
+<Steps>
+  <Step title="Open Share">
+    On the agent, click **Workflow** in the top right, open the **App** tab, and click **Share** in its toolbar.
+  </Step>
+  <Step title="Add people">
+    Type into **Add people, teams, or email addresses**, pick a suggestion, and click **Add**. **Can view** is the only role. It lets them open and use the app.
+
+    | You add | Who can open the app |
+    |---|---|
+    | A person or a team in your organization | That person, or every member of that team. They sign in to Dataleap. |
+    | **Everyone in** followed by your organization's name | Every member of your organization. If your organization has verified email domains, anyone with an address at those domains can open it too. |
+    | An email address outside your organization | That person, as a guest. They get an email invitation. |
+    | A whole domain, such as `@customer.com` | Anyone with an address at that domain, as a guest. No email is sent, so send them the link yourself. |
+  </Step>
+  <Step title="Send the link">
+    Click **Copy link** and send it. The link opens the app only for people you added. There is no public link.
+  </Step>
+</Steps>
+
+<Warning>
+  **People who open the app act with the agent's integrations.** That includes guests from outside your organization. They can use every list, form, and button the app has, including buttons that change data in your tools or ask an agent to run. Before you share it, make sure everyone you add should see what it shows and do what it does. **How sharing works** in the share dialog sums this up.
+</Warning>
+
+Sharing an app doesn't share the agent. People who open the app can't see its chat, instructions, or integrations. To let someone use only the app, add them in the app's **Share** dialog, not on the agent. To give someone the agent itself, see [Share an Agent](/share/share-an-agent).
+
+Removing someone, including a guest, can take up to a minute.
+
+## Share with people outside your organization
+
+People outside your organization open the app as guests. Guests don't need a Dataleap account.
+
+<Frame caption="The share dialog with one guest added by email. Names, email addresses, and the profile picture are blurred.">
+  <img src="/images/apps-share-dialog.svg" alt="An app's share dialog. Above it, the Share button shows a globe. The dialog has the field Add people, teams, or email addresses with an Add button, the owner's row, a guest row with a Guest badge, Invited by email and Can view, a box saying People outside the organization can open this app, and How sharing works and Copy link at the bottom." />
+</Frame>
+
+- **Guests confirm their email address with a code.** When a guest opens the app, they click **Continue with email**, enter the address you shared the app with, and type the 6-digit code they get by email. A code works for 10 minutes.
+- **Guests stay signed in.** A browser stays signed in for 370 days from the last visit, so a guest usually confirms their address once per browser. Guests who get in through a domain confirm it again every 90 days.
+- **You see who is outside.** Guests carry a **Guest** badge in the share dialog, and a line under the list tells you whether people outside your organization can open the app. While they can, the app's **Share** button shows a globe.
+- **Some domains can't be added.** You can't add a whole free email domain, such as `@gmail.com`, or a disposable email domain. Add people by their own address instead.
+- **Colleagues stay colleagues.** If you type the address of someone in your organization, they're added as themselves and open the app by signing in to Dataleap.
+
+## See who uses it
+
+Click **Analytics** in the app's toolbar. Choose **Last 7 days**, **Last 30 days**, or **Last 90 days** to see:
+
+- **Page views** and **Unique visitors**, day by day
+- **Audience**: how many visitors are from **Your organization** and how many are **Guests**. Visits from before guests replaced public links show as **Anonymous**.
+- **Most viewed pages**
+
+Opening the app in the agent's side panel doesn't count as a page view.
+
+## If someone can't open the app
+
+| They see | What to do |
+|---|---|
+| "This app doesn't exist or you don't have access" | Check the link, or add them in the app's **Share** dialog. A guest who confirmed a different address can click **Use a different email**. |
+| "This app is unavailable" | The app may be starting up or having a problem. Wait a moment and try again. If it keeps happening, tell your agent in the chat. |
+| "Starting this app…" | The page reloads by itself, usually within a minute. |
+| "Your access to this app has expired" or "You're signed out of this app" | Open the app again from Dataleap. A guest opens the app's link again. |
+| A guest gets no code | Dataleap sends a code only to an address that has access. Check that you added their exact address, or their domain. |
+| "That code didn't work", "This code has expired", or "Too many attempts" | Check the code, or click **Request a new code** and use the newest one. |
+
+If the agent is archived, its app can't be opened anymore.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Do viewers need their own accounts for the agent's integrations?">
+    No. The app uses the agent's integrations, for everyone who opens it.
+  </Accordion>
+  <Accordion title="Can people with Can use on the agent open its app?">
+    Yes. Every role on the agent, including **Can use**, opens its app.
+  </Accordion>
+  <Accordion title="Can I make the app public?">
+    No. The link opens the app only for people, teams, domains, and your organization as you added them in **Share**.
+  </Accordion>
+</AccordionGroup>
+
+{/* Sources:
+   Product: dataleap-labs/tahoe PR #917 and follow-ups; ADRs 0072, 0073, 0074, 0075, 0086; read at tahoe main 488c5f74 (2026-10-19).
+   Guests: tahoe PR #1011 (ADR 0096) and ADR 0102; share-interface-popover.tsx, interface-guests.ts, -guest-sign-in.tsx, guest_emails.go, grants.go, agent_access.go; read at tahoe main 04b4aadd (2026-10-30).
+   Analytics and error pages: interface-analytics-view.tsx, interface-gateway/src/pages.ts.
+   Screenshot images/apps-share-dialog.svg: PNG supplied by Kai Klede in #docs-ideas 2026-11-02, cropped to the dialog, names/emails/avatar blurred, wrapped in SVG. */}

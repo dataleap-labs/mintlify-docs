@@ -1,0 +1,144 @@
+---
+title: "Build an App"
+description: "An app is a web app an agent builds in chat and hosts at its own address, on top of the agent's data, integrations, and agents."
+---
+
+Ask your agent for an app and it builds a small web app: a tracker, a review queue, a request form, or a dashboard that always shows current figures. You build it in the agent's chat. The people you share it with open it in their browser.
+
+<Frame caption="An app that tracks events worth attending, open on its calendar view">
+  <img src="/images/apps-example-events.svg" alt="An app called Conference radar with three headline figures, Ranked shortlist and Event calendar tabs, and a month calendar for October 2026" />
+</Frame>
+
+<Frame caption="A candidate research app with tabs, filters, and buttons that ask its agent for more work. Personal details are blurred.">
+  <img src="/images/apps-example-candidates.svg" alt="An app called Campus talent with Refresh and Research next 10 buttons, four headline figures, tabs for candidate groups, search and filter fields, and a table of candidates with blurred names" />
+</Frame>
+
+## What an app can do
+
+- **Show current data.** It reads from the agent's [database](/agents/database) and [integrations](/agents/integrations) whenever someone opens it.
+- **Save what people enter.** Forms and edits are stored in the agent's database.
+- **Take action in your tools.** A button can update a record or send something through the agent's integrations.
+- **Ask an agent to do work.** A button can start a run of this agent or another one. See [Add a button that runs an agent](#add-a-button-that-runs-an-agent).
+- **Be shared without the agent.** People use the app without seeing the agent's chat, instructions, or integrations. See [Share an App](/apps/share-an-app).
+- **Keep one address.** New versions replace the old one at the same address, so the link you sent keeps working.
+
+<Frame caption="An app sits between the people who use it and the agent behind it.">
+  <img className="block dark:hidden" src="/images/apps-overview-light.svg" alt="Diagram: people you share an app with open it at its own address; the app reads and saves rows in the agent's database, uses the agent's integrations for current data and real actions, and has buttons that ask agents to run" />
+  <img className="hidden dark:block" src="/images/apps-overview-dark.svg" alt="Diagram: people you share an app with open it at its own address; the app reads and saves rows in the agent's database, uses the agent's integrations for current data and real actions, and has buttons that ask agents to run" />
+</Frame>
+
+## Before you start
+
+- **Your agent can only show what it can reach.** For live data from a tool, [connect the integration](/agents/integrations) first. For figures from a file or from the chat, upload the file as [knowledge](/agents/add-knowledge) or paste the figures in, and ask your agent to save them in its database for the app. Anything people enter in the app is saved in the agent's database, so there is nothing to set up for that.
+- **One app per agent.** Your agent builds new requests into the app it already has. It replaces the app only when you confirm, and the old address stops working straight away.
+- **You need Can edit or Can manage** on the agent to build or change its app.
+
+## Ask for one
+
+Describe what people should do with the app and who it is for.
+
+- "Build an app where the support team sees open tickets by priority and can mark one as handled."
+- "Build a laptop request form that saves each request and gives me a list I can approve from."
+- "Turn the weekly pipeline numbers you save into an app the sales team can open any time."
+
+You can also click **Workflow** in the top right of the agent, open the **App** tab, and click **Ask the agent to build one**. That puts a request into the chat box for you to send. Your agent may also suggest an app on its own when your workflow would benefit from one.
+
+Your agent asks questions only when the answer changes what it builds. Details such as names, labels, or thresholds become clearly marked placeholders, and your agent lists them when it reports back, so you can send the real values afterwards.
+
+While it works, the chat shows **Creating app...** and then **App created**. When the app is ready, your agent posts a card showing the app's name and version, such as **App · v1**. Click **Open preview** to open it in the agent's side panel, or **Open in new tab**. The app's address also shows below the chat box, next to **App:**.
+
+To change the app later, ask in the same chat. See [Update an App](/apps/update-an-app).
+
+## Dashboards
+
+A dashboard is a typical use case for an app. Because an app reads current data whenever someone opens it, the figures stay up to date without a rebuild.
+
+- "Build a dashboard of this quarter's pipeline, broken down by owner, with a filter for region."
+- "Show last month's support tickets as charts and a table the team can filter by category."
+- "Put our office locations on a map new starters can open."
+
+Your agent chooses the layout. Ask for what the page should show by name:
+
+| Ask for | What you get |
+|---|---|
+| Headline numbers | A summary across the top: the figures that matter, each with the context that makes it mean something |
+| Filters | Controls that narrow the page to a region, a period, or an owner |
+| Charts | Bar, line, area, and doughnut charts, and richer mixed charts when one page needs several views of the same data |
+| Detail tables | Grouped tables with units and aligned numbers, which people can search and sort |
+| Maps | An interactive map you can pan and zoom, with your locations marked on it |
+| Diagrams | Flows, org charts, and process maps |
+
+Filters are the ones worth asking for by name. A filter, a toggle between two views, or a search box over a long table lets everyone you share the app with ask their own follow-up question of the figures.
+
+When the figures come from data your agent collects and saves, such as weekly totals, a [trigger](/agents/triggers) can run the agent on a schedule so the app always shows the latest.
+
+## Add a button that runs an agent
+
+An app can carry a button that asks an agent to do some work: refresh the figures, look into the row someone picked, or file what they typed as a ticket. A **Refresh** button is the common case, but it can be any request you would otherwise type into a chat. Ask for it in those words, and name the agent:
+
+- "Add a Refresh button that asks you to update the figures."
+- "Add a Look into this button to each row that asks my Account Research agent to dig into that account."
+
+Your agent adds a button like this only when you ask for one. Asking for an app, a form, or filters never gets you one on its own.
+
+The agent you name can be the app's own agent. For a **Refresh** button that's usually what you want: the agent that built the app is the one that knows where its figures come from.
+
+- **Everyone who can open the app can press it.**
+- **It runs only when someone presses it.** An app never starts an agent on its own, for example when the page loads.
+- **The app shows how it went.** Your agent builds the button to show that the work is running. A quick answer can come straight back to the page, and the app says plainly if the agent needs more information or the run didn't finish.
+- **The agent you name pays for its run** and works the way it always does, with its own instructions and integrations. The app can call its own agent, or another agent with the same owner that its agent can call. See [Agent-to-Agent Communication](/agents/agent-to-agent).
+
+### What to use a button for
+
+Each button sends the agent a message. Most of the time that message is fixed: you say what it should be when you ask for the button, and every press sends the same request. It can also be built from the app, so the agent hears which filter is selected, which row was picked, or what someone typed in. A box to type into is optional. Plenty of useful buttons don't need one.
+
+| Ask for | What pressing it does |
+|---|---|
+| A **Refresh** button | The agent updates the figures with current data. |
+| A report for a different period or region | The button sends the choice along with the request, so the agent works on last quarter, or another region, instead of the default. |
+| A **Look into this** button next to each row | The agent digs into the one deal, ticket, or account that was picked. |
+| A **Report a problem** button | The agent files what was typed as a ticket in the tracker it's connected to. |
+| A **Send to the team** button | The agent posts the current summary wherever your team reads it. |
+
+What a button can achieve depends on the agent you name. It's a way to ask, not a new set of powers: if that agent can't reach your tracker, a button won't file the ticket. Pressing the button starts the run, so ask for a label that says plainly what pressing it does.
+
+## Show each person their own view
+
+An app knows who is viewing it: their email address, whether they are a member or a guest, and their role on the agent. So the same app can show different people different things. Ask for it in those words:
+
+- "Show each person only the requests they submitted."
+- "Only people who can manage the agent should see the Approve button."
+
+Your agent builds views like this only when you ask. It never adds a login page or passwords to the app, because Dataleap checks who people are before they reach it. For tables whose rows must stay apart, the agent's [database](/agents/database) also enforces row access, so each viewer gets only their own rows.
+
+<Note>
+  The app's code decides who sees what, so check the result before you rely on it. For example, ask a colleague to open the app and confirm they see only their own rows.
+</Note>
+
+## Costs
+
+- **The agent's owner pays.** When the app uses an integration that costs credits, the agent's owner pays, not the person using the app. A team agent's app is paid from the team's budget. See [Budgets](/agents/budgets).
+- **App costs count as chat costs** in usage. See [Models and Cost](/agents/models-and-cost).
+- **A button's run is paid by the agent it calls**, the same as any other run.
+- **Admins see what the app does.** The integration calls an app makes show in [Integration Activity](/admin/connected-apps-management#integration-activity).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can an agent have more than one app?">
+    No. Each agent has one app. Your agent builds new requests into the app it already has, and replaces it only when you confirm.
+  </Accordion>
+  <Accordion title="What happens to the app when I turn the agent off?">
+    The app keeps working when you turn the agent off. Archiving the agent stops the app.
+  </Accordion>
+  <Accordion title="Do copies and templates include the app?">
+    No. A copy of the agent, or an agent deployed from a [template](/share/templates), starts without an app.
+  </Accordion>
+</AccordionGroup>
+
+{/* Sources:
+   Product: dataleap-labs/tahoe PR #917 and follow-ups; ADRs 0072, 0073, 0074, 0075, 0086; read at tahoe main 488c5f74 (2026-10-19).
+   UI strings: interface-section.tsx, share-interface-popover.tsx, interface-analytics-view.tsx, interface-preview-card.tsx, interface-gateway/src/pages.ts.
+   Requested in #docs-ideas by Wina Tungmiharja, 2026-10-20.
+   Guests and per-viewer views: tahoe PR #1011 (ADR 0096) and ADR 0102; share-interface-popover.tsx, interface-guests.ts, -guest-sign-in.tsx, guest_emails.go, grants.go, agent_access.go, apps SKILL.md; read at tahoe main 04b4aadd (2026-10-30).
+   Dashboard use case and button uses: carried over from the former scale/dashboards.mdx (Build a dashboard; a dashboard can carry a button that runs an agent). */}

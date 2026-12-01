@@ -1,7 +1,7 @@
 # Docs restructure: research and plan
 
 Date: 2026-11-30. Source of truth: tahoe `origin/main` @ `9f6eaadc4`.
-Status: approved plan (product owner decisions of 2026-11-30). Pages not yet moved.
+Status: approved plan (product owner decisions of 2026-11-30). User tab moved in PR 3; Admin and Developer pages not yet moved.
 Inputs: `.context/research/{decisions,user,admin,developer}.md`. Where a research file disagrees with `decisions.md`, this file follows `decisions.md`.
 
 How to use this file: one section per tab. Each page entry is the brief for whoever writes that page. Tahoe paths are relative to `tahoe/code`; shorthand `R/` = `frontend/src/routes/(app)/`, `A/` = `R/agents/$id/`, `AD/` = `R/admin/`.
@@ -18,7 +18,7 @@ How to use this file: one section per tab. Each page entry is the brief for whoe
 6. **Dashboards are an app use case**, not a feature. No dashboards page; "a dashboard is a typical use case for an app".
 7. **n8n / Make: one SEO line, no import claim.** "What you used to build in n8n or Make, you can now do in Dataleap": describe it in chat, Dataleap builds it, deterministic where possible.
 8. **BYOK wording, option B:** "Use models from your own cloud account instead of Dataleap's. Connect **Google Cloud** (Claude + Gemini in your own Vertex AI project) or any **OpenAI-compatible** endpoint (OpenAI, Azure OpenAI, self-hosted). Amazon Bedrock and Anthropic are named too, with 'contact Dataleap' for setup." Shipped UI: only Google Cloud and OpenAI-compatible on **Model Providers** (Enterprise).
-9. **Troubleshooting is one page** with six accordion questions. No error-message catalog. FAQ stays its own last group, trimmed and refreshed.
+9. **Troubleshooting is one page** with six accordion questions. No error-message catalog. FAQ is trimmed and refreshed. Changed 2026-11-30 (Jan, PR 3 review): Troubleshooting is one shared last group, like Langdock's, holding the Troubleshooting page (sidebar "Common Problems") and the FAQ. Changed again 2026-11-30 (Jan): Common Problems and FAQ are ONE page, `faq.mdx`, with **Common problems** as its first section; the Troubleshooting group holds only the FAQ; `/troubleshooting` redirects to `/faq#common-problems`.
 10. **API reference pages are hand-written MDX**, one per endpoint. Frontmatter `api: "GET https://api.dataleap.ai/v1/..."` for sidebar method badges; playground hidden; **no** `openapi.yaml`. A repo skill documents the tahoe sources, the template, a check script (page tables vs. code) and `mint validate`.
 11. **PR order:** 1 layout (tabs, anchors, logo, fonts, changelog), 2 this plan, 3 User tab, 4 Admin tab, 5 Developer tab.
 
@@ -32,7 +32,7 @@ Terminology reminders (AGENTS.md, CLAUDE.md): "integration", never "connected ap
 
 ```
 Introduction
-├── (home)                       index.mdx                         ← index.mdx (cards updated to new groups)
+├── (no home page: removed 2026-11-30 by Jan; the root redirects to the first page, Dataleap's Philosophy)
 ├── Dataleap's Philosophy        introduction/philosophy.mdx       ← introduction/what-is-dataleap.mdx + core of build/shape-agent-behavior.mdx
 └── Getting Started              introduction/getting-started.mdx  ← introduction/getting-started.mdx
 Agents
@@ -60,9 +60,7 @@ MCP
 ├── Connect Your AI Client       mcp/connect-your-ai-client.mdx    ← developer/mcp-server.mdx draft (user parts)
 └── Use MCP Servers in Agents    mcp/use-mcp-servers.mdx           ← new
 Troubleshooting
-└── Troubleshooting              troubleshooting.mdx               ← new (+ tables from connect-your-tools, apps)
-FAQ
-└── FAQ                          faq.mdx                           ← faq.mdx
+└── FAQ                          faq.mdx                           ← faq.mdx + Common problems section (+ tables from connect-your-tools, apps)
 ```
 
 Folder choice: `share/` keeps its URLs (fewest redirects). `build/` and `scale/` are chapter names, so their pages move to `agents/` and `apps/`.
@@ -254,7 +252,7 @@ Left out on purpose: flagged features (Memory, Agent map), Leaderboard, Impact t
 - **Built from:** new.
 - **Notes:** short page; link Admin › Custom Integrations; "ask an admin to add a server".
 
-### Troubleshooting
+### Troubleshooting (now the Common problems section of faq.mdx)
 - Six accordion questions (Decision 9), each: why it happens, what to do, link.
   1. **My agent failed or gave a wrong result**: **Failed** / **Degraded**, **Fix error** in Activity, correct the status, raise the model tier.
   2. **My agent isn't running**: agent turned off (copy, move to team, no trigger left, turned off by an admin), trigger too narrow, budget reached.

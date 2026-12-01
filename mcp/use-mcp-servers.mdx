@@ -1,0 +1,39 @@
+---
+title: "Use MCP Servers in Agents"
+description: "Custom MCP servers your workspace admins add show up as integrations your agents can use."
+---
+
+Your organization can bring its own tools to agents through MCP servers. A workspace admin adds the server once. After that, it works like any other integration: you connect it, and your agent asks you to approve the tools it needs.
+
+<Note>
+  Custom MCP servers are available on Enterprise plans. Only workspace admins can add them. If you need a server that isn't there yet, ask an admin to add it.
+</Note>
+
+## Find the server
+
+Custom MCP servers appear in the **Supported Apps** dialog, which you open from **Connect Integrations** on **Home**. Servers your admins added are in the **Workspace** group. MCP servers that vendors publish and Dataleap maintains are in **Official MCP**.
+
+You can also skip the dialog and ask in the agent's chat: "Use our internal ticketing server to look up open tickets."
+
+## Connect it
+
+How you connect depends on how the admin set up the server.
+
+| The server asks for | What you do |
+|---|---|
+| Nothing ("Credentials managed by your workspace") | Click **Connect**. The workspace holds the credential. |
+| Your own token | Enter a **Connection name** and your **Bearer token**, click **Test connection**, then **Connect**. The test shows how many tools your credentials unlock. |
+| A sign-in | Sign in to the service in the window that opens. |
+
+Then approve the tools in the agent's chat, as with any [integration](/agents/integrations).
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I add an MCP server myself?">
+    No. Workspace admins add custom MCP servers in **Workspace Settings**. See [Custom integrations](/admin/connected-apps-management#custom-integrations).
+  </Accordion>
+  <Accordion title="Is this the same as the Dataleap MCP server?">
+    No. This page is about servers your agents call. To work with Dataleap from your own AI client, see [Connect Your AI Client](/mcp/connect-your-ai-client).
+  </Accordion>
+</AccordionGroup>

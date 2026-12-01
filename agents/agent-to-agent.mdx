@@ -1,0 +1,47 @@
+---
+title: "Agent-to-Agent Communication"
+description: "An agent can find another agent you have access to, hand it a task, and continue with its answer."
+---
+
+When another agent already handles part of a job, an agent can call it instead of repeating that work. The called agent runs with its own instructions, tools, and integrations, and returns its answer. The calling agent then continues with the result.
+
+Dataleap decides when to call another agent; there's nothing to set up or turn on. You can also point the agent at one: name the agent, or paste its link, in the chat.
+
+## How it works
+
+<Frame caption="One agent calls another it has access to, then continues with the result.">
+  <img className="block dark:hidden" src="/images/agent-to-agent-light.svg" alt="Diagram: a requesting agent sends a self-contained task to a called agent, which runs on its own and returns a result" />
+  <img className="hidden dark:block" src="/images/agent-to-agent-dark.svg" alt="Diagram: a requesting agent sends a self-contained task to a called agent, which runs on its own and returns a result" />
+</Frame>
+
+1. The agent searches for agents it may call. The trace shows this as **Searching agents**, then **Searched agents**.
+2. It sends the chosen agent a complete task. The called agent can't see the calling agent's conversation, so the task carries every detail it needs.
+3. The called agent runs and returns its answer. The trace shows **Calling agent** while it works and **Called agent** with the agent's name when it's done. A complex task can take several minutes.
+
+The calling agent can send follow-up questions in the same conversation with the called agent.
+
+## Who an agent can reach
+
+Which agents an agent can call depends on who owns it:
+
+- A **personal agent** can call the agents its owner can use.
+- A **team agent** can call the agents its team can use.
+
+When a person is behind the conversation, such as someone chatting with the agent, the agent can only call agents that person can use too. For how access to agents works, see [Share an Agent](/share/share-an-agent).
+
+## Who pays
+
+The called agent pays for its own run, the same way as for its other runs.
+
+## Different from sub-agents
+
+[Sub-agents](/agents/models-and-cost#sub-agents) are helpers inside one agent, listed under **Workflow** › **Instructions** › **Subagents**. An agent can't call another agent's sub-agents. Agent-to-agent communication reaches independent agents that you or your teammates built, and each call shows up in the trace as a separate agent.
+
+<AccordionGroup>
+  <Accordion title="Can an agent call an agent I don't have access to?">
+    No. An agent only finds agents its owner can use, and, when someone is chatting with it, agents that person can use too.
+  </Accordion>
+  <Accordion title="Can an app call an agent?">
+    Yes. An agent's [app](/apps/build-an-app) can call its own agent, and other agents with the same owner.
+  </Accordion>
+</AccordionGroup>

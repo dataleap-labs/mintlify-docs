@@ -14,13 +14,14 @@ Most work in Dataleap happens in an agent's chat. You can also reach Dataleap fr
 | **What it can do** | Chat with your agents, create agents, and check runs. Admins can add scopes for their admin areas | Read cost, usage, agent, run, and compliance data. The API is read-only |
 | **Plan** | Every plan | Enterprise |
 
-Both use the same host for every region:
+Each has its own URL, the same for every region:
 
-```
-https://api.dataleap.ai
-```
+| | URL |
+|---|---|
+| **MCP server** | `https://api.dataleap.ai/v1/mcp` |
+| **Dataleap API** | `https://api.dataleap.ai/v1/admin/...` and `https://api.dataleap.ai/v1/compliance/...` |
 
-Send the key as a bearer token in the `Authorization` header. The key itself tells Dataleap which region your organization's data lives in.
+Send the key as a bearer token in the `Authorization` header. The key itself tells Dataleap which region your organization's data lives in. To set up a client, see [Connect Your AI Client](/mcp/connect-your-ai-client).
 
 <Note>
   Treat both keys like passwords. An MCP key expires after the period you choose when you create it, and you can revoke it in **Settings** > **MCP** at any time.
