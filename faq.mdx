@@ -117,7 +117,7 @@ Judge it on real work. Let it run, then read the results in **Runs**: every run 
 
 Start with the run. Open **Runs** on the agent: each run shows its [status](/agents/runs), output, duration, and cost. A **Degraded** or **Failed** run tells you in one line what fell short.
 
-If the result is mostly numbers, ask the agent to build an [app](/apps/build-an-app) that shows them on one page. To see which tools the agent called in your systems, admins have every tool call in [Integration Activity](/admin/connected-apps-management#integration-activity).
+If the result is mostly numbers, ask the agent to build an [app](/apps/build-an-app) that shows them on one page. To see which tools the agent called in your systems, admins have every tool call in [Integration Activity](/admin/integration-activity).
 
 </Accordion>
 
@@ -168,7 +168,7 @@ Yes. All of these limits are weekly, and each one stops runs when it's reached:
 - A **Weekly Budget Limit** on a single agent.
 - On Enterprise plans, an **Organization spending limit**. When it's reached, runs and chats are paused for everyone until the weekly reset, unless an organization admin raises it.
 
-See [Budgets](/agents/budgets) for what members see, and [Credits & usage](/admin/credits-and-usage) for how admins set them.
+See [Budgets](/agents/budgets) for what members see, and [Budgets](/admin/budgets) in the admin docs for how admins set them.
 
 </Accordion>
 
@@ -234,9 +234,9 @@ On the agent's **App** tab, or through the app's own address. Bookmark the addre
 
 <Accordion title="How do we let people build freely without risking core systems?">
 
-Put the guardrails on the tools, not on the people. Admins allow or block [each tool of each integration](/admin/connected-apps-management), and members ask for blocked tools with a request that an admin approves or rejects.
+Put the guardrails on the tools, not on the people. Admins allow or block [each tool of each integration](/admin/integration-permissions), and members ask for blocked tools with a request that an admin approves or rejects.
 
-Two more layers: the [org-wide system prompt](/admin/users-and-roles#organization-defaults) applies rules like PII handling to every agent, and team agents use Team accounts, which belong to the team. A team agent can use someone's Personal account only after that person approves the tools it asks for. Every tool call in the organization is recorded in **Integration Activity**.
+Two more layers: the [org-wide system prompt](/admin/governance-prompt) applies rules like PII handling to every agent, and team agents use Team accounts, which belong to the team. A team agent can use someone's Personal account only after that person approves the tools it asks for. Every tool call in the organization is recorded in **Integration Activity**.
 
 </Accordion>
 
@@ -244,7 +244,7 @@ Two more layers: the [org-wide system prompt](/admin/users-and-roles#organizatio
 
 There is no switch for either, and neither reaches your systems on its own. A skill is written instructions. An app uses the agent's integrations, so it can only do what the agent can.
 
-What you govern is the access underneath: which [tools agents can use](/admin/connected-apps-management), who a [skill](/agents/skills) is shared with, and who can open an [app](/apps/share-an-app). Admins can also disable org-shared skills.
+What you govern is the access underneath: which [tools agents can use](/admin/integration-permissions), who a [skill](/agents/skills) is shared with, and who can open an [app](/apps/share-an-app). Admins can also disable org-shared skills.
 
 </Accordion>
 
@@ -252,7 +252,7 @@ What you govern is the access underneath: which [tools agents can use](/admin/co
 
 Everyone with **Can edit** or **Can manage** on an agent sees its **Runs** and everyone's chats with it, including the chats of people with **Can use**. People with **Can use** see only their own chat. On a team agent, what the team sees depends on its general access in the **Share** dialog. See [Share an Agent](/share/share-an-agent).
 
-Admins see it organization-wide: every tool call in [Integration Activity](/admin/connected-apps-management#integration-activity), and cost and runs per agent in Analytics.
+Admins see it organization-wide: every tool call in [Integration Activity](/admin/integration-activity), and cost and runs per agent in Analytics.
 
 </Accordion>
 

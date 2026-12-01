@@ -8,7 +8,7 @@ Every request to the Dataleap API uses an organization **API key**. The key belo
 Use it to move your organization's data out of Dataleap: into a finance tool, a data warehouse, a scheduled reporting job, a SIEM, or an agent that reports on spend.
 
 <Note>
-  The Dataleap API is available on Enterprise plans, including an Enterprise trial. **Owners**, **Admins**, **Security reviewers**, and custom roles with **Organization API keys** set to **Manage** can create and revoke keys. With **View**, a custom role can see the keys. Other roles and plans don't see the **API Keys** page. See [Roles](/admin/users-and-roles#custom-roles).
+  The Dataleap API is available on Enterprise plans, including an Enterprise trial. **Owners**, **Admins**, **Security reviewers**, and custom roles with **Organization API keys** set to **Manage** can create and revoke keys. With **View**, a custom role can see the keys. Other roles and plans don't see the **API Keys** page. See [Roles](/admin/roles).
 </Note>
 
 To work with Dataleap as yourself from an AI client instead, use an MCP key. See the [MCP Server Reference](/developer/mcp-server).
@@ -48,7 +48,7 @@ Each scope lets the key read one area. Scopes are grouped in the dialog the same
 | **Compliance** | **Activities** | `compliance_activities:read` | Admin, security, and tool-call events, for a SIEM. Never a tool's input or output. |
 | **Compliance** | **Members and roles** | `compliance_org_data:read` | The organization, its active members, and its roles with what each grants. |
 | **Compliance** | **Chats and Runs** | `compliance_user_data:read` | Every setup chat and run, with its messages, tool inputs, and tool results, for eDiscovery. |
-| **Legacy** | **Integration activity** | `app_activity:read` | [Integration Activity](/admin/connected-apps-management#integration-activity) metadata, for a SIEM. Being replaced by Compliance activities. See [List Integration Activity](/developer/admin-api/list-integration-activity). |
+| **Legacy** | **Integration activity** | `app_activity:read` | [Integration Activity](/admin/integration-activity) metadata, for a SIEM. Being replaced by Compliance activities. See [List Integration Activity](/developer/admin-api/list-integration-activity). |
 
 The Compliance scopes are described on the [Compliance API overview](/developer/compliance-api/overview).
 

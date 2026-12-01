@@ -10,7 +10,7 @@ api: "GET https://api.dataleap.ai/v1/admin/app-activity"
   This endpoint is being replaced by the [Compliance API](/developer/compliance-api/overview). [List Activities](/developer/compliance-api/list-activities) serves the same tool calls together with every other admin and security event. This endpoint goes away once its last user has moved. It still works, and its scope can still be granted under **Legacy**.
 </Warning>
 
-Returns the tool calls your organization's agents make in integrations, the same calls the [Integration Activity](/admin/connected-apps-management#integration-activity) page shows: who caused each call, which agent, integration, and tool were involved, when it ran, and whether it succeeded. It returns metadata only and never a tool's input or output. Dataleap doesn't push events: your SIEM polls this endpoint.
+Returns the tool calls your organization's agents make in integrations, the same calls the [Integration Activity](/admin/integration-activity) page shows: who caused each call, which agent, integration, and tool were involved, when it ran, and whether it succeeded. It returns metadata only and never a tool's input or output. Dataleap doesn't push events: your SIEM polls this endpoint.
 
 ## Before you start
 
