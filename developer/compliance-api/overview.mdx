@@ -111,7 +111,7 @@ Activities never include a tool's input or output, secrets, or text your organiz
 - Dataleap keeps activities for one year. Keep a longer history in your own system.
 - An agent's run history setting deletes its runs, their messages, and tool inputs and outputs. The `app_tool_called` activities of those runs stay for the year.
 - A setup chat stays until the organization is deleted, archived agents included.
-- Conversations of a confidential agent are listed with `confidential_activity: true`, but their messages have no content. See [Integration Activity](/admin/connected-apps-management#integration-activity) for confidential agents.
+- Conversations of a confidential agent are listed with `confidential_activity: true`, but their messages have no content. See [Integration Activity](/admin/integration-activity) for confidential agents.
 - On Enterprise plans, every member sees in their **Settings**: "Administrators of this organization can export your conversations with Agents for compliance."
 
 ## Errors
@@ -143,4 +143,4 @@ Errors use the problem+json format with a stable `reason`. Branch on `reason`, n
 
 The **Integration activity** scope under **Legacy** and its endpoint [List Integration Activity](/developer/admin-api/list-integration-activity) are being replaced by the Compliance API. Tool calls are `app_tool_called` activities on [List Activities](/developer/compliance-api/list-activities). Point new SIEM integrations there.
 
-For the admin view of this API, see [Compliance API](/admin/credits-and-usage#export-cost-and-usage-admin).
+For the admin view of this API, see [Compliance API](/admin/compliance-api).

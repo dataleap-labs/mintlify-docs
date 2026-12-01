@@ -130,14 +130,51 @@
         "tab": "Admin",
         "groups": [
           {
-            "group": "Admin",
+            "group": "Workspace",
             "pages": [
-              "admin/overview",
-              "admin/users-and-roles",
-              "admin/credits-and-usage",
+              "admin/workspace-settings",
+              "admin/users",
+              "admin/groups-and-scim",
+              "admin/teams",
+              "admin/roles"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "admin/integration-permissions",
+              "admin/tool-requests",
+              "admin/custom-integrations",
+              "admin/slack-and-microsoft-teams"
+            ]
+          },
+          {
+            "group": "Manage Agents",
+            "pages": [
+              "admin/manage-agents"
+            ]
+          },
+          {
+            "group": "Usage & Billing",
+            "pages": [
+              "admin/budgets",
+              "admin/analytics",
+              "admin/billing"
+            ]
+          },
+          {
+            "group": "Models",
+            "pages": [
               "admin/models",
-              "admin/connected-apps-management",
-              "admin/slack-apps"
+              "admin/bring-your-own-keys"
+            ]
+          },
+          {
+            "group": "Security & Governance",
+            "pages": [
+              "admin/governance-prompt",
+              "admin/compliance-api",
+              "admin/integration-activity"
             ]
           }
         ]
@@ -322,6 +359,26 @@
     {
       "source": "/troubleshooting",
       "destination": "/faq#common-problems"
+    },
+    {
+      "source": "/admin/overview",
+      "destination": "/admin/workspace-settings"
+    },
+    {
+      "source": "/admin/users-and-roles",
+      "destination": "/admin/users"
+    },
+    {
+      "source": "/admin/credits-and-usage",
+      "destination": "/admin/budgets"
+    },
+    {
+      "source": "/admin/connected-apps-management",
+      "destination": "/admin/integration-permissions"
+    },
+    {
+      "source": "/admin/slack-apps",
+      "destination": "/admin/slack-and-microsoft-teams"
     }
   ],
   "contextual": {

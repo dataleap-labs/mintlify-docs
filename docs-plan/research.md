@@ -1,7 +1,7 @@
 # Docs restructure: research and plan
 
 Date: 2026-11-30. Source of truth: tahoe `origin/main` @ `9f6eaadc4`.
-Status: approved plan (product owner decisions of 2026-11-30). User tab moved in PR 3; Admin and Developer pages not yet moved.
+Status: approved plan (product owner decisions of 2026-11-30). User tab moved in PR 3, Developer tab in PR 5, Admin tab in PR 4. Next: move the docs into tahoe (see the last section).
 Inputs: `.context/research/{decisions,user,admin,developer}.md`. Where a research file disagrees with `decisions.md`, this file follows `decisions.md`.
 
 How to use this file: one section per tab. Each page entry is the brief for whoever writes that page. Tahoe paths are relative to `tahoe/code`; shorthand `R/` = `frontend/src/routes/(app)/`, `A/` = `R/agents/$id/`, `AD/` = `R/admin/`.
@@ -586,6 +586,18 @@ Shared facts for every Admin page:
 - **Built from:** `admin/connected-apps-management.mdx` § Integration Activity.
 - **Fix:** add **Download CSV**, confidential agents (missing everywhere).
 - **Notes:** Enterprise; Owner and Security reviewer only (Admin can't open it). CSV export is slated for removal (ADR 0125); document briefly until removed.
+
+---
+
+## Next: move the docs into tahoe (decided 2026-11-30, Jan)
+
+After PR 4 (Admin tab) and PR 5 (Developer tab) are merged here, the docs move into the tahoe repo.
+
+- **Folder:** `public-docs/` in tahoe (tahoe's own `docs/` stays for ADRs, guides, and runbooks).
+- **Publishing:** Mintlify deploys from tahoe `main` (monorepo path `public-docs`), so docs go live when `staging` is promoted to `main`, together with the features they describe.
+- **How:** land or close the open PRs in `mintlify-docs` first; `git subtree add --prefix=public-docs` with full history in one PR to tahoe `staging`; move the `changelog`, `docs-pr`, and `docs-loop` skills into tahoe's `.agents/skills`; add a `docs-ci` workflow (`mint validate` + `mint broken-links` on PRs touching `public-docs/**`); commits follow tahoe's commitlint (`docs: ...`).
+- **Jan does in the Mintlify dashboard:** install the Mintlify GitHub App on `dataleap-labs/tahoe`, switch the repository to tahoe, branch `main`, monorepo path `public-docs`. Domain and URLs stay the same.
+- **Separately:** the docs bot (`dataleaplabs-team`) is repointed by Jan. Archive `mintlify-docs` with a README pointing to tahoe.
 
 ---
 

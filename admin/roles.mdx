@@ -1,0 +1,106 @@
+---
+title: "Roles"
+description: "An organization role decides what someone can do in Workspace Settings, and Enterprise Owners can create custom roles for exactly the access a job needs."
+---
+
+Every member has at least one organization role. Every role includes everything a **Member** can do: build agents, run them, and work in teams. The role decides what else someone can do in Workspace Settings.
+
+<Note>
+  Free, Pro, and Max plans have two roles, **Admin** and **Member**. Enterprise plans, including an Enterprise trial, have five predefined roles and custom roles. Only Owners can open the **Roles** page.
+</Note>
+
+You give people roles on the [Members](/admin/users#change-someones-roles) page. On Enterprise plans, a [group](/admin/groups-and-scim) can give roles too.
+
+## Predefined roles
+
+On Free, Pro, and Max, **Admin** is the top role. On Enterprise plans:
+
+| Role | What they can do in Workspace Settings |
+|---|---|
+| **Owner** | Everything, including **Integration Activity**. Only Owners can make someone an Owner or a Security reviewer, only they create custom roles and groups, and only they open the **Roles** page. |
+| **Admin** | Runs the organization day to day: members, teams, budgets, billing, analytics, models, integrations, API keys, and organization settings. Can look at **Groups** but not change them. Has no access to **Integration Activity**. |
+| **Finance admin** | **Budgets** and budget requests, **Billing**, and the cost figures on **Analytics**. Nothing else. |
+| **Security reviewer** | Can look at, but not change, **Organization**, **Members**, **Groups**, **Analytics** without cost figures, **Models**, **Model Providers**, **Skills**, **Integration Activity**, **Integrations & Permissions**, **Tool Requests**, **Custom Integrations**, **Slack**, and **Microsoft Teams**. Can create and revoke keys on **API Keys**. |
+| **Member** | No access to Workspace Settings. |
+
+Someone who holds several roles gets the most access any of them gives.
+
+Emails and approval requests about an area go to everyone whose roles manage that area, including through a custom role. For example, budget requests go to Owners, Admins, Finance admins, and anyone whose custom role sets **Budgets and spend** to **Manage**. Emails about tool changes on your custom MCP servers go to Owners and Admins only.
+
+### When your plan changes
+
+When your organization moves to an Enterprise plan, its Admins become Owners. If it leaves Enterprise, Owners become Admins. Everyone loses the Finance admin, Security reviewer, and custom roles, so each person ends up an Admin or a Member. Dataleap keeps the custom roles themselves. If you return to Enterprise, they're back on the **Roles** page, but nobody holds them.
+
+## The Roles page
+
+Open **Workspace Settings** > **Roles** (under **Management**). "Who can manage what in your organization": every role, row by row, with its level in each area. The predefined roles come first, then your custom roles under **Custom**. Hover over a role's name or a column to see what it covers.
+
+Predefined roles are fixed. Their row menu only offers **Duplicate**. The member count under each role opens the **Members** page, filtered to that role.
+
+<Frame caption="The Roles page: predefined roles first, then custom roles, with one level menu open.">
+  <img src="/images/admin-roles.png" alt="The Roles page with a New role button and a table of roles by area. The five predefined roles are listed under Predefined, and the custom roles Finance analyst and Support lead under Custom, each with a member count. A menu with None, View, and Manage is open on Support lead's Teams cell." />
+</Frame>
+
+## Custom roles
+
+A custom role gives someone the admin access their job needs and no more, such as budgets without billing. Only Owners create, edit, delete, and assign custom roles.
+
+A custom role sets each area to **None**, **View**, or **Manage**. Manage includes View. Some areas show under a shorter column name on the **Roles** page:
+
+| Area | Column | What it covers |
+|---|---|---|
+| **Roles and ownership** | **Roles** | Assigning roles and appointing owners, on the **Members** page. Custom roles go up to **View**. |
+| **Groups and directory** | **Groups and directory** | Groups of members, the roles they give, and the identity provider, on the **Groups** page. Custom roles go up to **View**. |
+| **Teams** | **Teams** | The **Teams** page. |
+| **Billing** | **Billing** | The **Billing** page. |
+| **Budgets and spend** | **Budgets** | Organization, team, and member budgets, limits, alerts, and reporting, on the **Budgets** page, and the cost figures on **Analytics**. |
+| **Usage and adoption analytics** | **Usage** | The **Analytics** page. With **Manage**, someone can also edit other members' Agent Impact estimates. |
+| **Agent controls** | **Agent controls** | Which integrations, tools, and models agents may use, and the organization's model credentials, on the **Integrations & Permissions**, **Tool Requests**, **Models**, and **Model Providers** pages. With **Manage**, also turning any agent on or off from **Analytics** (which needs **Usage and adoption analytics** or **Budgets and spend** too), and the emails about model changes. |
+| **Shared integrations and resources** | **Integrations** | Organization integrations, MCP servers, skills, and templates, on the **Custom Integrations**, **Skills**, **Slack**, and **Microsoft Teams** pages. |
+| **Organization API keys** | **API keys** | The **API Keys** page. See [Authentication](/developer/authentication). |
+| **App Activity** | **App Activity** | The **Integration Activity** page. **View** also allows exporting chats and runs through the [Compliance API](/admin/compliance-api). Custom roles go up to **View**. |
+| **Organization settings** | **Settings** | The **Organization** page. |
+
+### Create a custom role
+
+To start from a role that already exists, choose **Duplicate** in its row menu instead of **New role**.
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Roles** page, click **New role**.
+  </Step>
+  <Step title="Choose a starting point">
+    Under **Start from**, pick **Blank**, a predefined role, or another custom role.
+  </Step>
+  <Step title="Name it">
+    Enter a **Name** of up to 48 characters. It must be unique and can't be a predefined role's name. Add an optional **Description** of up to 150 characters. It shows under the role's name in the **Role** list on the **Members** page.
+  </Step>
+  <Step title="Set its access">
+    Under **Access**, set each area to **None**, **View**, or **Manage**, then click **Create role**.
+  </Step>
+</Steps>
+
+<Frame caption="The New role dialog: a name, a description, and one level per area.">
+  <img src="/images/admin-new-role.png" width="567" alt="The New role dialog with Start from set to Blank, the name Support lead, a description, and an Access list of eleven areas, each set to None, View, or Manage. Teams is set to Manage and Agent controls to View. Manage is greyed out for Roles and ownership, Groups and directory, and App Activity." />
+</Frame>
+
+To give someone the role, tick it under **Custom** in their **Role** cell on the [Members](/admin/users#change-someones-roles) page.
+
+### Change a custom role
+
+Click a cell in the role's row and choose **None**, **View**, or **Manage**. A bar at the bottom shows how many changes you made and how many members they apply to. Click **Save** to apply your changes, or **Discard** to drop them. When you save, the change applies right away to everyone who holds the role. If you try to leave the page first, Dataleap asks you to save or discard.
+
+To rename the role or change its description, choose **Edit** in its row menu.
+
+### Delete a custom role
+
+Choose **Delete role** in the role's row menu and confirm with **Delete role**. Everyone who holds it loses it. Anyone left with no other role becomes a Member.
+
+<AccordionGroup>
+  <Accordion title="Why can't a custom role manage members, groups, or App Activity?">
+    Assigning roles stays with Owners and Admins. Managing groups and deciding who can create confidential agents stay with Owners. A custom role can give **View** on these areas, not **Manage**.
+  </Accordion>
+  <Accordion title="Can I change a predefined role?">
+    No. Predefined roles are fixed. Duplicate one and change the copy.
+  </Accordion>
+</AccordionGroup>
