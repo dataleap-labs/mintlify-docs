@@ -1,0 +1,146 @@
+---
+title: "Compliance API Overview"
+sidebarTitle: "Overview"
+description: "The Compliance API is a read-only audit API that loads your organization's admin, security and tool-call events, members and roles, and agent conversations into a SIEM or eDiscovery tool."
+---
+
+The Compliance API lets your security team pull what happens in Dataleap into its own systems. Dataleap doesn't push data: your SIEM or eDiscovery tool polls the API. Like the [Admin API](/developer/admin-api/overview), it uses an organization API key, and it only reads.
+
+<Note>
+  Available on Enterprise plans, including an Enterprise trial. An organization on any other plan gets `403 plan_not_entitled` on every endpoint, whatever it sends.
+</Note>
+
+## The three parts
+
+Each part needs its own scope from the **Compliance** group on the **API Keys** page, so a key that syncs users can't read conversations. Give each tool only the scopes it needs. Create keys as described in [Authentication](/developer/authentication).
+
+| Scope in **API Keys** | Scope ID | Endpoints | What it reads |
+|---|---|---|---|
+| **Activities** | `compliance_activities:read` | [List Activities](/developer/compliance-api/list-activities) | One feed of admin, security and tool-call events, such as sign-ins, role changes, agent sharing and API key use. Never a tool's input or output. |
+| **Members and roles** | `compliance_org_data:read` | [List Organizations](/developer/compliance-api/list-organizations), [List Users](/developer/compliance-api/list-users), [List Roles](/developer/compliance-api/list-roles), [Get Role](/developer/compliance-api/get-role), [List Role Permissions](/developer/compliance-api/list-role-permissions) | Your organization, its active members with their roles, and each role with what it grants. |
+| **Chats and Runs** | `compliance_user_data:read` | [List Setup Chats](/developer/compliance-api/list-setup-chats), [List Setup Chat Messages](/developer/compliance-api/list-setup-chat-messages), [List Runs](/developer/compliance-api/list-runs), [List Run Messages](/developer/compliance-api/list-run-messages) | Every agent's setup chat and every run, with their messages, tool inputs and tool results, for eDiscovery. |
+
+You can only add a scope for data your own role can read:
+
+| Scope | Who can add it to a key |
+|---|---|
+| **Activities** | Owners and Security reviewers, and custom roles that manage API keys and can view Integration Activity |
+| **Members and roles** | Owners, Admins and Security reviewers, and custom roles that manage API keys and can view members |
+| **Chats and Runs** | Owners and Security reviewers, and custom roles that manage API keys and can view Integration Activity |
+
+An Admin can't add **Activities** or **Chats and Runs**, because Admins can't see Integration Activity.
+
+## Make a request
+
+Every endpoint is a `GET` on `https://api.dataleap.ai`, the same host for every region. Send the key in the `Authorization` header:
+
+```bash
+curl --get 'https://api.dataleap.ai/v1/compliance/activities' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'order=asc' \
+  --data-urlencode 'limit=1000'
+```
+
+Rules that apply to every endpoint:
+
+- **Unknown parameters are refused.** A parameter the endpoint doesn't define returns `400 unknown_query_parameter`, so a misspelled filter never returns everything.
+- **Arrays repeat the parameter** with `[]` in its name: `activity_types[]=user_signed_in&activity_types[]=member_removed`.
+- **Time filters** such as `created_at.gte` need RFC 3339 with an offset, for example `2026-11-01T00:00:00Z` or `2026-11-01T01:00:00+01:00`.
+- **Timestamps** in responses are RFC 3339 in UTC with milliseconds, for example `2026-11-18T09:07:05.120Z`.
+- **Your organization only.** Another organization's `org_id`, or an ID your organization doesn't have, returns `404 not_found`.
+- **Pass unknown values through.** Dataleap adds activity types, actor types and fields without a new version.
+- Responses carry `Cache-Control: no-store`.
+- Every request made with the key, allowed or refused, records an `admin_api_key_used` activity. Requests refused for a missing or invalid key, or for the rate limit, record nothing.
+
+Each key can make about 120 requests a minute, shared with the Admin API. Each page counts as a request. See [Authentication](/developer/authentication) for keys, scopes and limits.
+
+## Pagination
+
+| Endpoints | Request | Response |
+|---|---|---|
+| [List Activities](/developer/compliance-api/list-activities) | `limit` (1 to 1,000, default 100), and `after_id` or `before_id` | `data`, `has_more`, `first_id`, `last_id` |
+| Members and roles lists | `limit` (1 to 1,000, default 500) and `page` | `data`, `has_more`, `next_page` |
+| [List Setup Chats](/developer/compliance-api/list-setup-chats), [List Runs](/developer/compliance-api/list-runs) | `limit` (1 to 500, default 100) and `page` | `data`, `next_page` |
+| [List Setup Chat Messages](/developer/compliance-api/list-setup-chat-messages), [List Run Messages](/developer/compliance-api/list-run-messages) | `limit` (1 to 1,000, default 100) and `page` | `session` or `run`, `data`, `next_page` |
+
+Cursors and page tokens are opaque. Send `next_page` back as `page` until it's `null`. A malformed cursor or page returns `400 cursor_invalid`: start again without it.
+
+## Poll activities with a cursor
+
+Store the last page's `last_id` and send it as `after_id`, oldest first:
+
+```text
+cursor = stored_cursor
+loop:
+  page = GET /v1/compliance/activities?order=asc&limit=1000[&after_id={cursor}]
+  store(page.data)                  # deduplicate on id
+  if page.last_id is not null: cursor = page.last_id
+  if not page.has_more: break
+persist(cursor)
+```
+
+- An activity appears once it's 30 seconds old, so a cursor never moves past an activity that's still being written.
+- Delivery is at least once. Deduplicate on `id`.
+- A cursor stays valid after its activity is deleted.
+- If your tool polls time windows instead of a cursor, end each window (`created_at.lt`) at least 30 seconds in the past. A window that ends closer to now misses the newest activities, and no later window covers that time again. If it can't lag, overlap each window with the previous one by a minute and deduplicate on `id`, or reconcile with a periodic `order=asc` cursor walk.
+
+## Activity types
+
+Every activity has a `type`. Filter on it with `activity_types[]` or `exclude_activity_types[]` on [List Activities](/developer/compliance-api/list-activities).
+
+| Family | Types |
+|---|---|
+| Authentication | `user_signed_in`, `user_sign_in_failed` |
+| Members | `member_invited`, `member_invite_revoked`, `member_joined`, `member_removed`, `member_roles_updated`, `member_access_request_decided`, `confidential_activity_capability_granted`, `confidential_activity_capability_revoked` |
+| Roles | `custom_role_created`, `custom_role_updated`, `custom_role_deleted` |
+| Groups | `group_created`, `group_updated`, `group_deleted`, `group_members_updated` |
+| Directories | `directory_connected`, `directory_sync_applied`, `directory_disconnected` |
+| API keys | `admin_api_key_created`, `admin_api_key_revoked`, `admin_api_key_used` |
+| MCP | `mcp_key_created`, `mcp_key_revoked`, `mcp_tool_called` |
+| Policies and settings | `model_policy_updated`, `tool_policy_updated`, `organization_settings_updated` |
+| Connections and integrations | `connection_created`, `connection_reconnected`, `connection_deleted`, `organization_integration_created`, `organization_integration_updated`, `organization_integration_deleted` |
+| Agents | `agent_created`, `agent_archived`, `agent_restored`, `agent_enabled`, `agent_disabled`, `agent_moved`, `agent_access_granted`, `agent_access_revoked`, `agent_general_access_updated`, `agent_confidential_activity_updated` |
+| Runs | `run_created` |
+| Skills | `skill_created`, `skill_updated`, `skill_deleted`, `skill_sharing_updated`, `skill_enablement_updated` |
+| Tool calls | `app_tool_called` |
+
+Activities never include a tool's input or output, secrets, or text your organization wrote, such as agent instructions, skill instructions, role descriptions or the organization's system prompt. Only **Chats and Runs** reads conversation content. Every call made through the [MCP server](/developer/mcp-server) is an activity too, with the member and the MCP key that made it.
+
+## Retention and confidential agents
+
+- Dataleap keeps activities for one year. Keep a longer history in your own system.
+- An agent's run history setting deletes its runs, their messages, and tool inputs and outputs. The `app_tool_called` activities of those runs stay for the year.
+- A setup chat stays until the organization is deleted, archived agents included.
+- Conversations of a confidential agent are listed with `confidential_activity: true`, but their messages have no content. See [Integration Activity](/admin/connected-apps-management#integration-activity) for confidential agents.
+- On Enterprise plans, every member sees in their **Settings**: "Administrators of this organization can export your conversations with Agents for compliance."
+
+## Errors
+
+Errors use the problem+json format with a stable `reason`. Branch on `reason`, not on `detail`:
+
+```json
+{
+  "title": "Bad Request",
+  "status": 400,
+  "detail": "unknown query parameter \"actor_id\"",
+  "reason": "unknown_query_parameter"
+}
+```
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `unknown_query_parameter` | Remove or correct the parameter named in `detail`. |
+| `400` | `invalid_filter`, `invalid_date_range` | Correct the parameter named in `detail`. |
+| `400` | `cursor_invalid` | Start again without the cursor or page. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with the endpoint's scope. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `404` | `not_found` | Use your own organization's ID and IDs from the lists. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in the `Retry-After` header. |
+| `500` | `internal_error` | Retry with backoff. |
+
+## Replacing Integration Activity export
+
+The **Integration activity** scope under **Legacy** and its endpoint [List Integration Activity](/developer/admin-api/list-integration-activity) are being replaced by the Compliance API. Tool calls are `app_tool_called` activities on [List Activities](/developer/compliance-api/list-activities). Point new SIEM integrations there.
+
+For the admin view of this API, see [Compliance API](/admin/credits-and-usage#export-cost-and-usage-admin).

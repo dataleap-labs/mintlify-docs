@@ -14,15 +14,73 @@ Most work in Dataleap happens in an agent's chat. You can also reach Dataleap fr
 | **What it can do** | Chat with your agents, create agents, and check runs. Admins can add scopes for their admin areas | Read cost, usage, agent, run, and compliance data. The API is read-only |
 | **Plan** | Every plan | Enterprise |
 
-Each has its own URL, the same for every region:
+## Available APIs
+
+### Admin API
+
+Reports on how your organization uses Dataleap: what it costs, which agents exist, and how they run. See the [Admin API overview](/developer/admin-api/overview).
+
+- [Get Cost and Usage](/developer/admin-api/get-cost-and-usage): daily cost and token usage.
+- [List Agents](/developer/admin-api/list-agents): every agent with its current state.
+- [List Agent Runs](/developer/admin-api/list-agent-runs): daily run counts per agent and outcome.
+- [List Runs](/developer/admin-api/list-runs): one row per run.
+- [List Apps](/developer/admin-api/list-apps): every app with its sharing and usage.
+- [List Integration Activity](/developer/admin-api/list-integration-activity): tool calls for a SIEM. Deprecated; use List Activities.
+
+### Compliance API
+
+The audit trail, your members and roles, and the content of chats and runs, for audits and compliance. See the [Compliance API overview](/developer/compliance-api/overview).
+
+- [List Activities](/developer/compliance-api/list-activities): admin, security, and tool-call events.
+- [List Organizations](/developer/compliance-api/list-organizations), [List Users](/developer/compliance-api/list-users), [List Roles](/developer/compliance-api/list-roles), [Get Role](/developer/compliance-api/get-role), and [List Role Permissions](/developer/compliance-api/list-role-permissions): members and roles.
+- [List Setup Chats](/developer/compliance-api/list-setup-chats), [List Setup Chat Messages](/developer/compliance-api/list-setup-chat-messages), [List Runs](/developer/compliance-api/list-runs), and [List Run Messages](/developer/compliance-api/list-run-messages): chats and runs with their messages.
+
+### MCP server
+
+Use Dataleap from Claude Code and other AI clients with a personal MCP key.
+
+- [Connect Your AI Client](/mcp/connect-your-ai-client): create a key and add Dataleap to your client.
+- [MCP Server Reference](/developer/mcp-server): every tool, scope, and limit.
+
+## Getting started
+
+### Base URL
+
+One host serves every region. The key tells Dataleap which region your organization's data lives in.
 
 | | URL |
 |---|---|
+| **Admin API** | `https://api.dataleap.ai/v1/admin/...` |
+| **Compliance API** | `https://api.dataleap.ai/v1/compliance/...` |
 | **MCP server** | `https://api.dataleap.ai/v1/mcp` |
-| **Dataleap API** | `https://api.dataleap.ai/v1/admin/...` and `https://api.dataleap.ai/v1/compliance/...` |
 
-Send the key as a bearer token in the `Authorization` header. The key itself tells Dataleap which region your organization's data lives in. To set up a client, see [Connect Your AI Client](/mcp/connect-your-ai-client).
+### Authentication
+
+Send the key as a bearer token in the `Authorization` header. The Dataleap API takes an organization API key; the MCP server takes a personal MCP key.
+
+```bash
+curl 'https://api.dataleap.ai/v1/compliance/organizations' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>'
+```
+
+To create a key and choose its scopes, see [Authentication](/developer/authentication).
+
+<Warning>
+  Treat both keys like passwords, and call the API from your backend, never from a browser. An MCP key expires after the period you choose, and you can revoke it in **Settings** > **MCP** at any time. An API key can be revoked on the **API Keys** page.
+</Warning>
+
+### Rate limits
+
+Each key can make about 120 requests per minute. For the Dataleap API, the limit is shared across every Admin API and Compliance API endpoint, and each page counts as a request. Over the limit, Dataleap answers `429` with a `Retry-After` header: wait that many seconds and try again.
+
+### Errors
+
+Errors use the problem details format with an extra `reason` field. Branch on `reason`, not on the text in `detail`. Each endpoint page lists its errors under **Error handling**, and [Authentication](/developer/authentication#errors) lists the ones every endpoint shares.
+
+## MCP scopes
+
+An MCP key without scopes can do everything a member can do. If you have an admin role, you can add admin scopes to the key, one per admin area: **Members**, **Teams**, **Agents**, **Budgets**, and **Agent controls**. Each scope reaches only as far as your role does, and Dataleap checks your role again on every call.
 
 <Note>
-  Treat both keys like passwords. An MCP key expires after the period you choose when you create it, and you can revoke it in **Settings** > **MCP** at any time.
+  The **Agents**, **Budgets**, and **Agent controls** scopes are available on Enterprise plans only.
 </Note>

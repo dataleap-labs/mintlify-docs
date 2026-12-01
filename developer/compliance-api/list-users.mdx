@@ -1,0 +1,124 @@
+---
+title: "List Users"
+description: "List your organization's active members with their role IDs from the Compliance API, for user sync and access reviews."
+api: "GET https://api.dataleap.ai/v1/compliance/organizations/{org_id}/users"
+---
+
+Returns your organization's active members, oldest join date first, with the IDs of their organization roles. Resolve the role IDs with [List Roles](/developer/compliance-api/list-roles).
+
+## Before you start
+
+- An API key with **Compliance** › **Members and roles** set to **Read** (`compliance_org_data:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+- Your organization's ID from [List Organizations](/developer/compliance-api/list-organizations).
+
+## Base URL
+
+```text
+https://api.dataleap.ai
+```
+
+Send the key as `Authorization: Bearer <key>`.
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `org_id` | string (path) | Yes | Your organization's ID. Another organization's ID returns `404`. |
+| `limit` | integer (query) | No | Members per page, 1 to 1,000. Default `500`. |
+| `page` | string (query) | No | The `next_page` of the previous response. |
+
+Any other query parameter returns `400 unknown_query_parameter`.
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/compliance/organizations/org_4fT9qLm2Xc8RvB1nZp6K/users' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'limit=1000'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/compliance/organizations/org_4fT9qLm2Xc8RvB1nZp6K/users",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "limit": "1000",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "limit": "1000",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/compliance/organizations/org_4fT9qLm2Xc8RvB1nZp6K/users?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | array | The members on this page. |
+| `data[].id` | string | The member's user ID (`u_...`). |
+| `data[].full_name` | string | First and last name. |
+| `data[].email` | string | The member's email address. |
+| `data[].created_at` | string | When the member joined the organization, RFC 3339 in UTC. |
+| `data[].organization_roles` | array of strings | The member's organization role IDs, such as `owner` or `security-reviewer`, or a custom role's ID. A member without an administrative role holds `member`. |
+| `has_more` | boolean | `true` when another page follows. |
+| `next_page` | string or null | Send it as `page` for the next page. `null` on the last page. |
+
+A member can hold several roles, and every ID in `organization_roles` resolves on [List Roles](/developer/compliance-api/list-roles).
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "u_9Kx2mP4qRt7LwZ1cVb8N",
+      "full_name": "Maria Lopez",
+      "email": "maria@example.com",
+      "created_at": "2025-03-12T08:41:19.506Z",
+      "organization_roles": ["owner"]
+    },
+    {
+      "id": "u_3Lq8nR2xKz6TmW1pVc5B",
+      "full_name": "Jonas Weber",
+      "email": "jonas@example.com",
+      "created_at": "2025-06-02T13:05:47.210Z",
+      "organization_roles": ["security-reviewer"]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}
+```
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `unknown_query_parameter` | Send only `limit` and `page`. |
+| `400` | `invalid_filter` | Send `limit` once, as a whole number from 1 to 1,000. |
+| `400` | `cursor_invalid` | Send the `next_page` of the previous response, or leave out `page`. |
+| `403` | `insufficient_scope` | Use a key with **Members and roles** set to **Read**. |
+| `403` | `plan_not_entitled` | The organization needs an Enterprise plan. |
+| `404` | `not_found` | Use your own organization's ID from [List Organizations](/developer/compliance-api/list-organizations). |
+
+Errors every endpoint shares (`401`, `429`, `500`) are on the [Compliance API overview](/developer/compliance-api/overview#errors).

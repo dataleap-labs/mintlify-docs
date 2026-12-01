@@ -1,0 +1,147 @@
+---
+title: "List Runs"
+description: "Admin API: list your organization's runs, one row per run, newest first, with the agent, what started it, its status, and its outcome."
+api: "GET https://api.dataleap.ai/v1/admin/runs"
+---
+
+Returns one row per run in a date range of up to 31 days: which agent it belongs to, what started it, its status and outcome, and when it started and ended. Runs are listed newest first, on the same billing-timezone days as [List Agent Runs](/developer/admin-api/list-agent-runs), which counts the same runs per day.
+
+It never returns run titles, content, or cost. To read what was said in a run, use the Compliance API's [List Runs](/developer/compliance-api/list-runs) and [List Run Messages](/developer/compliance-api/list-run-messages) instead.
+
+## Before you start
+
+- An API key with **Agents** (`agents:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/runs
+```
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `starting_date` | string | Yes | First day, inclusive, as `YYYY-MM-DD` in your organization's billing timezone. |
+| `ending_date` | string | Yes | End day, exclusive, as `YYYY-MM-DD`. At most 31 days after `starting_date`, and no later than tomorrow in the billing timezone. |
+| `agent_id` | string | No | Keeps this agent's runs. |
+| `kind` | string | No | `workflow` or `conversation`. |
+| `outcome` | string | No | `success`, `degraded`, `failed`, or `completed`. |
+| `status` | string | No | `running`, `idle`, `success`, `error`, or `canceled`. |
+| `page_size` | integer | No | Runs per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep every other parameter unchanged. |
+
+## Examples
+
+Find the failed runs of one week:
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/runs' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'starting_date=2026-11-01' \
+  --data-urlencode 'ending_date=2026-11-08' \
+  --data-urlencode 'outcome=failed'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/runs",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "starting_date": "2026-11-01",
+        "ending_date": "2026-11-08",
+        "outcome": "failed",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "starting_date": "2026-11-01",
+  "ending_date": "2026-11-08",
+  "outcome": "failed",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/runs?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data[]` | array | One entry per run, ordered by start time, newest first, then by ID. |
+| `id` | string | Run ID, `r_…`. |
+| `agent` | object | `id`, `title` (the current title, not the title at run time), and `deleted` (`true` for an archived agent). |
+| `kind` | string | `workflow` for a run a trigger or a person starts, or `conversation` for a chat, such as a chat from someone with **Can use**. |
+| `trigger_type` | string | What started the run, such as `scheduled`, `manual`, `webhook`, `sharing` (a chat from someone with **Can use**), `agent_call`, or an integration event type. New values appear as integrations add triggers. |
+| `status` | string | For a workflow run: `running`, `success`, `error` (a platform error), or `canceled`. For a chat: `running`, or `idle` between messages. |
+| `outcome` | string or null | For a finished workflow run: `success`, `degraded`, or `failed` from its outcome check or an outcome someone set, `failed` for a platform error, or `completed` when it has no outcome. `null` while the run is running and after it was stopped. A chat's outcome is always `success`. |
+| `started_at` | string | When the run started. A run belongs to the billing-timezone day it started. |
+| `ended_at` | string or null | When the run ended. `null` while a workflow run is running. A chat stays open across messages, so its `ended_at` is normally `null`. |
+| `started_by` | object or null | The person who started the run (a manual run, a chat, or an app calling the agent): `id`, `name`, `email`, `deactivated`. `null` for a run a trigger started. |
+| `pagination` | object | `page_size` and `next_cursor`. |
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "r_7f2h9c4v1b8n3m6x5z0q",
+      "agent": { "id": "a_k3m9x2p4q8w1n5b6t0r7", "title": "Invoice Chaser", "deleted": false },
+      "kind": "workflow",
+      "trigger_type": "manual",
+      "status": "success",
+      "outcome": "failed",
+      "started_at": "2026-11-03T08:00:12.000Z",
+      "ended_at": "2026-11-03T08:02:40.000Z",
+      "started_by": {
+        "id": "u_p4t8w2e6r1y5u9i3o7a0",
+        "name": "Ann Example",
+        "email": "ann@example.com",
+        "deactivated": false
+      }
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+Runs older than their agent's run history setting are left out, because they're about to be deleted. [List Agent Runs](/developer/admin-api/list-agent-runs) still counts them until then.
+
+## Import the data
+
+Fetch pages until `pagination.next_cursor` is `null`. Upsert by run ID. A run's `status`, `outcome`, and `ended_at` change while it runs, when its outcome check lands, or when someone overrides its outcome, so re-import recent days.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_date_range` | Send `YYYY-MM-DD` dates, `ending_date` after `starting_date`, at most 31 days apart, ending no later than tomorrow. |
+| `400` | `invalid_filter` | Fix `agent_id`, `kind`, `outcome`, or `status`. |
+| `400` | `cursor_invalid` | Restart without a cursor, or keep every other parameter unchanged. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `agents:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_runs.go:16-25, backend/region/service/analytics/runs.go:20-42 (response), :58-152 (params), :178 (tomorrow), backend/api/admin_interfaces.go:79-92 (errors), docs/guides/admin-runs-api.md */}

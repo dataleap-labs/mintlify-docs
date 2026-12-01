@@ -1,0 +1,198 @@
+---
+title: "List Apps"
+description: "List every app your organization's agents built, with its address, status, agent, owner, sharing, and page views over the last 7, 30, or 90 days."
+api: "GET https://api.dataleap.ai/v1/admin/interfaces"
+---
+
+Returns one row per [app](/apps/build-an-app), archived apps included, as it is right now: its address, status, who created it, its agent and that agent's owner, its latest published version, who it's shared with, its usage, and when it was last viewed. In the API, apps are called interfaces, so the path is `/v1/admin/interfaces` and app IDs start with `ifc_`.
+
+It never returns an app's code, logs, page paths, or who viewed a page. For the state of each app's agent, join on `agent.id` with [List Agents](/developer/admin-api/list-agents).
+
+## Before you start
+
+- An API key with **Agents** (`agents:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/interfaces
+```
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `status` | string | No | Comma-separated: `active`, `archived`. Default both. |
+| `agent_id` | string | No | Keeps this agent's apps. |
+| `usage_days` | integer | No | Days counted in `usage`, ending today in the billing timezone: `7`, `30`, or `90`. Default 30. |
+| `page_size` | integer | No | Apps per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep every other parameter unchanged. |
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/interfaces' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'status=active' \
+  --data-urlencode 'usage_days=90'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/interfaces",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "status": "active",
+        "usage_days": "90",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "status": "active",
+  "usage_days": "90",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/interfaces?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data[]` | array | One entry per app, ordered by `id`. |
+| `id` | string | App ID, `ifc_…`. |
+| `name` | string | The app's name. |
+| `address` | string | The app's address. It's fixed when the app is created, so it survives a rename. An archived app's address opens nothing. |
+| `status` | string | `active` or `archived`. |
+| `created_at` | string | When the app was created. |
+| `created_by` | object or null | The person who created it: `id`, `name`, `email`, `deactivated`. `null` when no creator was recorded. |
+| `agent` | object | The app's agent: `id`, `title`, and `status` (`enabled`, `disabled`, or `archived`). |
+| `owner` | object | The agent's owner: `type` is `user` (with `user`) or `team` (with `team`: `id`, `name`, `deleted`). |
+| `latest_version` | integer or null | The number of the latest published version. `null` before the first publish, while the app shows only its draft. |
+| `last_published_at` | string or null | When that version was published. |
+| `access[]` | array | Who the app is shared with. See [Access](#access). |
+| `open_to_guests` | boolean | `true` when people outside your organization can open the app. See [Access](#access). |
+| `usage` | object | Page views over the last `usage_days`. See [Usage](#usage). |
+| `last_viewed_at` | string or null | The latest counted page view within the 12 months page views are kept, or `null`. |
+| `pagination` | object | `page_size` and `next_cursor`. |
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "ifc_c3v7b1n5m9q2w6e0r4t8",
+      "name": "Invoice Board",
+      "address": "https://invoice-board-k3x9.interfaces.dataleap.ai",
+      "status": "active",
+      "created_at": "2026-10-20T09:12:00.000Z",
+      "created_by": {
+        "id": "u_m2n6b0v4c8x3z7l1k5j9",
+        "name": "Cy Example",
+        "email": "cy@example.com",
+        "deactivated": false
+      },
+      "agent": { "id": "a_k3m9x2p4q8w1n5b6t0r7", "title": "Invoice Chaser", "status": "enabled" },
+      "owner": {
+        "type": "team",
+        "team": { "id": "team_s5d9f3g7h1j4k8l2q6w0", "name": "Finance", "deleted": false }
+      },
+      "latest_version": 4,
+      "last_published_at": "2026-11-18T15:40:00.000Z",
+      "access": [
+        { "type": "organization" },
+        { "type": "team", "team": { "id": "team_a1s5d9f3g7h2j6k0l4z8", "name": "Sales", "deleted": false } },
+        {
+          "type": "user",
+          "user": { "id": "u_p4t8w2e6r1y5u9i3o7a0", "name": "Ann Example", "email": "ann@example.com", "deactivated": false }
+        },
+        { "type": "email", "email": "partner@example.org" },
+        { "type": "domain", "domain": "example.net" }
+      ],
+      "open_to_guests": true,
+      "usage": {
+        "days": 30,
+        "since": "2026-11-01",
+        "page_views": 310,
+        "unique_visitors": 41,
+        "members": { "page_views": 260, "unique_visitors": 33 },
+        "guests": { "page_views": 50, "unique_visitors": 8 },
+        "anonymous": { "page_views": 0, "unique_visitors": 0 }
+      },
+      "last_viewed_at": "2026-11-29T08:01:12.000Z"
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+### Access
+
+`access` lists the app's own grants, in this order: organization, teams, people, email addresses, email domains. Grants to deleted teams are left out.
+
+| `type` | Fields |
+|---|---|
+| `organization` | Only the type. Everyone in your organization. |
+| `team` | `team`: `id`, `name`, `deleted`. |
+| `user` | `user`: `id`, `name`, `email`, `deactivated`. |
+| `email` | `email`: one address outside your organization. |
+| `domain` | `domain`: everyone with an email address at that domain. |
+
+Everyone with a role on the agent can also open its app. Those roles are in `owner` and `access` on [List Agents](/developer/admin-api/list-agents).
+
+`open_to_guests` is `true` when there's an `email` or `domain` grant, or an `organization` grant while your organization has verified domains. It's `false` for an archived app and for an app whose agent is archived.
+
+An app calls tools through its agent's connections, which List Agents returns under `apps` and `mcp_servers`.
+
+### Usage
+
+`usage` counts page views and unique visitors over `days` billing-timezone days, from `since` through today. It's the same window the app's own analytics in Dataleap show. Today is still counting.
+
+| Field | Description |
+|---|---|
+| `days`, `since` | The window: its length and its first day. |
+| `page_views`, `unique_visitors` | All visitors together. |
+| `members` | Members of your organization. Each member is one visitor. |
+| `guests` | People outside your organization, verified by email. Each guest is one visitor per app, across devices. |
+| `anonymous` | Visitors who opened the app through its open link before 2026-10-27, when guests replaced the link. |
+
+A page view is a page load in a browser tab or an embed. Loads in the agent page's sidebar, in-app navigation, fetches, and redirects don't count. Page views are recorded since 2026-10-08.
+
+## Import the data
+
+Fetch pages until `pagination.next_cursor` is `null`. An app created or changed while you page can be missing or show newer state, so replace your previous list after a successful full fetch.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_filter` | Fix `status`, `agent_id`, or `usage_days`. |
+| `400` | `cursor_invalid` | Restart without a cursor. A cursor only works with the same parameters. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `agents:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_interfaces.go:18-24, :79-92, backend/region/service/analytics/interfaces.go:17-80 (response), :93-136 (params), backend/region/service/analytics/report.go:20-38, docs/guides/admin-interfaces-api.md */}

@@ -1,0 +1,140 @@
+---
+title: "List Setup Chats"
+description: "List every agent's setup chat in your organization from the Compliance API, for eDiscovery and conversation export."
+api: "GET https://api.dataleap.ai/v1/compliance/apps/sessions"
+---
+
+Returns setup chats, one per agent, newest first. A setup chat is the conversation where an agent is built and changed. Personal, team and archived agents are all included. Read a chat's messages with [List Setup Chat Messages](/developer/compliance-api/list-setup-chat-messages).
+
+## Before you start
+
+- An API key with **Compliance** › **Chats and Runs** set to **Read** (`compliance_user_data:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai
+```
+
+Send the key as `Authorization: Bearer <key>`.
+
+## Request format
+
+All parameters are query parameters. Any other parameter returns `400 unknown_query_parameter`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `limit` | integer | No | Chats per page, 1 to 500. Default `100`. |
+| `page` | string | No | The `next_page` of the previous response. |
+| `created_at.gte` | string | No | Chat started at or after this time. RFC 3339 with an offset. |
+| `created_at.gt` | string | No | Chat started after this time. |
+| `created_at.lte` | string | No | Chat started at or before this time. |
+| `created_at.lt` | string | No | Chat started before this time. |
+| `updated_at.gte` | string | No | Chat changed at or after this time. Use it to fetch only chats that changed since your last sync. |
+| `agent_ids[]` | string, repeatable | No | Keep only these agents' chats (`a_...`). |
+| `user_ids[]` | string, repeatable | No | Keep only chats of agents that belong to these people: a personal agent's owner, or a team agent's creator (`u_...`). |
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/compliance/apps/sessions' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'updated_at.gte=2026-11-17T00:00:00Z' \
+  --data-urlencode 'limit=500'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/compliance/apps/sessions",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "updated_at.gte": "2026-11-17T00:00:00Z",
+        "limit": "500",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "updated_at.gte": "2026-11-17T00:00:00Z",
+  "limit": "500",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/compliance/apps/sessions?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | array | The setup chats on this page. |
+| `next_page` | string or null | Send it as `page` for the next page. `null` on the last page. |
+
+Each setup chat:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | The session ID (`sess_...`). Use it with [List Setup Chat Messages](/developer/compliance-api/list-setup-chat-messages). |
+| `type` | string | Always `compliance_session`. |
+| `organization_id` | string | Your organization's ID. |
+| `agent` | object | The agent: `id`, `name`. |
+| `execution_principal` | object | Who owns the agent: `type` (`user` or `team`), with `user` (`id`, `name`, `email`, `deleted`) or `team` (`id`, `name`). |
+| `archived_at` | string or null | When the agent was archived. `null` for an active agent. |
+| `confidential_activity` | boolean | `true` for a confidential agent. Its messages have no content. |
+| `created_at` | string | The chat's first message. |
+| `updated_at` | string | The chat's latest change. |
+| `href` | string | The agent in the Dataleap app. |
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "sess_2Hd8kQ1mXz5RtL9pWc3V",
+      "type": "compliance_session",
+      "organization_id": "org_4fT9qLm2Xc8RvB1nZp6K",
+      "agent": { "id": "a_2Hd8kQ1mXz5RtL9pWc3V", "name": "Weekly pipeline report" },
+      "execution_principal": {
+        "type": "team",
+        "user": null,
+        "team": { "id": "team_8Rq3mL1xKz7TpW5vNc2B", "name": "Sales Ops" }
+      },
+      "archived_at": null,
+      "confidential_activity": false,
+      "created_at": "2026-10-02T14:20:11.032Z",
+      "updated_at": "2026-11-17T16:45:09.774Z",
+      "href": "https://app.dataleap.ai/agents/a_2Hd8kQ1mXz5RtL9pWc3V"
+    }
+  ],
+  "next_page": "eyJ2IjoxLCJ0IjoxNzU5NDE0ODExMDMyLCJpZCI6InNlc3NfMkhkOGtRMW1YejVSdEw5cFdjM1YifQ"
+}
+```
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `unknown_query_parameter` | Remove or correct the parameter named in `detail`. |
+| `400` | `invalid_filter` | Send `limit` once, from 1 to 500, and no empty ID in `agent_ids[]` or `user_ids[]`. |
+| `400` | `invalid_date_range` | Send each time bound once, in RFC 3339 with an offset, selecting a non-empty range. |
+| `400` | `cursor_invalid` | Send the `next_page` of the previous response, or leave out `page`. |
+| `403` | `insufficient_scope` | Use a key with **Chats and Runs** set to **Read**. |
+| `403` | `plan_not_entitled` | The organization needs an Enterprise plan. |
+
+Errors every endpoint shares (`401`, `429`, `500`) are on the [Compliance API overview](/developer/compliance-api/overview#errors).

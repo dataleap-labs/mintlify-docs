@@ -1,0 +1,160 @@
+---
+title: "List Agent Runs"
+description: "Get daily run counts per agent by outcome, with the realized impact of those runs, for up to 31 days."
+api: "GET https://api.dataleap.ai/v1/admin/agent-runs"
+---
+
+Returns one row per agent per day: how many workflow runs ended in each outcome, how many chats there were, and the realized impact of those runs. It uses the same billing-timezone days, 31-day window, and cursor as [Get Cost and Usage](/developer/admin-api/get-cost-and-usage), so a day's runs and a day's cost line up on the agent ID.
+
+It never returns run titles or content. For one row per run, use [List Runs](/developer/admin-api/list-runs). For agent state, use [List Agents](/developer/admin-api/list-agents).
+
+## Before you start
+
+- An API key with **Agents** (`agents:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/agent-runs
+```
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `starting_date` | string | Yes | First day, inclusive, as `YYYY-MM-DD` in your organization's billing timezone. |
+| `ending_date` | string | Yes | End day, exclusive, as `YYYY-MM-DD`. At most 31 days after `starting_date`, and no later than tomorrow in the billing timezone. |
+| `group_by` | string | No | `trigger_type` splits each agent's day by what started its runs. Omit it for one row per agent per day. |
+| `page_size` | integer | No | Rows per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep the dates, grouping, and page size unchanged. |
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/agent-runs' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'starting_date=2026-11-01' \
+  --data-urlencode 'ending_date=2026-12-01'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/agent-runs",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "starting_date": "2026-11-01",
+        "ending_date": "2026-12-01",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "starting_date": "2026-11-01",
+  "ending_date": "2026-12-01",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/agent-runs?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `timezone` | string | Your organization's billing timezone. |
+| `currency` | string | Your organization's display currency, the unit of money impact. |
+| `totals.workflow` | object | Workflow run counts for the whole range: `success`, `degraded`, `failed`, `completed`, `canceled`. |
+| `totals.conversation.count` | integer | Chats in the whole range. |
+| `totals.realized_impact` | object | `money` (cents of `currency`) and `time` (minutes), kept apart. Each is `null` when no agent in the range has an estimate of that unit. |
+| `rows[]` | array | One row per day and agent (and trigger type, when grouped). Only days with runs appear, ordered by date, then agent ID, then trigger type. |
+| `rows[].date` | string | The day, `YYYY-MM-DD`. A run counts on the day it started. |
+| `rows[].bucket_starts_at`, `rows[].bucket_ends_at` | string | Start and end of the day, RFC 3339 with the timezone offset. |
+| `rows[].is_complete` | boolean | `true` once the day has ended. |
+| `rows[].agent` | object | `id`, `title` (the current title, not the title at run time), and `deleted` (`true` for an archived agent). |
+| `rows[].trigger_type` | string | With `group_by=trigger_type`: such as `scheduled`, `manual`, `webhook`, `sharing`, `agent_call`, or an integration event type. New values appear as integrations add triggers. |
+| `rows[].workflow` | object | Workflow run counts: `success`, `degraded`, `failed`, `completed`, `canceled`. |
+| `rows[].conversation.count` | integer | Chats that started that day, such as chats from people with **Can use**. |
+| `rows[].realized_impact` | object or null | `kind` (`money` or `time`) and `value`. `null` when the agent has no impact estimate. |
+| `pagination` | object | `page_size` and `next_cursor`. |
+
+### Example response
+
+```json
+{
+  "timezone": "Europe/Berlin",
+  "currency": "EUR",
+  "totals": {
+    "workflow": { "success": 40, "degraded": 2, "failed": 1, "completed": 5, "canceled": 0 },
+    "conversation": { "count": 12 },
+    "realized_impact": { "money": 56250, "time": 300 }
+  },
+  "rows": [
+    {
+      "date": "2026-11-02",
+      "bucket_starts_at": "2026-11-02T00:00:00+01:00",
+      "bucket_ends_at": "2026-11-03T00:00:00+01:00",
+      "is_complete": true,
+      "agent": { "id": "a_k3m9x2p4q8w1n5b6t0r7", "title": "Invoice Chaser", "deleted": false },
+      "workflow": { "success": 4, "degraded": 1, "failed": 0, "completed": 0, "canceled": 0 },
+      "conversation": { "count": 2 },
+      "realized_impact": { "kind": "money", "value": 5000 }
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+### How runs are counted
+
+- A workflow run counts once it's no longer running. `success`, `degraded`, and `failed` come from its outcome check, and a platform error counts as `failed`. An outcome someone with **Can edit** set on a finished run replaces the checked outcome.
+- `completed` is a finished run without an outcome check. `canceled` is a canceled run.
+- A chat counts once under `conversation.count` on the day it started, whatever its state.
+- These counts come from the runs themselves. They can differ from the run counts in **Analytics**, which come from usage data.
+
+### Realized impact
+
+An agent's owner can give it an impact estimate per run: money saved or earned, or minutes saved. [List Agents](/developer/admin-api/list-agents) returns it as `roi.estimate`. This report multiplies it by the runs that earn it.
+
+- A row's `realized_impact` is the estimate times the row's `success` and `completed` runs that did work. A run that ended without a single tool call earns nothing, so read `realized_impact` instead of multiplying yourself.
+- Degraded, failed, and canceled runs and chats earn nothing. `value` is `0` when the agent has an estimate but no such runs that day.
+- Every run uses the agent's current estimate. When an owner changes the estimate, past days change too, so re-import the range.
+- Money estimates are stored as entered and aren't converted when your organization changes currency.
+
+## Import the data
+
+Fetch pages until `pagination.next_cursor` is `null`. `totals` repeats on every page, so don't add it up across pages. Upsert rows by date, agent ID, and trigger type when grouped.
+
+Recent days change when a run finishes, its outcome check lands, or someone overrides its outcome. Re-import recent days, including days where `is_complete` is `true`. An override can change an older day too.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_date_range` | Send `YYYY-MM-DD` dates, `ending_date` after `starting_date`, at most 31 days apart, ending no later than tomorrow. |
+| `400` | `invalid_group_by` | Send `group_by=trigger_type` or leave it out. |
+| `400` | `cursor_invalid` | Restart without a cursor, or keep the dates, grouping, and page size unchanged. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `agents:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_agents.go:137-143, backend/service/admin_agent_runs_service.go:52-107 (response), :120-161 (params), :192 (tomorrow), backend/service/admin_report_errors.go:75-84, docs/guides/admin-agent-runs-api.md */}
