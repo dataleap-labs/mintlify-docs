@@ -1,0 +1,65 @@
+---
+title: "Integration Activity"
+description: "Integration Activity is the audit log of every tool call agents make across your organization."
+---
+
+**Integration Activity** ("Tool activity across the workspace") shows every tool call across your organization: which integration and tool, which agent, whose account it ran as, when, and whether it succeeded. You can open each call to see what the tool was sent and what it returned.
+
+<Note>
+  Available on Enterprise plans. Only Owners, Security reviewers, and custom roles with **App Activity** set to **View** can open it. Admins can't, so the people who configure the organization aren't the only ones reviewing what its agents did. See [Roles](/admin/roles).
+</Note>
+
+Open it from **Workspace Settings** > **Integration Activity** (under **Integrations**).
+
+<Frame caption="Every tool call in the organization, filterable, with its status.">
+  <img src="/images/admin-integration-activity.svg" alt="The Integration Activity page with an activity chart and a table of tool calls showing integration, timestamp, tool, agent, who it ran as, and success status" />
+</Frame>
+
+## Find a tool call
+
+Narrow the list with the filters at the top:
+
+| Filter | Options |
+|---|---|
+| Time range | **Last 24 hours**, **Last 7 days**, **Last 30 days**, **Last 90 days**, or **Custom range** |
+| Integration | **All integrations** or one integration |
+| Status | **All statuses**, **Success**, **Error**, or **Blocked** |
+| User | **All users** or one person |
+
+A chart shows the number of calls over the time range. Below it, each row shows the **Integration**, **Timestamp**, **Tool**, **Agent Title**, **Executed as** (the person or team whose account ran the call), and **Status**.
+
+## See what a tool was sent and returned
+
+Click a row to open its details. They show the tool's **Input** and **Output**, the connection it used, and, where known, the source IP.
+
+## Export the activity
+
+Click **Download CSV** to download the calls that match your filters.
+
+For a regular export into a security tool such as a SIEM, use the [Compliance API](/admin/compliance-api) with the **Activities** scope. It reads the same tool calls, as metadata only, never the tool's input or output.
+
+## Confidential agents
+
+Use confidential agents to protect sensitive data. A confidential agent's tool calls still appear on Integration Activity, but their input and output are hidden. Its details read "Tool input and output are hidden for this activity." and both panels show **Hidden**.
+
+<Steps>
+  <Step title="Allow someone to create confidential agents">
+    On [Members](/admin/users#confidential-agents), turn on **Can create confidential agents** for the person. Owners, and custom roles with **App Activity** set to **Manage**, can change it.
+  </Step>
+  <Step title="Make the agent confidential">
+    That person sees a **Not confidential** badge next to the name of each agent they can edit. They click it and choose **Make confidential**. The badge then reads **Confidential**.
+  </Step>
+</Steps>
+
+Confidentiality applies to new runs and messages. To end it, click the **Confidential** badge and choose **Remove confidentiality**. Tool input and output from new runs and messages are visible again to Owners and Security reviewers. Activity that was already hidden stays hidden.
+
+The [Compliance API](/admin/compliance-api#confidential-agents) lists a confidential agent's chats and runs too, but without their content.
+
+<AccordionGroup>
+  <Accordion title="Why can't I open Integration Activity as an Admin?">
+    On Enterprise plans, reviewing what agents did is kept apart from running the organization. Owners and Security reviewers open it; Admins don't.
+  </Accordion>
+  <Accordion title="Does making an agent confidential hide its past activity?">
+    No. It hides input and output from new runs and messages only.
+  </Accordion>
+</AccordionGroup>

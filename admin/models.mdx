@@ -1,15 +1,15 @@
 ---
 title: "Models"
-description: "Choose the default presets and which AI models members can use."
+description: "The Models page sets which model powers the Basic, Pro, and Expert presets and which AI models members can use."
 ---
 
-Admins set this on the **Models** page under **Controls** at `app.dataleap.ai/admin`. Only **Admins** can change it. On Enterprise plans, so can **Owners** and anyone whose custom role sets **Agent controls** to **Manage**. A **Security reviewer**, or anyone whose custom role sets **Agent controls** to **View**, can open the page but not change anything. Members pick from what you allow.
+The **Models** page has two jobs: what **Basic**, **Pro**, and **Expert** mean in your workspace, and which models members can choose. Members pick from what you allow. The same sidebar section holds the **Skills** page, covered [below](#workspace-skills).
 
-The page has two jobs: what **Basic**, **Pro**, and **Expert** mean in your workspace, and which models members can choose.
+<Note>
+  Available on every plan. Admins can change it. On Enterprise plans, so can Owners and anyone whose custom role sets **Agent controls** to **Manage**. A Security reviewer, or anyone whose custom role sets **Agent controls** to **View**, can open the page but not change anything.
+</Note>
 
-<Frame caption="The Models page — presets on top, Model Access below.">
-  <img src="/images/admin-models-page.png" alt="The Admin Models page showing Basic, Pro, and Expert presets with their model and Reasoning Level, and the Model Access list of providers" />
-</Frame>
+Open it from **Workspace Settings** > **Models** (under **Models & Skills**).
 
 ## Presets
 
@@ -17,25 +17,23 @@ Most people pick a preset, not a specific model.
 
 | Preset | What it's for |
 | --- | --- |
-| **Basic** | Quick tasks and high volume — the default for running agents |
-| **Pro** | Balanced performance — the default for building agents |
-| **Expert** | Complex, multi-step reasoning |
+| **Basic** | Quick tasks and high volume. The default for running agents. |
+| **Pro** | Balanced performance. The default for building agents. |
+| **Expert** | Complex, multi-step reasoning. |
 
-When the **Always use Dataleap's recommended models** setting below is off, you choose which model and **Reasoning Level** power each preset. The available levels depend on the model. When a model supports more than one, choose from **Minimal**, **Low**, **Medium**, **High**, **Extra high**, or **Max**. A **Customized** badge appears when a preset no longer uses Dataleap's default. **Use default** puts it back.
+When the **Always use Dataleap's recommended models** setting below is off, you choose which model and **Effort** power each preset. The available levels depend on the model. When a model supports more than one, choose from **Minimal**, **Low**, **Medium**, **High**, **Extra high**, or **Max**. A **Customized** badge appears when a preset no longer uses Dataleap's default. **Use default** puts it back.
 
-<Frame caption="Pick the model and Reasoning Level behind a preset.">
-  <img src="/images/admin-models-presets.png" alt="A preset's model picker open, listing available models by provider with a Reasoning Level slider" />
-</Frame>
-
-With that setting off, a preset change applies to agents created after you save it. An existing agent stays on its preset and keeps the model and **Reasoning Level** it had when it was created.
+With that setting off, a preset change applies to agents created after you save it. An existing agent stays on its preset and keeps the model and **Effort** it had when it was created.
 
 Picking a different preset on an existing agent gives you that preset as it was when the agent was created, not the model you just saved. To move an existing agent to another model, open its model selector, choose **Customize**, and pick the model.
+
+To move existing agents in bulk, use the "*N* agents on older models" link below a preset. It lists the older models agents on that preset still run on. **Sync all *N* agents** moves all of them to the preset's current model, and **Migrate** moves the agents on one older model.
 
 You can't turn off a model that currently powers a preset. Change the preset first.
 
 ### Always use Dataleap's recommended models
 
-Above the presets is a checkbox, **Always use Dataleap's recommended models**. It decides whether Dataleap or you pick the models behind **Basic**, **Pro**, and **Expert**.
+Above the presets is a checkbox, **Always use Dataleap's recommended models**. It decides whether Dataleap or you pick the models behind **Basic**, **Pro**, and **Expert**. With it on, **Expert** runs on Gemini 4 Neon.
 
 <Frame caption="With the setting on, the preset pickers are locked. Hover over one to see why.">
   <img src="/images/admin-models-recommended.svg" alt="The Always use Dataleap's recommended models checkbox, ticked, above the Basic, Pro, and Expert preset cards. Hovering over the locked Pro picker shows: Turn off Always use Dataleap's recommended models to choose your own models." />
@@ -43,7 +41,7 @@ Above the presets is a checkbox, **Always use Dataleap's recommended models**. I
 
 While it's on:
 
-- Each preset uses the model and **Reasoning Level** Dataleap recommends. The preset pickers are locked. To choose your own models, turn the setting off.
+- Each preset uses the model and **Effort** Dataleap recommends. The preset pickers are locked. To choose your own models, turn the setting off.
 - When Dataleap changes a recommendation, agents and sub-agents on that preset move to the new model, including archived agents. Your organization's admins get an email listing what moved.
 - Agents set to a specific model through **Customize** stay on it.
 
@@ -53,13 +51,27 @@ Turning it off moves no agents. Each preset keeps its current model until you ch
 
 ## Model access
 
-**Model Access** is the list of models members can use. Turn a model on or off with its switch.
+**Model Access** is the list of models members can use, grouped by where they're hosted and by provider. Turn a model on or off with its switch.
 
 Enabled models appear when someone opens **Customize** in the model selector. Disabled models do not.
 
 If you disable a model agents already use, their future runs may be blocked until someone changes that agent's model.
 
-Save from the bar at the bottom. Dataleap asks you to review first whenever you change a preset, or turn off a model that agents already use.
+Save from the bar at the bottom. Dataleap asks you to review first whenever you change a preset, or turn off a model that agents already use. When you change a preset, the bar also estimates, from last month's usage, how much the change would raise or lower your model costs per month, with a link to **View simulation**.
+
+If your organization runs models on its own provider accounts, **Model Access** shows "Runs on your providers:" with each provider, and each of those models says it runs on your organization's own provider. See [Bring Your Own Keys](/admin/bring-your-own-keys).
+
+## Simulate cost differences
+
+The cost simulator shows what a different model choice would have cost. Click **Simulate cost differences** at the top of the page. It needs **Budgets and spend** set to at least **View** besides access to **Models**, so it's available on Enterprise plans.
+
+1. **Select a billing period to simulate.** Scenarios replay this period's actual usage at today's model prices.
+2. **Create scenarios with other models.** Start from **Current settings**, or from your unsaved changes, and pick other models for the presets. Duplicate or delete scenarios as you go.
+3. **Preview the cost changes.** One bar per scenario, next to **What you paid**. Click a bar to see its breakdown.
+
+The simulator also lists model prices (**Input**, **Cache read**, **Cache write**, **Output**, and a **Blended** rate for ranking), and plots models by cost and intelligence index so you can spot the **Best value models**. Model spend that presets can't reprice, such as agents pinned to a custom model, stays the same in every scenario.
+
+Opening the simulator changes nothing. To apply a choice, change the presets on **Models** and save.
 
 ## When Dataleap retires a model
 
@@ -75,7 +87,7 @@ Sometimes Dataleap stops supporting a model, for example when its provider stops
 ### On the switch date
 
 - Every agent and sub-agent on the model moves to the successor. An agent on a preset stays on that preset.
-- Each one keeps its **Reasoning Level** if the successor has it. If not, it runs at the nearest level the successor supports.
+- Each one keeps its **Effort** if the successor has it. If not, it runs at the nearest level the successor supports.
 - Presets that used the model move to the successor too.
 - In **Model Access**, the successor is turned on and the retiring model is turned off.
 
@@ -97,7 +109,7 @@ You can change the successor until the switch date. After the switch, the row sh
 
 ## What members see
 
-In chat, **Workflow**, and a sub-agent's **Tools** tab, people pick **Basic**, **Pro**, or **Expert** — or **Customize** to choose a specific enabled model and its **Reasoning Level**.
+In the chat, on **Workflow**, and for each sub-agent, people pick **Basic**, **Pro**, or **Expert**, or **Customize** to choose a specific enabled model and its **Effort**.
 
 <Frame caption="The model selector members see in chat.">
   <img src="/images/admin-models-member-selector.png" alt="The member model selector showing Basic, Pro, Expert, and a Customize option" />
@@ -109,13 +121,28 @@ Setup conversations can't use the **Basic** preset. Building stays on **Pro** or
 
 Some presets depend on your plan. **Expert** needs a paid plan. Models you enable under **Customize** are available to members on every plan.
 
-When to raise or lower a preset is covered on [Sub-agents & model tiers](/agents/models-and-cost#presets).
+There's no model policy per team. These settings apply to the whole organization. When to raise or lower a preset is covered on [Models and Cost](/agents/models-and-cost#pick-a-preset-by-evidence).
 
-<CardGroup cols={2}>
-  <Card title="Credits & usage" icon="chart-line" href="/admin/credits-and-usage">
-    How preset choice fits into overall spend.
-  </Card>
-  <Card title="Users, teams & organization" icon="user-gear" href="/admin/users-and-roles">
-    Who can open Admin in the first place.
-  </Card>
-</CardGroup>
+## Workspace skills
+
+The **Skills** page controls which skills shared with everyone can be used across the workspace. Open it from **Workspace Settings** > **Skills** (under **Models & Skills**).
+
+<Note>
+  Available on Enterprise plans. Owners and Admins can turn skills on and off. Security reviewers can look at the page. A custom role needs **Shared integrations and resources** set to **View** to open it, or **Manage** to change it.
+</Note>
+
+The page lists every [skill](/agents/skills) shared with the whole organization. Turn one off with its switch to block it across the workspace. Click a skill to see its description, its **Owner**, its **Workspace access** (**Enabled** or **Disabled**), and when it was last updated.
+
+A skill you turn off shows "Blocked by workspace access" where a team manages its skills. Skills shared with a single person or team aren't listed here.
+
+<AccordionGroup>
+  <Accordion title="Why can't I turn off a model?">
+    It powers a preset. Pick another model for that preset first, then turn the model off.
+  </Accordion>
+  <Accordion title="Can different teams use different models?">
+    No. Presets and **Model Access** apply to the whole organization.
+  </Accordion>
+  <Accordion title="Will changing a preset move existing agents?">
+    No, unless **Always use Dataleap's recommended models** is on or you move them with **Sync all *N* agents** or **Migrate**. New agents get the new model.
+  </Accordion>
+</AccordionGroup>
