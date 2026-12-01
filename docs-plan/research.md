@@ -589,6 +589,18 @@ Shared facts for every Admin page:
 
 ---
 
+## Next: move the docs into tahoe (decided 2026-11-30, Jan)
+
+After PR 4 (Admin tab) and PR 5 (Developer tab) are merged here, the docs move into the tahoe repo.
+
+- **Folder:** `public-docs/` in tahoe (tahoe's own `docs/` stays for ADRs, guides, and runbooks).
+- **Publishing:** Mintlify deploys from tahoe `main` (monorepo path `public-docs`), so docs go live when `staging` is promoted to `main`, together with the features they describe.
+- **How:** land or close the open PRs in `mintlify-docs` first; `git subtree add --prefix=public-docs` with full history in one PR to tahoe `staging`; move the `changelog`, `docs-pr`, and `docs-loop` skills into tahoe's `.agents/skills`; add a `docs-ci` workflow (`mint validate` + `mint broken-links` on PRs touching `public-docs/**`); commits follow tahoe's commitlint (`docs: ...`).
+- **Jan does in the Mintlify dashboard:** install the Mintlify GitHub App on `dataleap-labs/tahoe`, switch the repository to tahoe, branch `main`, monorepo path `public-docs`. Domain and URLs stay the same.
+- **Separately:** the docs bot (`dataleaplabs-team`) is repointed by Jan. Archive `mintlify-docs` with a README pointing to tahoe.
+
+---
+
 ## Redirects
 
 Retarget the existing `docs.json` redirects too, so none chain: `/create-your-first-agent` → `/agents/your-first-agent`, `/shape-agent-behavior` → `/agents/your-first-agent`, `/connect-apps` → `/agents/integrations`, `/add-knowledge` → `/agents/add-knowledge`, `/usage-and-runs` → `/agents/budgets`; `/getting-started`, `/use-templates`, `/share/use-only` keep their targets. Delete the stub `share/use-only.mdx`.
