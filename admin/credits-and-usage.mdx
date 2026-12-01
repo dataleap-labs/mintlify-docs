@@ -9,7 +9,7 @@ Every agent run consumes credits. Dataleap gives you the visibility to see where
 
 Your costs come from two places, and they behave differently:
 
-- **Chat costs** — what you spend talking to Dataleap while building and refining an agent. High chat costs at the start are normal: that's the building phase. Once the agent is finished, they drop to zero, unless it has an [app](/scale/apps) people use.
+- **Chat costs** — what you spend talking to Dataleap while building and refining an agent. High chat costs at the start are normal: that's the building phase. Once the agent is finished, they drop to zero, unless it has an [app](/apps/build-an-app) people use.
 - **Run costs** — what each execution consumes. This is the recurring cost, and it's where the optimization levers below apply.
 
 An app keeps adding chat costs after you finish building it. Whenever someone uses the app and it calls an integration that costs credits, that counts as a chat cost for the agent's owner, not for the person using the app.
@@ -150,7 +150,7 @@ The column shows **Unlimited** for an agent without a limit.
   <img src="/images/activity-agent-list.png" alt="The Agent List table with the Weekly Budget Limit column showing $10.00 and $3.00 for two agents and Unlimited for the other two" />
 </Frame>
 
-Both the cost of the agent's runs and the cost of the paid calls that its [app](/scale/apps) makes count toward the limit. The cost of building the agent in chat doesn't count.
+Both the cost of the agent's runs and the cost of the paid calls that its [app](/apps/build-an-app) makes count toward the limit. The cost of building the agent in chat doesn't count.
 
 Once an agent reaches its limit, its runs and chats are blocked until your weekly budget resets. Your own weekly budget still applies.
 
@@ -160,10 +160,10 @@ To remove the limit, hover over the agent's row and click the trash icon.
 
 | Lever | Effect |
 |---|---|
-| [Event triggers instead of frequent polling](/build/triggers) | Agents run only when there's real work — ~100x cheaper than tight schedules. |
-| [An Entry command before the AI](/build/triggers#skip-quiet-runs-with-an-entry-command) | A script filters out triggered runs that have nothing to do, or does fixed-rule work itself. Those runs end before the AI starts and use no credits, except for any paid tool calls the script makes. |
-| [Programmatic tool calling](/scale/programmatic-tool-calling) | Deterministic workflows use far fewer credits — 30–80% reduction. |
-| [Model tiers](/scale/sub-agents-and-intelligence-levels#model-tiers) | Pro or Expert to build, Basic to run; move up only when runs struggle — a higher tier can cost 3–4x more. |
+| [Event triggers instead of frequent polling](/agents/triggers) | Agents run only when there's real work — ~100x cheaper than tight schedules. |
+| [An Entry command before the AI](/agents/deterministic-workflows#entry-command) | A script filters out triggered runs that have nothing to do, or does fixed-rule work itself. Those runs end before the AI starts and use no credits, except for any paid tool calls the script makes. |
+| [Programmatic tool calling](/agents/deterministic-workflows) | Deterministic workflows use far fewer credits — 30–80% reduction. |
+| [Model tiers](/agents/models-and-cost#presets) | Pro or Expert to build, Basic to run; move up only when runs struggle — a higher tier can cost 3–4x more. |
 | Optimized instructions | Clear instructions reduce iterations per run — fewer loops, fewer credits. |
 | Pre-filter at the source | Filter in the source system (e.g., a Snowflake view or an email filter) so the agent reads less data. |
 
@@ -171,7 +171,7 @@ To remove the limit, hover over the agent's row and click the trash icon.
   <Card title="Integrations & permissions" icon="plug-circle-check" href="/admin/connected-apps-management">
     Next: govern which tools agents can reach.
   </Card>
-  <Card title="Triggers" icon="bolt" href="/build/triggers">
+  <Card title="Triggers" icon="bolt" href="/agents/triggers">
     The single biggest spend lever, explained.
   </Card>
 </CardGroup>
