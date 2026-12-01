@@ -1,0 +1,150 @@
+---
+title: "MCP Server Reference"
+sidebarTitle: "Reference"
+description: "Technical reference for Dataleap's MCP server: endpoint, MCP key authentication, admin scopes, the 27 tools, limits, errors and audit."
+---
+
+Dataleap's MCP server lets an AI client such as Claude Code work with Dataleap as you: read reports, read and send chats, create agents and, with an admin role, manage teams, budgets and tool permissions. This page is the technical reference. To create a key and connect a client step by step, see [Connect Your AI Client](/mcp/connect-your-ai-client).
+
+<Note>
+  Every member can create MCP keys, on every plan. The **Agents**, **Budgets** and **Agent controls** admin scopes are only available on Enterprise plans.
+</Note>
+
+## Endpoint
+
+```text
+https://api.dataleap.ai/v1/mcp
+```
+
+- Stateless MCP over Streamable HTTP, with JSON responses. Every request is one `POST`; there are no MCP sessions.
+- One URL for every region. The key tells Dataleap which region your organization's data lives in.
+- The server name is `dataleap`.
+
+## Authentication
+
+Send a personal MCP key in the `Authorization` header:
+
+```http
+Authorization: Bearer dl_mcp_...
+```
+
+- MCP keys start with `dl_mcp_`. An API key (`dl_admin_`) doesn't work here, and an MCP key doesn't work on the [Dataleap API](/developer/authentication).
+- Create keys in **Settings** › **MCP**. Under **Expiration**, pick **30 days**, **90 days** (default) or **1 year**. Every MCP key expires.
+- The key acts as the member who created it, in one organization. Dataleap resolves the member again on every request, so the key follows role changes and stops working when the member leaves the organization.
+- There's no OAuth sign-in yet. Clients that only connect with OAuth, such as ChatGPT and Claude.ai connectors, can't connect.
+
+### Client setup
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --transport http dataleap https://api.dataleap.ai/v1/mcp --header "Authorization: Bearer <MCP_KEY>"
+```
+
+```json JSON config
+{
+  "mcpServers": {
+    "dataleap": {
+      "type": "http",
+      "url": "https://api.dataleap.ai/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_KEY>"
+      }
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Admin scopes
+
+A key without scopes can do everything a Member can do. If you have an admin role, the key dialog shows **Admin scopes**: one row per area your role holds, each starting at **None**. A row offers **Read**, or **Read** and **Write**, up to what your role allows. **Write** includes **Read**.
+
+| Scope | Scope IDs | **Read** | **Write** | Plan |
+|---|---|---|---|---|
+| **Members** | `members:read` | The member list. | No write level. | Pro, Max, Enterprise |
+| **Teams** | `teams:read`, `teams:write` | Every team. | Change any team's members. | Pro, Max, Enterprise |
+| **Agents** | `agents:read` | Every agent, run and app in the organization. | No write level. | Enterprise |
+| **Budgets** | `budgets:read`, `budgets:write` | Budgets, usage and requests. | Change budgets, decide requests. | Enterprise |
+| **Agent controls** | `agent_controls:read`, `agent_controls:write` | Tool policies and access requests. | Allow or block tools, decide requests, turn any agent on or off. | Enterprise |
+
+A scope never grants more than your role holds at the moment of the call. If you lose a role, the key loses what the role no longer allows. If you get a higher role, an existing key gains nothing: create a new key with the new scopes.
+
+## Tools
+
+Your client lists only the tools your key and role allow. A tool the key may not use isn't listed, and calling it anyway returns an unknown-tool error.
+
+The `dataleap_admin_*` tools return the same JSON as the [Admin API](/developer/admin-api/overview). Their `scope` argument is `user` (default, your own data) or `organization` (the whole organization, which needs the scope in the table).
+
+| Group | Tool | What it does | Needs |
+|---|---|---|---|
+| Reports | `dataleap_admin_list_agents` | Agents you own, your teams' agents and agents shared with you, with your role on each. | Member; `organization` needs `agents:read` |
+| | `dataleap_admin_list_runs` | One row per run: runs of agents you can edit, and your own chats with agents. | Member; `organization` needs `agents:read` |
+| | `dataleap_admin_get_agent_runs` | Daily run counts per agent by outcome. | Member; `organization` needs `agents:read` |
+| | `dataleap_admin_list_interfaces` | Apps with their sharing and usage. In the API, apps are called interfaces. | Member; `organization` needs `agents:read` |
+| | `dataleap_admin_get_cost_usage` | Daily cost and token usage. | Member; `organization` needs `budgets:read` |
+| Agents and chats | `get_session` | Reads a conversation: an agent ID (`a_...`) reads its setup chat, a run ID (`r_...`) reads a run or your own chat. Returns status and the last messages (default 20, at most 100). | **Can edit** for a setup chat or a run; your own chat with **Can use** |
+| | `chat_with_agent` | Sends a message and waits up to about 50 seconds for the reply. If the agent is still working, it returns `running`; read the reply later with `get_session`. | **Can use** for your own chat; **Can edit** for the setup chat (`chat: setup`) |
+| | `create_agent` | Creates an agent from a prompt, for you or a team (`team_id`), and waits up to about 50 seconds for the first reply. | Member |
+| | `set_agent_enabled` | Turns an agent on or off. | **Can edit**, or `agent_controls:write` for any agent (previews first) |
+| | `archive_agent` | Deletes (archives) an agent, the same as deleting it in the app. It stops running and leaves every list. Can't be undone in the app. Previews first. | **Can manage** |
+| Teams and members | `list_teams` | Your teams, or every team with `scope: organization`. | Member; every team needs `teams:read` |
+| | `list_team_members` | A team's members and their team role. | Team member, or `teams:read` |
+| | `add_team_member` | Adds up to 50 people to a team. | Team admin, or `teams:write` |
+| | `remove_team_member` | Removes up to 50 people from a team. You can't remove yourself, and a team keeps at least one admin. Previews first. | Team admin, or `teams:write` |
+| | `list_members` | The organization's active members, with search, role filter and paging (up to 100 per page). | `members:read` |
+| Budgets | `get_budget_overview` | Budget settings and this week's usage. | `budgets:read` |
+| | `list_team_budgets` | Every team with its team-agent and per-member budgets. | `budgets:read` |
+| | `list_member_budgets` | Members with their weekly budget, use this week and where the budget comes from. | `budgets:read` |
+| | `list_budget_requests` | Budget requests, open ones by default. | `budgets:read` |
+| | `set_team_budget` | Changes a team's team-agent or per-member weekly budget. | `budgets:write` |
+| | `set_member_budget` | Sets or removes a member's own weekly budget, optionally for this week only. | `budgets:write` |
+| | `decide_budget_request` | Approves or declines a budget request. | `budgets:write` |
+| Tool permissions | `list_integrations` | Integrations on **Integrations & Permissions** with their tool counts. | `agent_controls:read` |
+| | `list_tool_policies` | One integration's tools with their allow and block decisions. | `agent_controls:read` |
+| | `list_tool_access_requests` | Members' requests to allow a blocked tool, open ones by default. | `agent_controls:read` |
+| | `set_tool_policy` | Allows or blocks tools for the organization, a team or a member, or removes the decision. An organization-wide block previews first. | `agent_controls:write` |
+| | `decide_tool_access_request` | Accepts or rejects a tool access request. | `agent_controls:write` |
+
+### Confirmation
+
+These calls return a preview first and only act when the client calls again with `confirmed: true`:
+
+- `archive_agent`.
+- `remove_team_member`.
+- `set_agent_enabled` on an agent you can't edit, using `agent_controls:write`. Turning off someone else's agent emails its owner, or the admins of its owning team.
+- `set_tool_policy` that blocks tools for the whole organization.
+
+The server tells clients to ask you before turning off another person's agent or deleting anything.
+
+## Limits and errors
+
+Each key can make about 120 requests a minute. Over the limit, the server returns `429` with a `Retry-After` header.
+
+A refused request returns a problem+json body with a `reason`:
+
+| Status | `reason` | Meaning |
+|---|---|---|
+| `401` | `api_key_required` | No key in the `Authorization` header. |
+| `401` | `api_key_invalid` | The key isn't valid. |
+| `401` | `api_key_expired` | The key expired. Create a new one in **Settings** › **MCP**. |
+| `401` | `api_key_revoked` | The key was revoked. |
+| `401` | `membership_not_found` | The member the key belongs to is no longer active in the organization. |
+| `429` | `rate_limit_exceeded` | Too many requests. Wait the seconds in `Retry-After`. |
+
+Every `401` carries `WWW-Authenticate: Bearer realm="dataleap-mcp"`.
+
+A refusal inside a tool, such as no access to an agent or a missing scope for an organization-wide read, comes back as a tool error with the status, the `reason` and the app's message, for example `Error 403: ...`.
+
+## Audit
+
+- Every tool call, reads included, records an `mcp_tool_called` activity with the tool, its status (`success`, `error` or `refused`), its duration and the IDs it named. It never records message text or tool output.
+- Creating and revoking a key records `mcp_key_created` and `mcp_key_revoked`.
+- A change made through the server records its usual activity, and the actor carries the `mcp_key_id`.
+
+Admins read these activities with [List Activities](/developer/compliance-api/list-activities) in the Compliance API.
+
+## Manage and revoke keys
+
+**Settings** › **MCP** lists your keys with their name, the start of the key, when it expires, when it was last used, and its scopes. Its status is **Active**, **Expired** or **Revoked**. Revoking a key stops every client that uses it right away and can't be undone. See [Connect Your AI Client](/mcp/connect-your-ai-client#manage-and-revoke-keys).

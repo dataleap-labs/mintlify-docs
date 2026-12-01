@@ -1,0 +1,88 @@
+---
+title: "Admin API Overview"
+sidebarTitle: "Overview"
+description: "The Admin API reads your organization's cost and usage, agents, runs, and apps as reports for finance tools, data warehouses, and scheduled jobs."
+---
+
+The Admin API gives your own tools the same numbers admins see in Dataleap: what your organization spends, which agents exist, how often they run, and which apps they built. It only reads. It changes nothing in Dataleap.
+
+<Note>
+  Available on Enterprise plans, including an Enterprise trial. You need an API key with the scope each endpoint names. See [Authentication](/developer/authentication).
+</Note>
+
+## Reports
+
+| Endpoint | Scope | What it answers |
+|---|---|---|
+| [Get Cost and Usage](/developer/admin-api/get-cost-and-usage) `GET /v1/admin/cost-usage` | `cost_usage:read` | What did we spend each day, and on what? Token usage, charged tool calls, and cost, by member or team, agent, model, and usage type. |
+| [List Agents](/developer/admin-api/list-agents) `GET /v1/admin/agents` | `agents:read` | Which agents exist right now? Purpose, owner, status, triggers, integrations, access, apps, and database size. |
+| [List Agent Runs](/developer/admin-api/list-agent-runs) `GET /v1/admin/agent-runs` | `agents:read` | How often did each agent run each day, and how did those runs end? |
+| [List Runs](/developer/admin-api/list-runs) `GET /v1/admin/runs` | `agents:read` | Which runs happened, one row per run, with what started it and how it ended? |
+| [List Apps](/developer/admin-api/list-apps) `GET /v1/admin/interfaces` | `agents:read` | Which apps did agents build, who can open them, and how much are they used? |
+| [List Integration Activity](/developer/admin-api/list-integration-activity) `GET /v1/admin/app-activity` | `app_activity:read` | Deprecated. Tool calls as metadata, for a SIEM. Use the [Compliance API](/developer/compliance-api/overview) instead. |
+
+In the API, apps are called interfaces: the path is `/v1/admin/interfaces` and app IDs start with `ifc_`.
+
+The reports share IDs, so you can join them. A day's runs from List Agent Runs and that day's cost from Get Cost and Usage line up on the agent ID. List Agents gives the current state of each agent behind those IDs.
+
+## Base URL
+
+```text
+https://api.dataleap.ai
+```
+
+Send the key as `Authorization: Bearer <key>`. Every endpoint is a `GET`.
+
+## Pagination
+
+Every Admin API endpoint returns pages.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `page_size` | integer | Rows per page, 1–1,000. Default 100. |
+| `cursor` | string | The `pagination.next_cursor` of the page before. Opaque: don't build or change it. |
+
+Each response ends with `pagination`:
+
+```json
+"pagination": { "page_size": 100, "next_cursor": null }
+```
+
+Fetch pages until `next_cursor` is `null`. Keep every other parameter the same while you page. A cursor used with different parameters returns `400 cursor_invalid`.
+
+Each page reads current data. A row can change between pages, so for a complete inventory, replace your previous copy after a successful full fetch, and re-import recent days of a daily report.
+
+## Dates and times
+
+- Daily reports (cost and usage, agent runs, runs) take `starting_date` and `ending_date` as `YYYY-MM-DD` in your organization's billing timezone. The starting date is inclusive and the ending date is exclusive. A range covers at most 31 days and ends no later than tomorrow.
+- Daily rows carry `date`, plus `bucket_starts_at` and `bucket_ends_at` with the timezone offset, and `is_complete`, which is `true` once the day has ended. A complete day can still change if Dataleap corrects it later.
+- Timestamps are RFC 3339 in UTC with milliseconds, such as `2026-11-03T08:00:12.000Z`.
+- List Integration Activity is the exception: it takes RFC 3339 times, not dates.
+
+## Money and numbers
+
+- Amounts are strings with six decimal places, in your organization's currency, which the response names in `currency`. Use decimal arithmetic, not floating point.
+- `dataleap_tokens` is a string with four decimal places.
+- Impact estimates of kind `money` are integers in cents of `currency`. Estimates of kind `time` are minutes.
+- Totals cover the whole range on every page. Don't add up totals across pages.
+
+## IDs
+
+IDs have a prefix and an underscore, followed by 20 lowercase letters and digits. Use IDs as keys, not names, which can change.
+
+| Prefix | Object |
+|---|---|
+| `a_` | Agent |
+| `r_` | Run |
+| `u_` | Member |
+| `team_` | Team |
+| `ifc_` | App |
+| `mcp_` | Custom MCP server |
+| `aae_` | Tool call (Integration Activity) |
+| `conn_` | Connection |
+
+Fields are `snake_case`. Dataleap can add fields and values without a new version, so pass unknown fields and values through instead of failing on them.
+
+## Errors and limits
+
+Errors carry a `reason` to branch on. The rate limit is about 120 requests per minute per key, shared with the Compliance API. For the full error table, see [Authentication](/developer/authentication#errors).

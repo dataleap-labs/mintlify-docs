@@ -1,0 +1,169 @@
+---
+title: "Authentication"
+description: "Create an organization API key, choose its scopes, and send it as a bearer token to the Admin API and the Compliance API."
+---
+
+Every request to the Dataleap API uses an organization **API key**. The key belongs to your organization, not to a person, and reads data across the whole organization, limited to its scopes. The same key works for the [Admin API](/developer/admin-api/overview) and the [Compliance API](/developer/compliance-api/overview).
+
+Use it to move your organization's data out of Dataleap: into a finance tool, a data warehouse, a scheduled reporting job, a SIEM, or an agent that reports on spend.
+
+<Note>
+  The Dataleap API is available on Enterprise plans, including an Enterprise trial. **Owners**, **Admins**, **Security reviewers**, and custom roles with **Organization API keys** set to **Manage** can create and revoke keys. With **View**, a custom role can see the keys. Other roles and plans don't see the **API Keys** page. See [Roles](/admin/users-and-roles#custom-roles).
+</Note>
+
+To work with Dataleap as yourself from an AI client instead, use an MCP key. See the [MCP Server Reference](/developer/mcp-server).
+
+## Create an API key
+
+<Steps>
+  <Step title="Open API Keys">
+    Open **Workspace Settings** from your profile menu, choose **API Keys** under **Integrations**, and click **Create key**.
+  </Step>
+  <Step title="Name the key">
+    Under **Name**, enter a name that identifies its owner, such as the tool or team that will use it.
+  </Step>
+  <Step title="Choose scopes">
+    Set each data area the key needs to **Read**, and leave the rest at **None**. A key needs at least one scope. See [Scopes](#scopes).
+  </Step>
+  <Step title="Set an expiry">
+    Under **Expiration**, pick **Never**, **30 days**, **90 days**, **1 year**, or **Custom** to choose a date. A key with an expiry stops working at the end of that day, in your organization's timezone. A key set to **Never** keeps working until you revoke it.
+  </Step>
+  <Step title="Copy the key">
+    Click **Create key**, then copy the key before you click **Done**. Dataleap shows it only once. If you lose it, create a new key and revoke the old one.
+  </Step>
+</Steps>
+
+<Warning>
+  Treat the key like a password. Anyone who has it can read whatever its scopes allow, including member names and email addresses.
+</Warning>
+
+## Scopes
+
+Each scope lets the key read one area. Scopes are grouped in the dialog the same way as in this table.
+
+| Group | Scope | Value | What the key reads |
+|---|---|---|---|
+| **Usage** | **Cost and usage** | `cost_usage:read` | Your organization's cost and usage data. See [Get Cost and Usage](/developer/admin-api/get-cost-and-usage). |
+| **Usage** | **Agents** | `agents:read` | Every agent's purpose, owner, status, triggers, apps, and daily run counts. Never the agent's instructions. Covers [List Agents](/developer/admin-api/list-agents), [List Agent Runs](/developer/admin-api/list-agent-runs), [List Runs](/developer/admin-api/list-runs), and [List Apps](/developer/admin-api/list-apps). |
+| **Compliance** | **Activities** | `compliance_activities:read` | Admin, security, and tool-call events, for a SIEM. Never a tool's input or output. |
+| **Compliance** | **Members and roles** | `compliance_org_data:read` | The organization, its active members, and its roles with what each grants. |
+| **Compliance** | **Chats and Runs** | `compliance_user_data:read` | Every setup chat and run, with its messages, tool inputs, and tool results, for eDiscovery. |
+| **Legacy** | **Integration activity** | `app_activity:read` | [Integration Activity](/admin/connected-apps-management#integration-activity) metadata, for a SIEM. Being replaced by Compliance activities. See [List Integration Activity](/developer/admin-api/list-integration-activity). |
+
+The Compliance scopes are described on the [Compliance API overview](/developer/compliance-api/overview).
+
+### Which scopes you can grant
+
+You can only give a key scopes for data your own role can see. A scope you can't grant is locked and shows "Your role can't grant this access".
+
+| Scope | Role area it needs (**View** or **Manage**) | Owner | Admin | Security reviewer |
+|---|---|---|---|---|
+| **Cost and usage** | **Budgets and spend** | Yes | Yes | No |
+| **Agents** | **Usage and adoption analytics** | Yes | Yes | Yes |
+| **Activities** | **App Activity** | Yes | No | Yes |
+| **Members and roles** | **Roles and ownership** | Yes | Yes | Yes |
+| **Chats and Runs** | **App Activity** | Yes | No | Yes |
+| **Integration activity** | **App Activity** | Yes | No | Yes |
+
+A custom role can grant a scope when it sets the area in the table to **View** or **Manage**.
+
+For example, an **Admin** can't add **Activities** or **Chats and Runs**, because Admins don't see **Integration Activity**.
+
+## Send the key
+
+Send every request to this base URL. It's the same for every region:
+
+```text
+https://api.dataleap.ai
+```
+
+Put the key in the `Authorization` header as a bearer token. Never put it in the URL, a query parameter, or the request body.
+
+```bash
+curl --get 'https://api.dataleap.ai/v1/admin/cost-usage' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'starting_date=2026-11-01' \
+  --data-urlencode 'ending_date=2026-12-01' \
+  --data-urlencode 'group_by=team,agent'
+```
+
+This returns November's daily cost and token usage, broken down by team and agent.
+
+An API key starts with `dl_admin_`. The part after the prefix tells Dataleap which organization the key belongs to, so Dataleap sends the request to the region where your organization's data lives. An MCP key starts with `dl_mcp_` and works only on the MCP server. A missing, malformed, or wrong kind of key is refused with `401` before the request reaches your region:
+
+```json
+{
+  "title": "Unauthorized",
+  "status": 401,
+  "reason": "api_key_invalid"
+}
+```
+
+Every endpoint is a read-only `GET`, and every response has `Cache-Control: no-store`.
+
+## Keep track of keys and revoke them
+
+The **API Keys** list shows each key's name, its **Scopes**, who created it (**Created by**), when it was **Last used**, and its **Status**:
+
+| Status | What it means |
+|---|---|
+| **Never expires** | The key works until someone revokes it. |
+| **Expires** and a date | The key works until the end of that day. The dot turns amber in the key's last week. |
+| **Expired** and a date | The key reached its expiry and no longer works. |
+| **Revoked** and a date | Someone revoked the key. It no longer works. |
+
+Expired and revoked keys sit in a separate **Inactive keys** group below the active ones, which you can expand and collapse.
+
+Click a key to open its details: the start of the key under **Key**, its status, who created it and when, when it was last used, and what each of its scopes allows.
+
+A key belongs to your organization, not to the person who created it. It keeps working if they change role or leave, and anyone who can manage API keys can revoke it.
+
+To revoke a key, choose **Revoke** in its row's actions menu or at the bottom of its details, and confirm with **Revoke key**. Revoking is permanent, and any job that uses the key stops working. The key moves to **Inactive keys** as **Revoked**.
+
+## Rate limit
+
+Each key can make about 120 requests per minute in your organization's region. The limit is shared across every Admin API and Compliance API endpoint, and each page counts as a request. Over the limit, Dataleap answers `429` with a `Retry-After` header: wait that many seconds and try again.
+
+## Errors
+
+Errors use the problem details format (RFC 9457) with an extra `reason` field. Branch on `reason`, not on the text in `detail`.
+
+```json
+{
+  "title": "Forbidden",
+  "status": 403,
+  "detail": "API key does not have the required scope",
+  "reason": "insufficient_scope"
+}
+```
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_date_range` | Fix the dates or times. An Admin API range covers at most 31 days, and a daily report ends no later than tomorrow. |
+| `400` | `invalid_group_by` | Use a supported `group_by` value for the endpoint. |
+| `400` | `invalid_filter` | Fix the filter the `detail` names. |
+| `400` | `cursor_invalid` | Restart without a cursor. A cursor only works with the same parameters it came from. |
+| `400` | `unknown_query_parameter` | Compliance API only. Remove the parameter the `detail` names. |
+| `401` | `api_key_required` | Send the key in the `Authorization` header as `Bearer <key>`. |
+| `401` | `api_key_invalid` | Check that you copied the whole key and that it's an API key (`dl_admin_`), not an MCP key. |
+| `401` | `api_key_expired` | Create a new key. |
+| `401` | `api_key_revoked` | Create a new key. |
+| `403` | `insufficient_scope` | Use a key with the scope the endpoint needs. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `404` | `not_found` | Compliance API only. The ID doesn't exist in your organization. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. The `errors` list says which. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+| `503` | `report_data_initializing` | [Get Cost and Usage](/developer/admin-api/get-cost-and-usage) only. The report data is still being prepared. Retry later. |
+
+## Every request is recorded
+
+Each request made with a key adds one `admin_api_key_used` activity to the [Compliance API](/developer/compliance-api/overview) audit trail, with the status the caller received. That includes requests refused for a missing scope. A request refused because the key is missing or invalid, or because of the rate limit, adds none.
+
+{/* Sources (tahoe @ 9f6eaadc4):
+   frontend/src/routes/(app)/admin/api-keys/index.tsx, -components/create-api-key-dialog.tsx, api-keys-table.tsx,
+   api-key-detail-sheet.tsx, revoke-api-key-dialog.tsx, copy-agent-instructions-button.tsx, -lib/scopes.ts,
+   -lib/api-key-status.ts, -lib/agent-instructions.ts; frontend/src/routes/(app)/admin/-lib/admin-nav.ts
+   backend/service/admin_api_key_service.go (grantable scopes), backend/internal/identity/permission.go (roles)
+   backend/api/middleware/admin_api_key_auth.go (auth, scope, rate limit), backend/api/middleware/admin_api_key_use.go
+   backend/internal/apierror/apierror.go, worker/src/api-key-routing.ts, worker/src/index.ts (edge 401) */}

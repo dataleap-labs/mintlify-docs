@@ -1,0 +1,219 @@
+---
+title: "Get Cost and Usage"
+description: "Get your organization's daily token usage, charged tool calls, and cost for up to 31 days, with totals for the whole range."
+api: "GET https://api.dataleap.ai/v1/admin/cost-usage"
+---
+
+Returns one row per day with usage, broken down the way you ask: by member or team, by agent, by model, and by usage type. Use it to load spend into a finance tool or a data warehouse, or to let an agent report on spend.
+
+The cost is consumption only. It leaves out platform fees, budgets, allowances, taxes, and invoice adjustments.
+
+## Before you start
+
+- An API key with **Cost and usage** (`cost_usage:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/cost-usage
+```
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `starting_date` | string | Yes | First day, inclusive, as `YYYY-MM-DD` in your organization's billing timezone. |
+| `ending_date` | string | Yes | End day, exclusive, as `YYYY-MM-DD`. At most 31 days after `starting_date`, and no later than tomorrow in the billing timezone. |
+| `group_by` | string | No | Comma-separated dimensions: at most one of `user` or `team`, plus any of `agent`, `model`, and `usage_type`. Omit it, or send `organization` alone, for organization totals. Order doesn't matter. Unknown or repeated dimensions are refused. |
+| `page_size` | integer | No | Rows per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep the dates, grouping, and page size unchanged. |
+
+`group_by` allows 12 shapes: `organization`, `agent`, `model`, `agent,model`, `user`, `user,agent`, `user,model`, `user,agent,model`, `team`, `team,agent`, `team,model`, and `team,agent,model`. Adding `usage_type` to any of them gives 24.
+
+- `user` covers spend that members paid for themselves. `team` covers spend that teams paid for. Spend belongs to whoever paid at the time, whatever their membership is today.
+- `model` leaves out tool usage, because tools have no model.
+- There's no grouping by tool.
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/cost-usage' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'starting_date=2026-11-01' \
+  --data-urlencode 'ending_date=2026-12-01' \
+  --data-urlencode 'group_by=user,model'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/cost-usage",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "starting_date": "2026-11-01",
+        "ending_date": "2026-12-01",
+        "group_by": "user,model",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "starting_date": "2026-11-01",
+  "ending_date": "2026-12-01",
+  "group_by": "user,model",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/cost-usage?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `timezone` | string | Your organization's billing timezone, such as `Europe/Berlin`. Day boundaries follow it, including daylight-saving changes. |
+| `currency` | string | Currency code of every amount, such as `EUR`. |
+| `data_refreshed_at` | string | When the usage data was last updated. |
+| `totals` | object | Totals for the whole range and population, before pagination. Same on every page. |
+| `totals.population` | array of strings | What the totals cover: `organization`; or `user_owned` or `team_owned`; plus `model_attributed` with `model` grouping. |
+| `totals.usage`, `totals.cost` | object | Same fields as a row's `usage` and `cost`. |
+| `rows[]` | array | One row per day and group. Only days with usage appear. |
+| `rows[].date` | string | The day, `YYYY-MM-DD`. |
+| `rows[].bucket_starts_at`, `rows[].bucket_ends_at` | string | Start and end of the day, RFC 3339 with the timezone offset. |
+| `rows[].is_complete` | boolean | `true` once the day has ended. Later corrections can still change it. |
+| `rows[].user` | object | With `user` grouping: `id`, `name`, `email`, `deleted`. |
+| `rows[].team` | object | With `team` grouping: `id`, `name`, `deleted`. |
+| `rows[].agent` | object | With `agent` grouping: `id`, `title`, `deleted`, and `roi` when the agent's impact was captured. |
+| `rows[].model` | object | With `model` grouping: `id`. |
+| `rows[].usage_type` | string | With `usage_type` grouping: `setup` (the owner's setup chat), `run` (the agent's runs, including chats from people with **Can use**), or `tool` (charged tool usage). |
+| `rows[].usage.uncached_input_tokens` | integer | Input tokens not read from or written to the cache. |
+| `rows[].usage.cache_write_input_tokens` | integer | Input tokens written to the cache. |
+| `rows[].usage.cache_read_input_tokens` | integer | Input tokens read from the cache. |
+| `rows[].usage.output_tokens` | integer | Output tokens, reasoning included. Don't add `reasoning_tokens` again. |
+| `rows[].usage.reasoning_tokens` | integer | Reasoning tokens. `0` when a model doesn't report them. |
+| `rows[].usage.dataleap_tokens` | string | Dataleap tokens, four decimal places. |
+| `rows[].usage.billable_tool_call_count` | integer | Charged tool calls, not every call. |
+| `rows[].cost.vendor_model` | string | Model cost. |
+| `rows[].cost.dataleap` | string | Dataleap cost. |
+| `rows[].cost.tool` | string | Charged tool cost. |
+| `rows[].cost.total` | string | Sum of the three. |
+| `pagination` | object | `page_size` and `next_cursor`. See [Pagination](/developer/admin-api/overview#pagination). |
+
+### Example response
+
+```json
+{
+  "timezone": "Europe/Berlin",
+  "currency": "EUR",
+  "data_refreshed_at": "2026-12-01T09:40:00Z",
+  "totals": {
+    "population": ["user_owned", "model_attributed"],
+    "usage": {
+      "uncached_input_tokens": 1000,
+      "cache_write_input_tokens": 200,
+      "cache_read_input_tokens": 300,
+      "output_tokens": 400,
+      "reasoning_tokens": 0,
+      "dataleap_tokens": "500.0000",
+      "billable_tool_call_count": 0
+    },
+    "cost": {
+      "vendor_model": "0.900000",
+      "dataleap": "0.010000",
+      "tool": "0.000000",
+      "total": "0.910000"
+    }
+  },
+  "rows": [
+    {
+      "date": "2026-11-02",
+      "bucket_starts_at": "2026-11-02T00:00:00+01:00",
+      "bucket_ends_at": "2026-11-03T00:00:00+01:00",
+      "is_complete": true,
+      "user": {
+        "id": "u_p4t8w2e6r1y5u9i3o7a0",
+        "name": "Ann Example",
+        "email": "ann@example.com",
+        "deleted": false
+      },
+      "model": { "id": "claude_sonnet_5" },
+      "usage": {
+        "uncached_input_tokens": 1000,
+        "cache_write_input_tokens": 200,
+        "cache_read_input_tokens": 300,
+        "output_tokens": 400,
+        "reasoning_tokens": 0,
+        "dataleap_tokens": "500.0000",
+        "billable_tool_call_count": 0
+      },
+      "cost": {
+        "vendor_model": "0.900000",
+        "dataleap": "0.010000",
+        "tool": "0.000000",
+        "total": "0.910000"
+      }
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+### Good to know
+
+- Amounts are strings with six decimal places, in your organization's current currency. Each month uses that month's exchange rate. Token counts are never converted.
+- A row's `vendor_model`, `dataleap`, and `tool` add up to its `total`. With `usage_type`, setup and run cost are rounded separately, so their sum can differ from an ungrouped row in the sixth decimal place. The totals of a request always equal the sum of its rows.
+- With both `model` and `usage_type`, only `setup` and `run` appear, because `model` leaves out tool usage.
+- Deleted members, teams, and agents keep their IDs and spend. Older rows can have a `null` user or agent ID, and a model that wasn't recorded has an empty `id`.
+- An empty range returns `rows: []`, zero totals, and a `null` cursor.
+
+### Agent impact
+
+With `agent` grouping, the `agent` object carries `roi` once the agent's owner has captured its impact. It describes the agent, not the day, so it repeats on every row of that agent. [List Agent Runs](/developer/admin-api/list-agent-runs) multiplies the estimate by the agent's successful runs.
+
+| Field | Type | Description |
+|---|---|---|
+| `roi.process_type` | string or null | `existing_process` when the agent automates work people did before, `new_process` when nobody did it, or `null` when the owner hasn't said. |
+| `roi.impact_types` | array of strings | Any of `cost_saving`, `revenue_increase`, `process_optimization`, `quality_improved`, `compliance_improved`, `job_satisfaction`, `other`. Older captures can also carry `new_process`. |
+| `roi.other_impact_type` | string | The owner's own name for the impact. Present when `impact_types` contains `other`. |
+| `roi.estimate` | object | Optional. `kind` is `money` (`value` in cents of `currency`) or `time` (`value` in minutes saved per run). |
+| `roi.description` | string | The owner's description of the impact. |
+| `roi.updated_at` | string | When the impact was last changed. |
+
+## Import the data
+
+Fetch pages until `pagination.next_cursor` is `null`. Each page includes the full-range totals, so don't add them up across pages. Upsert rows by date and the IDs of the grouping you chose.
+
+Recent days can change, even when `is_complete` is `true`. Re-import recent days regularly. To pick up corrections that remove rows, replace the whole range after a successful full fetch.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_date_range` | Send `YYYY-MM-DD` dates, `ending_date` after `starting_date`, at most 31 days apart, ending no later than tomorrow. |
+| `400` | `invalid_group_by` | Use a supported combination. `user` and `team` can't be combined, and `organization` stands alone. |
+| `400` | `cursor_invalid` | Restart without a cursor, or keep the dates, grouping, and page size unchanged. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `cost_usage:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `503` | `report_data_initializing` | The report data is still being prepared for the first time. Retry later. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_cost_usage.go:18-24, backend/service/cost_usage_report_service.go:57-154 (response), :346-426 (group_by, dates), :256 (tomorrow), backend/service/admin_report_errors.go:48-60, docs/guides/admin-cost-usage-api.md */}
