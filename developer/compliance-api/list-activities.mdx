@@ -1,0 +1,236 @@
+---
+title: "List Activities"
+description: "Read your organization's audit trail of admin, security and tool-call events from the Compliance API, one feed for your SIEM."
+api: "GET https://api.dataleap.ai/v1/compliance/activities"
+---
+
+Returns one page of your organization's activities: sign-ins, member and role changes, agent sharing, API and MCP key use, tool calls, and the other [activity types](/developer/compliance-api/overview#activity-types). Newest first by default.
+
+## Before you start
+
+- An API key with **Compliance** › **Activities** set to **Read** (`compliance_activities:read`). See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai
+```
+
+Send the key as `Authorization: Bearer <key>`.
+
+## Request format
+
+All parameters are query parameters. Any other parameter returns `400 unknown_query_parameter`.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `limit` | integer | No | Activities per page, 1 to 1,000. Default `100`. |
+| `order` | string | No | `desc` (default, newest first) or `asc` (oldest first). |
+| `after_id` | string | No | The previous page's `last_id`, to read the next page. Send `after_id` or `before_id`, not both. |
+| `before_id` | string | No | The previous page's `first_id`, to read the page before it. |
+| `activity_types[]` | string, repeatable | No | Keep only these types. An unknown type returns `400 invalid_filter`. Can't be combined with `exclude_activity_types[]`. |
+| `exclude_activity_types[]` | string, repeatable | No | Leave out these types, for example `admin_api_key_used` if you don't alert on it. |
+| `actor_ids[]` | string, repeatable | No | Keep only activities these members caused, by user ID (`u_...`). |
+| `created_at.gte` | string | No | Recorded at or after this time. RFC 3339 with an offset. |
+| `created_at.gt` | string | No | Recorded after this time. |
+| `created_at.lte` | string | No | Recorded at or before this time. |
+| `created_at.lt` | string | No | Recorded before this time. |
+
+Each `created_at` operator takes one value. Bounds that select no time return `400 invalid_date_range`. To poll without missing anything, use a cursor; see [Poll activities with a cursor](/developer/compliance-api/overview#poll-activities-with-a-cursor).
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/compliance/activities' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'order=asc' \
+  --data-urlencode 'limit=1000' \
+  --data-urlencode 'exclude_activity_types[]=admin_api_key_used' \
+  --data-urlencode 'after_id=<last_id from the previous page>'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/compliance/activities",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "order": "asc",
+        "limit": "1000",
+        "exclude_activity_types[]": "admin_api_key_used",
+        "after_id": "<last_id from the previous page>",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "order": "asc",
+  "limit": "1000",
+  "exclude_activity_types[]": "admin_api_key_used",
+  "after_id": "<last_id from the previous page>",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/compliance/activities?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data` | array | The activities on this page. |
+| `has_more` | boolean | `true` when another page follows. |
+| `first_id` | string or null | Cursor of the first activity. Send it as `before_id`. `null` on an empty page. |
+| `last_id` | string or null | Cursor of the last activity. Send it as `after_id`. `null` on an empty page. |
+
+### Activity fields
+
+Every activity has these fields. The fields of its type sit flat on the same object.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | The activity's ID. Deduplicate on it. |
+| `type` | string | The [activity type](/developer/compliance-api/overview#activity-types). |
+| `created_at` | string | When Dataleap recorded the activity, RFC 3339 in UTC. |
+| `organization_id` | string | Your organization's ID (`org_...`). |
+| `actor` | object | Who or what acted. See [Actor types](#actor-types). |
+
+A change carries `previous_value` and `current_value`, and `changed_fields` when only some fields changed. An activity about a member carries that member's `user_id`.
+
+### Actor types
+
+| `actor.type` | When | Fields |
+|---|---|---|
+| `user_actor` | A member acted. | `user_id`, `email_address`, `ip_address`, `user_agent`, and `mcp_key_id` when the member acted through the [MCP server](/developer/mcp-server) |
+| `api_actor` | A request used an API key. | `api_key_id`, `ip_address`, `user_agent` |
+| `unauthenticated_user_actor` | A sign-in failed. | `unauthenticated_email_address`, `ip_address`, `user_agent` |
+| `system_actor` | Dataleap's automation acted: a schedule, a trigger, a sync or a sweep. | `service`, such as `trigger`, `schedule`, `retention`, `directory_sync` or `agent_call` |
+| `dataleap_actor` | Dataleap staff acted. | `email_address`, always `null` |
+| `external_user_actor` | Someone without a Dataleap account started a run, such as a Slack, Microsoft Teams or WhatsApp sender. | `display_name`, `channel` |
+
+`email_address` is the member's current email, and `null` once their account is deleted. `ip_address` and `user_agent` are `null` when unknown. On a tool call, `user_agent` is always `null`, because the agent makes the call, not the person's browser. A tool call no person caused, such as one in a triggered run, has a `system_actor` with `service: "trigger"`.
+
+### Type-specific fields
+
+| Type | Fields |
+|---|---|
+| `app_tool_called` | `status` (`success`, `error`, `blocked`), `duration_ms`, `execution_principal` (`type` `user` or `team`, with `user` or `team`), `agent` (`id`, `name`), `run_id`, `subagent_run_id`, `block_id`, `integration` (`id`, `name`), `app` (the **Integrations & Permissions** entry the call ran through), `tool` (`id`, `name`, `display_name`), `connection_id`, `payload_masked`, and `url`, which opens the call on the [Integration Activity](/admin/connected-apps-management#integration-activity) page. Never the tool's input or output. |
+| `admin_api_key_used` | `request_method`, `request_path`, `status_code`, with an `api_actor` naming the key. Records every request made with an API key, to this API or the Admin API, allowed or refused. |
+| `mcp_key_created`, `mcp_key_revoked` | `mcp_key_id`, `name`, `scopes`, `expires_at`. A member creates and revokes only their own keys. |
+| `mcp_tool_called` | `tool`, `status` (`success`, `error`, `refused`), `reason` when it didn't succeed, `duration_ms`, and `arguments`, which keeps only the IDs the call named and a few choices such as `enabled`, `confirmed`, `effect`, `decision` and `scope`, plus the amounts of a budget change. Never message text or tool output. |
+| `skill_*` | `skill` (`id`, `name`) and `owner_user_id`. `skill_created` adds `source` (`page`, `chat`, `import`) and `shares`. `skill_updated` adds `source` (`page`, `chat`, `replace`), `changed_fields` (`name`, `description`, `instructions`, `files`) and `content_revision`. `skill_sharing_updated` carries every share before and after, each with `target_type` (`user`, `team`, `organization`), `target_id` and `role` (`viewer`, `editor`). `skill_enablement_updated` carries `scope` (`team` or `organization`) and `team_id` for a team. |
+
+Good to know:
+
+- A sign-in is recorded only in the organization the session opened in. A failed sign-in is recorded in every organization whose verified email domain matches the email that failed.
+- The feed records the change a person or a system made, not each deletion that follows from it. Removing a member, for example, records `member_removed`, not a `skill_deleted` for each skill they owned. Team changes aren't in the feed yet.
+- Run history expiry deletes runs and their messages without an activity. Their `app_tool_called` activities stay.
+- Skill activities cover shareable skills. System skills change only with a Dataleap release and record nothing. A member turning a skill on or off for themselves records nothing.
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "aae_7Qm2xR9kLp4TzW1vNc8B",
+      "type": "app_tool_called",
+      "created_at": "2026-11-18T09:12:44.381Z",
+      "organization_id": "org_4fT9qLm2Xc8RvB1nZp6K",
+      "actor": {
+        "type": "user_actor",
+        "user_id": "u_9Kx2mP4qRt7LwZ1cVb8N",
+        "email_address": "maria@example.com",
+        "ip_address": "192.0.2.34",
+        "user_agent": null
+      },
+      "status": "success",
+      "duration_ms": 812,
+      "execution_principal": {
+        "type": "user",
+        "user": {
+          "id": "u_9Kx2mP4qRt7LwZ1cVb8N",
+          "name": "Maria Lopez",
+          "email": "maria@example.com",
+          "deleted": false
+        },
+        "team": null
+      },
+      "agent": { "id": "a_2Hd8kQ1mXz5RtL9pWc3V", "name": "Weekly pipeline report" },
+      "run_id": "r_6Nb3vX8kLq2TzM7pRc1W",
+      "subagent_run_id": null,
+      "block_id": "b_1Rt5mK9xQz3LpW7vNc2B",
+      "integration": { "id": "hubspot", "name": "HubSpot" },
+      "app": { "id": "hubspot", "name": "HubSpot" },
+      "tool": { "id": "tool_8Lm3xQ2kRz7TpV1nWc5B", "name": "hubspot_search_deals", "display_name": "Search deals" },
+      "connection_id": "conn_3Kp7mX1qLz9RtW5vNc2B",
+      "payload_masked": false,
+      "url": "https://app.dataleap.ai/admin/activity?eventId=aae_7Qm2xR9kLp4TzW1vNc8B"
+    },
+    {
+      "id": "cact_5Wq1nL8xKz3RmT7pVc2B",
+      "type": "admin_api_key_used",
+      "created_at": "2026-11-18T09:13:02.044Z",
+      "organization_id": "org_4fT9qLm2Xc8RvB1nZp6K",
+      "actor": {
+        "type": "api_actor",
+        "api_key_id": "ak_7Rz2kM9xLq4TpW1vNc3B",
+        "ip_address": "203.0.113.10",
+        "user_agent": "curl/8.7.1"
+      },
+      "request_method": "GET",
+      "request_path": "/v1/compliance/activities",
+      "status_code": 200
+    }
+  ],
+  "has_more": true,
+  "first_id": "eyJ2IjoxLCJ0IjoxNzYzNDU2NzY0MzgxLCJpZCI6ImFhZV83UW0yeFI5a0xwNFR6VzF2TmM4QiJ9",
+  "last_id": "eyJ2IjoxLCJ0IjoxNzYzNDU2NzgyMDQ0LCJpZCI6ImNhY3RfNVdxMW5MOHhLejNSbVQ3cFZjMkIifQ"
+}
+```
+
+## Map fields to your SIEM
+
+Keep the whole activity as the raw event as well, because type-specific fields have no common mapping.
+
+| Dataleap field | Elastic Common Schema | Microsoft Sentinel ASIM Audit Event |
+|---|---|---|
+| `id` | `event.id` | `EventOriginalUid` |
+| `type` | `event.action` | `Operation` |
+| `created_at` | `@timestamp` | `EventStartTime` |
+| `organization_id` | `organization.id` | none |
+| `actor.type` | none | `ActorOriginalUserType` |
+| `actor.user_id`, `actor.api_key_id` | `user.id` | `ActorUserId` |
+| `actor.email_address`, `actor.unauthenticated_email_address` | `user.email` | `ActorUsername` |
+| `actor.ip_address` | `source.ip` | `SrcIpAddr` |
+| `actor.user_agent` | `user_agent.original` | `HttpUserAgent` |
+| `user_id` (the member a change is about) | `user.target.id` | `ObjectId` |
+| `previous_value` | none | `OldValue` |
+| `current_value` | none | `NewValue` |
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `unknown_query_parameter` | Remove or correct the parameter named in `detail`. |
+| `400` | `invalid_filter` | Use known activity types in only one of `activity_types[]` and `exclude_activity_types[]`, `order` `asc` or `desc`, and `limit` 1 to 1,000. |
+| `400` | `invalid_date_range` | Send each `created_at` bound once, in RFC 3339 with an offset, selecting a non-empty range. |
+| `400` | `cursor_invalid` | Send one of `after_id` or `before_id`, taken from a page's `last_id` or `first_id`. |
+| `403` | `insufficient_scope` | Use a key with **Activities** set to **Read**. |
+| `403` | `plan_not_entitled` | The organization needs an Enterprise plan. |
+
+Errors every endpoint shares (`401`, `429`, `500`) are on the [Compliance API overview](/developer/compliance-api/overview#errors).

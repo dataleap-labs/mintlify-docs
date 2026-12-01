@@ -1,0 +1,169 @@
+---
+title: "List Integration Activity"
+description: "Deprecated: pull the tool calls your organization's agents make in integrations, as metadata for a SIEM. Use the Compliance API's List Activities instead."
+api: "GET https://api.dataleap.ai/v1/admin/app-activity"
+---
+
+<Badge color="orange">Deprecated</Badge>
+
+<Warning>
+  This endpoint is being replaced by the [Compliance API](/developer/compliance-api/overview). [List Activities](/developer/compliance-api/list-activities) serves the same tool calls together with every other admin and security event. This endpoint goes away once its last user has moved. It still works, and its scope can still be granted under **Legacy**.
+</Warning>
+
+Returns the tool calls your organization's agents make in integrations, the same calls the [Integration Activity](/admin/connected-apps-management#integration-activity) page shows: who caused each call, which agent, integration, and tool were involved, when it ran, and whether it succeeded. It returns metadata only and never a tool's input or output. Dataleap doesn't push events: your SIEM polls this endpoint.
+
+## Before you start
+
+- An API key with **Integration activity** (`app_activity:read`), in the **Legacy** group. See [Authentication](/developer/authentication). Only roles that can view **Integration Activity**, such as Owners and Security reviewers, can grant it.
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/app-activity
+```
+
+## Request format
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `recorded_after` | string | Yes | RFC 3339 time, inclusive. The earliest time Dataleap recorded an event. |
+| `recorded_before` | string | Yes | RFC 3339 time, exclusive. Later than `recorded_after` and at most 31 days after it. |
+| `page_size` | integer | No | Events per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep the window and page size unchanged. |
+
+The window filters on when Dataleap recorded the event, not when the tool call started. Dataleap records a call when it finishes, so a call that runs from 09:03 to 09:07 appears in a window that holds 09:07.
+
+## Examples
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/app-activity' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'recorded_after=2026-11-30T09:00:00Z' \
+  --data-urlencode 'recorded_before=2026-11-30T09:05:00Z'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/app-activity",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "recorded_after": "2026-11-30T09:00:00Z",
+        "recorded_before": "2026-11-30T09:05:00Z",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "recorded_after": "2026-11-30T09:00:00Z",
+  "recorded_before": "2026-11-30T09:05:00Z",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/app-activity?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data[]` | array | One entry per tool call, oldest first by `recorded_at`, then `id`. |
+| `id` | string | Event ID, `aae_…`. Deduplicate on it. |
+| `type` | string | Always `app_activity.tool_call` today. Pass unknown types through. |
+| `recorded_at` | string | When Dataleap recorded the event. |
+| `occurred_at` | string | When the tool call started. |
+| `duration_ms` | integer or null | How long the call ran. `null` for a blocked call. |
+| `status` | string | `success`, `error`, or `blocked`. |
+| `actor.user` | object or null | The person who caused the turn: `id`, `name`, `email`, `deleted`. `null` when no person did, such as a scheduled team run. |
+| `actor.ip_address` | string or null | The IP address of that person's action, or `null` when unknown. |
+| `execution_principal` | object | Whose accounts, policies, and budget the agent used. `type` is `user` (with `user`, the agent's owner when the call ran) or `team` (with `team`: `id`, `name`). |
+| `agent` | object or null | `id` and `name`. `null` when the agent no longer exists. |
+| `run_id` | string or null | The run the call belongs to. |
+| `subagent_run_id` | string or null | The subagent run, when a subagent made the call. |
+| `block_id` | string or null | The message block of the call. |
+| `integration` | object | `id` and `name`. |
+| `app` | object or null | The integration again, as `id` and `name`. `null` for events recorded before it was captured. |
+| `tool` | object | `id`, `name`, and `display_name`. |
+| `connection_id` | string or null | The connection the call used, `conn_…`, or `null` when it named none. |
+| `payload_masked` | boolean | `true` when Dataleap doesn't keep the call's input and output, as for confidential agents. When `false`, an admin can read them on the **Integration Activity** page. |
+| `url` | string | Opens the event on the **Integration Activity** page. |
+| `pagination` | object | `page_size` and `next_cursor`. |
+
+Names are current values at read time, so use IDs as keys. `execution_principal.user` differs from `actor.user` when someone with **Can use** runs the agent.
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "aae_h6j0k4l8z2x5c9v3b7n1",
+      "type": "app_activity.tool_call",
+      "recorded_at": "2026-11-30T09:07:05.120Z",
+      "occurred_at": "2026-11-30T09:03:01.002Z",
+      "duration_ms": 244118,
+      "status": "success",
+      "actor": {
+        "user": { "id": "u_p4t8w2e6r1y5u9i3o7a0", "name": "Ann Example", "email": "ann@example.com", "deleted": false },
+        "ip_address": "192.0.2.34"
+      },
+      "execution_principal": {
+        "type": "team",
+        "user": null,
+        "team": { "id": "team_s5d9f3g7h1j4k8l2q6w0", "name": "People Ops" }
+      },
+      "agent": { "id": "a_k3m9x2p4q8w1n5b6t0r7", "name": "Payroll Agent" },
+      "run_id": "r_7f2h9c4v1b8n3m6x5z0q",
+      "subagent_run_id": null,
+      "block_id": "blk_example",
+      "integration": { "id": "personio", "name": "Personio" },
+      "app": { "id": "personio", "name": "Personio" },
+      "tool": { "id": "tool_example", "name": "personio_list_employees", "display_name": "List employees" },
+      "connection_id": "conn_y1u5i9o3p7a2s6d0f4g8",
+      "payload_masked": false,
+      "url": "https://app.dataleap.ai/admin/activity?eventId=aae_h6j0k4l8z2x5c9v3b7n1"
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+## Polling and delivery
+
+- Fetch pages until `pagination.next_cursor` is `null`. The window is then complete. There's no order across windows.
+- Retrying a request with the same cursor returns the same page.
+- Delivery is at least once, so deduplicate on `id`. An event becomes visible a few milliseconds after `recorded_at`, so a poll whose window ends at that instant can miss it. If you can, overlap consecutive windows and rely on deduplication.
+- To backfill, page through windows of up to 31 days, oldest first.
+
+The Compliance API's [List Activities](/developer/compliance-api/list-activities) polls with a cursor instead of a time window. Move your SIEM there.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_date_range` | Send RFC 3339 times, `recorded_after` before `recorded_before`, at most 31 days apart. |
+| `400` | `cursor_invalid` | Restart the window without a cursor, or keep the window and page size unchanged. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `app_activity:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_app_activity.go:18-23, :70-90, backend/service/admin_app_activity_service.go:65-122 (response), :144-181 (params), docs/guides/admin-app-activity-api.md */}

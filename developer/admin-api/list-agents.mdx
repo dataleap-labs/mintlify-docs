@@ -1,0 +1,280 @@
+---
+title: "List Agents"
+description: "List every agent in your organization with its current state: purpose, owner, status, triggers, integrations, access, template, apps, and database."
+api: "GET https://api.dataleap.ai/v1/admin/agents"
+---
+
+Returns one row per agent, as it is right now. There's no date window. The list holds every agent in the organization: members' personal agents, team agents, and archived agents, ordered by `id`.
+
+It never returns an agent's instructions, run content, tool inputs or outputs, webhook URLs or secrets, account labels, MCP server URLs, app addresses, or database table names or rows. Daily run counts come from [List Agent Runs](/developer/admin-api/list-agent-runs), each app's usage from [List Apps](/developer/admin-api/list-apps), and cost from [Get Cost and Usage](/developer/admin-api/get-cost-and-usage).
+
+## Before you start
+
+- An API key with **Agents** (`agents:read`). The same scope covers List Agent Runs, List Runs, and List Apps. See [Authentication](/developer/authentication).
+- An Enterprise plan, including an Enterprise trial.
+
+## Base URL
+
+```text
+https://api.dataleap.ai/v1/admin/agents
+```
+
+## Request format
+
+All filters are optional and combine.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `query` | string | No | Keeps agents whose `title` contains this text, ignoring case. At most 200 characters. |
+| `status` | string | No | Comma-separated: `enabled`, `disabled`, `archived`. Default all three. |
+| `owner_type` | string | No | `user` or `team`. |
+| `inactive_since` | string | No | `YYYY-MM-DD` in the billing timezone, no later than tomorrow. Keeps agents with no run and no setup activity since the start of that day, including agents that never ran. |
+| `changed_since` | string | No | `YYYY-MM-DD` in the billing timezone, no later than tomorrow. Keeps agents whose `changed_at` is at or after the start of that day. Agents with `changed_at` `null` never match. |
+| `agent_id` | string | No | Keeps only this agent. |
+| `include` | string | No | `tools` adds the tool names to each entry in `apps` and `mcp_servers`. |
+| `source_agent_id` | string | No | Agent ID. Keeps the agents created from the template whose source is this agent. |
+| `template` | string | No | Comma-separated: `regular`, `managed`. Keeps agents that are the source of such a template, published or not. |
+| `origin_type` | string | No | Comma-separated: `linked_clone`, `template_copy`. Keeps agents with those origins. |
+| `uses` | string | No | Comma-separated: `interface`, `database`. Keeps agents with an active app, or whose database held at least one table at its last count. With both, agents using either. |
+| `page_size` | integer | No | Agents per page, 1–1,000. Default 100. |
+| `cursor` | string | No | `pagination.next_cursor` from the page before. Keep every other parameter unchanged. |
+
+An unknown or repeated value in a comma-separated list is refused.
+
+## Examples
+
+Find clean-up candidates: agents nobody has run or set up since a date.
+
+<CodeGroup>
+
+```bash cURL
+curl --get 'https://api.dataleap.ai/v1/admin/agents' \
+  --header 'Authorization: Bearer <DATALEAP_ADMIN_API_KEY>' \
+  --data-urlencode 'inactive_since=2026-10-01'
+```
+
+```python Python
+import os
+import requests
+
+response = requests.get(
+    "https://api.dataleap.ai/v1/admin/agents",
+    headers={"Authorization": f"Bearer {os.environ['DATALEAP_ADMIN_API_KEY']}"},
+    params={
+        "inactive_since": "2026-10-01",
+    },
+)
+response.raise_for_status()
+print(response.json())
+```
+
+```javascript JavaScript
+const params = new URLSearchParams({
+  "inactive_since": "2026-10-01",
+});
+
+const response = await fetch(`https://api.dataleap.ai/v1/admin/agents?${params}`, {
+  headers: { Authorization: `Bearer ${process.env.DATALEAP_ADMIN_API_KEY}` },
+});
+
+if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+console.log(await response.json());
+```
+
+</CodeGroup>
+
+More examples:
+
+- `template=regular,managed` lists every template source.
+- `origin_type=linked_clone&inactive_since=2026-10-01` lists the linked clones nobody has used since that date.
+- Before you turn off an agent, call `source_agent_id=<its id>` to find the agents created from its template and tell their owners. Do this whatever its `template` says: copies keep their `origin.source_agent_id` while the template is unpublished.
+
+## Response format
+
+| Field | Type | Description |
+|---|---|---|
+| `data[]` | array | One entry per agent. |
+| `id` | string | Agent ID, `a_…`. |
+| `title` | string | The agent's current title. Archived agents keep theirs. |
+| `created_at` | string | When the agent was created. |
+| `mode` | string | `async` for a workflow agent that runs start, or `sync` for a chat assistant. |
+| `summary` | string or null | The agent's summary, or `null` when none was generated. |
+| `status` | string | `enabled`, `disabled`, or `archived`. |
+| `archived_at` | string or null | When the agent was archived. |
+| `status_history[]` | array | Status periods: `status`, `started_at`, and `ended_at` (`null` for the current one). |
+| `owner` | object | `type` is `user` (with `user`) or `team` (with `team`: `id`, `name`, `deleted`, and `admins`, the team's current admins). |
+| `creator` | object or null | The person who created the agent, or `null` when none was recorded. |
+| `triggers[]` | array | One entry per configured trigger. See [Triggers](#triggers). |
+| `apps[]` | array | One entry per integration the agent has a connection to: `integration` (`id`, `name`), `tool_count` (enabled tools), and `tools` with `include=tools`. |
+| `mcp_servers[]` | array | Custom MCP servers, the same way: `id`, `name`, `tool_count`, and `tools` with `include=tools`. |
+| `roi` | object or null | The impact the owner captured, in the shape [Get Cost and Usage](/developer/admin-api/get-cost-and-usage#agent-impact) returns, or `null`. |
+| `last_run_activity_at` | string or null | Latest run activity, or `null` when the agent never ran. |
+| `last_run_outcome` | string or null | That run's outcome: `success`, `degraded`, `failed`, or `completed`. `null` while it's unfinished, after it was stopped, or when the agent never ran. A chat's outcome is always `success`. |
+| `last_setup_activity_at` | string or null | The last message in the agent's setup chat, or when the agent was created or deployed from a template. |
+| `changed_at` | string or null | The agent's last setup change. `null` when the agent has no saved version yet. |
+| `changed_by` | object or null | The person who made that change, or `null` when unknown. |
+| `template` | object or null | The template whose source is this agent. See [Templates](#templates). |
+| `access[]` | array | The agent's access grants. See [Access](#access). |
+| `origin` | object or null | The template the agent was created from. See [Origin](#origin). |
+| `interfaces[]` | array | The agent's active apps, oldest first: `id`, `name`, `created_at`, `latest_version`, and `last_published_at`. The last two are `null` before the first publish. |
+| `database` | object or null | The agent's database. See [Database](#database). |
+| `pagination` | object | `page_size` and `next_cursor`. |
+
+A person (`owner.user`, `creator`, `changed_by`, a team's `admins`, or a user in `access`) has `id`, `name`, `email`, and `deactivated`. `deactivated` is `true` when the person was deleted or is no longer an active member.
+
+A setup change is a saved version whose configuration (instructions, triggers, connections, subagents, model, API calls) or files differ from the version before, or a restored version. A setup chat message that changed nothing isn't a change. Versions are saved when a setup chat turn ends, so a change made elsewhere, such as the model in the agent's settings, appears at the next setup turn.
+
+### Example response
+
+```json
+{
+  "data": [
+    {
+      "id": "a_k3m9x2p4q8w1n5b6t0r7",
+      "title": "Invoice Chaser",
+      "created_at": "2026-03-02T08:15:00.000Z",
+      "mode": "async",
+      "summary": "Chases overdue invoices by email.",
+      "status": "enabled",
+      "archived_at": null,
+      "status_history": [
+        { "status": "enabled", "started_at": "2026-03-04T16:41:02.000Z", "ended_at": null }
+      ],
+      "owner": {
+        "type": "team",
+        "team": {
+          "id": "team_s5d9f3g7h1j4k8l2q6w0",
+          "name": "Finance",
+          "deleted": false,
+          "admins": [
+            { "id": "u_p4t8w2e6r1y5u9i3o7a0", "name": "Ann Example", "email": "ann@example.com", "deactivated": false }
+          ]
+        }
+      },
+      "creator": { "id": "u_m2n6b0v4c8x3z7l1k5j9", "name": "Cy Example", "email": "cy@example.com", "deactivated": true },
+      "triggers": [
+        {
+          "type": "schedule",
+          "name": "Weekday check",
+          "schedule": { "kind": "rrule", "expression": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0", "timezone": "Europe/Berlin" }
+        },
+        {
+          "type": "integration",
+          "name": "New Email Received",
+          "integration": { "id": "gmail", "name": "Gmail" },
+          "event_types": ["new_messages"]
+        },
+        { "type": "webhook" },
+        { "type": "sharing", "grant_count": 3 }
+      ],
+      "apps": [{ "integration": { "id": "gmail", "name": "Gmail" }, "tool_count": 2 }],
+      "mcp_servers": [{ "id": "mcp_d4f8g2h6j0k3l7z1x5c9", "name": "Internal Wiki", "tool_count": 1 }],
+      "roi": null,
+      "last_run_activity_at": "2026-11-27T09:00:12.000Z",
+      "last_run_outcome": "success",
+      "last_setup_activity_at": "2026-03-04T16:40:00.000Z",
+      "changed_at": "2026-03-04T16:41:02.000Z",
+      "changed_by": { "id": "u_p4t8w2e6r1y5u9i3o7a0", "name": "Ann Example", "email": "ann@example.com", "deactivated": false },
+      "template": { "kind": "managed", "status": "published", "title": "Overdue Invoice Follow-up" },
+      "access": [
+        {
+          "target": { "type": "team", "team": { "id": "team_s5d9f3g7h1j4k8l2q6w0", "name": "Finance", "deleted": false } },
+          "role": "edit",
+          "active": true,
+          "inactive_reason": null
+        },
+        {
+          "target": { "type": "organization" },
+          "role": "use",
+          "active": true,
+          "inactive_reason": null
+        }
+      ],
+      "origin": null,
+      "interfaces": [
+        {
+          "id": "ifc_c3v7b1n5m9q2w6e0r4t8",
+          "name": "Invoice Board",
+          "created_at": "2026-10-20T09:12:00.000Z",
+          "latest_version": 4,
+          "last_published_at": "2026-11-18T15:40:00.000Z"
+        }
+      ],
+      "database": {
+        "table_count": 3,
+        "row_count": 1840,
+        "counted_at": "2026-11-29T02:31:07.000Z",
+        "last_written_on": "2026-11-27"
+      }
+    }
+  ],
+  "pagination": { "page_size": 100, "next_cursor": null }
+}
+```
+
+### Triggers
+
+`triggers` lists each configured trigger without an on or off state: being on or off belongs to the agent (`status`).
+
+| `type` | Fields |
+|---|---|
+| `schedule` | `name`, and `schedule` with `kind` (`cron` or `rrule`), `expression`, and `timezone`. |
+| `integration` | `name`, `integration` (`id`, `name`), and `event_types`. |
+| `webhook` | Only the type. |
+| `sharing` | `grant_count`: the number of **Can use** grants, inactive ones included. |
+
+### Templates
+
+`template` is `{kind, status, title}` once the template's first publish has succeeded, and `null` before that.
+
+- `kind` is `managed` for a managed template, whose linked clones take each publish, or `regular` for a regular template, whose copies are independent. An unpublished template is always `regular`.
+- `status` is `published` or `unpublished`. While a publish is still generating, or after it failed, `status` is `unpublished`. A republish from the template builder sets `template` to `null` until it finishes.
+- `title` is the template's own title, as the template library shows it.
+
+### Access
+
+`access` lists the agent's explicit grants, the list its **Share** dialog edits, inactive ones included. It's empty when there are none. Entries are ordered by target type (team, then user, then organization), then name, then ID.
+
+- `target` is `{type: "user", user}`, `{type: "team", team}` (without `admins`), or `{type: "organization"}`.
+- `role` is `use` (**Can use**), `edit` (**Can edit**), or `manage` (**Can manage**).
+- `active` is `false` when the grant gives nothing today. `inactive_reason` then says why: `inactive_membership` (the person isn't an active member, or the team was deleted) or `higher_role` (the person already has a higher role on the agent another way). It's `null` on an active grant.
+- A team agent's owning team appears as an ordinary team grant.
+- Roles that come from rules aren't listed: the owner of a personal agent (in `owner.user`), the owning team's admins (in `owner.team.admins`), and account owners whose Personal account the agent uses.
+
+### Origin
+
+`origin` says which template the agent was created from:
+
+- `type` is `linked_clone` (from a managed template) or `template_copy` (from a regular template).
+- `source` is `organization` when the template's source agent is in your organization, and `source_agent_id` is its ID. `source` is `dataleap_library` for a template from the Dataleap library, and `source_agent_id` is then `null`.
+
+A `null` origin doesn't prove the agent was built from scratch. It's also `null` for a copy of an agent, an old template copy, a copy whose template was deleted, and a former linked clone whose template was unpublished or switched to regular.
+
+### Database
+
+`database` describes the agent's database, which Dataleap creates for every agent. It's `null` once the database is being deleted or was deleted.
+
+| Field | Description |
+|---|---|
+| `table_count`, `row_count` | Tables and rows at the last daily count. `null` until the first count. |
+| `counted_at` | When that count ran. A failed count keeps the last good values, so this says how old they are. |
+| `last_written_on` | The latest UTC date on which the agent wrote rows, or `null`. Recorded since 2026-11-12. |
+
+An agent uses its database when `table_count` is above 0.
+
+## Error handling
+
+| Status | `reason` | What to do |
+|---|---|---|
+| `400` | `invalid_filter` | Fix `query`, `status`, `owner_type`, `include`, `inactive_since`, `changed_since`, `agent_id`, `source_agent_id`, `template`, `origin_type`, or `uses`. |
+| `400` | `cursor_invalid` | Restart without a cursor. A cursor only works with the same parameters. |
+| `401` | `api_key_required`, `api_key_invalid`, `api_key_expired`, `api_key_revoked` | Send a valid key. |
+| `403` | `insufficient_scope` | Use a key with `agents:read`. |
+| `403` | `plan_not_entitled` | The organization needs an active or trialing Enterprise plan. |
+| `422` | none | Fix a malformed parameter, such as a `page_size` outside 1–1,000. |
+| `429` | `rate_limit_exceeded` | Wait the number of seconds in `Retry-After`. |
+| `500` | `internal_error` | Retry with backoff. |
+
+See [Authentication](/developer/authentication#errors) for the error format.
+
+{/* Sources (tahoe @ 9f6eaadc4): backend/api/admin_agents.go:116-130, backend/service/admin_agents_service.go:75-230 (response), :288-374 (filters), :783-801 (trigger types), backend/service/admin_report_errors.go:63-72, docs/guides/admin-agents-api.md */}

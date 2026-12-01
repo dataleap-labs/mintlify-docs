@@ -86,7 +86,42 @@
           {
             "group": "Get Started",
             "pages": [
-              "developer/overview"
+              "developer/overview",
+              "developer/authentication"
+            ]
+          },
+          {
+            "group": "Admin API",
+            "pages": [
+              "developer/admin-api/overview",
+              "developer/admin-api/get-cost-and-usage",
+              "developer/admin-api/list-agents",
+              "developer/admin-api/list-agent-runs",
+              "developer/admin-api/list-runs",
+              "developer/admin-api/list-apps",
+              "developer/admin-api/list-integration-activity"
+            ]
+          },
+          {
+            "group": "Compliance API",
+            "pages": [
+              "developer/compliance-api/overview",
+              "developer/compliance-api/list-activities",
+              "developer/compliance-api/list-organizations",
+              "developer/compliance-api/list-users",
+              "developer/compliance-api/list-roles",
+              "developer/compliance-api/get-role",
+              "developer/compliance-api/list-role-permissions",
+              "developer/compliance-api/list-setup-chats",
+              "developer/compliance-api/list-setup-chat-messages",
+              "developer/compliance-api/list-runs",
+              "developer/compliance-api/list-run-messages"
+            ]
+          },
+          {
+            "group": "MCP Server",
+            "pages": [
+              "developer/mcp-server"
             ]
           }
         ]
@@ -358,5 +393,10 @@
       "vscode"
     ]
   },
-  "footer": {}
+  "footer": {},
+  "api": {
+    "playground": {
+      "display": "none"
+    }
+  }
 }
