@@ -1,0 +1,64 @@
+---
+title: "Analytics"
+description: "Analytics shows what the organization spends on agents, how adoption develops, and what each user, agent, and team costs."
+---
+
+The **Analytics** page answers what's happening in your organization: where the credits go, how many people and agents are active, and which agents cost the most.
+
+<Note>
+  Available on Enterprise plans, for Owners and Admins. Finance admins see the cost parts only, and Security reviewers everything except cost. A custom role sees the cost parts with **Budgets and spend** set to **View**, and the usage parts with **Usage and adoption analytics** set to **View**.
+</Note>
+
+Open it from **Workspace Settings** > **Analytics** (under **Usage & Billing**). The page has four sections: **Cost**, **Impact**, **Adoption**, and **Details**.
+
+## Cost
+
+**Cost** shows spend over time. Pick the period in the top right: **Billing period**, **Daily**, **Weekly**, or **Monthly**.
+
+- The chart shows **Total cost** and its parts: **Token / LLM** (model providers), **Dataleap** (platform), and **Tools** (external services). Switch between **Per period** and **Cumulative**. Marks on the chart show when a model preset changed.
+- **Cost breakdown** splits the cost **By type** (**Chat**, **Run**, **Tools**) or **By vendor** (**Token / LLM**, **Tools**, **Dataleap**).
+- **Cost by model** shows what each **Model** cost, for **Runs**, **Chats**, or **Combined**, and what each kind of **Tool** cost.
+
+Chat cost comes from building and refining agents in their chat, and from the apps agents host. Run cost recurs with every run. How to lower both is on [Models and Cost](/agents/models-and-cost).
+
+## Impact
+
+**Impact** adds up the value agents produce: each agent's current per-run estimate times its successful runs. Agents without an estimate don't count.
+
+## Adoption
+
+**Adoption** counts **Agents**, **Active agents**, **Users**, and **Weekly active users**. Two charts show the cumulative number of agents and the users active in each period. Switch between **Weekly** and **Monthly**.
+
+## Details
+
+**Details** is a table with three tabs: **Users**, **Agents**, and **Teams**. Choose the period (**Billing period**, **Today**, **Last week**, **Last month**, or **Total**) and how many rows a page shows. Click a column header to sort.
+
+| Tab | Columns |
+|---|---|
+| **Users** | **Name**, **Email**, **Total Cost**, **Chat Cost**, **Run Cost**, **Agents**, **Active Agents**, **Runs** |
+| **Agents** | **Title**, **Owner** (a person, or a team), **Status** (**Active** or **Inactive**), **Connections**, **Impact**, **Total Impact**, **Total Cost**, **Setup Cost**, **Run Cost**, **Avg Run Cost**, **Runs**, **Tool Cost** |
+| **Teams** | **Team**, **Members**, **Total Impact**, **Total Cost**, **Setup Cost**, **Run Cost**, **Avg Run Cost**, **Agents**, **Active Agents**, **Runs**, **Tool Cost** |
+
+Without **Budgets and spend**, the cost columns are left out.
+
+On the **Agents** tab, filter by owner with **Filter by owner...**. Click an agent to open its details: status, runs, costs, its **Weekly budget limit**, its connections, and an AI-generated **Summary** of what the agent does, so you don't have to guess what an agent called "New Workflow" is for. With **Usage and adoption analytics** set to **Manage**, you can also edit the agent's impact estimate there.
+
+To turn an agent off from this table, open the actions menu at the end of its row. See [Manage Agents](/admin/manage-agents).
+
+### Download the table
+
+Click **Download** and choose **CSV file (.csv)** or **Excel workbook (.xlsx)**. You get the tab you're on, for the period you chose. On the **Agents** tab, the owner filter applies too.
+
+To pull cost and usage data into another tool on a schedule, use the [Get Cost and Usage](/developer/admin-api/get-cost-and-usage) endpoint of the Admin API.
+
+<AccordionGroup>
+  <Accordion title="What's the difference between Setup Cost and Run Cost?">
+    **Setup Cost** is the agent's chat cost: building and refining it in its chat, and the paid calls its app makes. **Run Cost** is what its runs cost. **Avg Run Cost** divides the run cost by the number of runs.
+  </Accordion>
+  <Accordion title="Why don't I see any costs?">
+    Cost reporting belongs to budgets. Without **Budgets and spend** set to at least **View**, the **Cost** section and the cost columns are hidden.
+  </Accordion>
+  <Accordion title="How fresh are the numbers?">
+    Each section shows when it was last updated, next to the period picker.
+  </Accordion>
+</AccordionGroup>

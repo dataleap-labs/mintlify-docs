@@ -1,0 +1,65 @@
+---
+title: "Compliance API"
+description: "The Compliance API gives your security team a read-only audit trail of admin, security, and tool-call events, your members and roles, and agent conversations."
+---
+
+The Compliance API lets your security and compliance tools pull what happens in Dataleap: into a SIEM, an eDiscovery tool, or your own scripts. It's read-only. You call it with an API key from **Workspace Settings** > **API Keys** (under **Integrations**).
+
+<Note>
+  Available on Enterprise plans, including an Enterprise trial. Owners, Admins, Security reviewers, and custom roles with **API keys** set to **Manage** create keys. Which Compliance scopes you can put on a key depends on your role; see [Who can grant which scope](#who-can-grant-which-scope).
+</Note>
+
+## What you can read
+
+Each part has its own scope, in the **Compliance** group of the key's scopes:
+
+| Scope | What a key can read |
+|---|---|
+| **Activities** | Admin, security, and tool-call events for a SIEM. Never includes tool input or output. |
+| **Members and roles** | The organization, its active members, and its roles with what each grants. |
+| **Chats and Runs** | Every setup chat and run with its messages, tool inputs, and tool results, for eDiscovery. |
+
+Dataleap keeps activities for one year, so use your SIEM as the long-term store.
+
+For cost, usage, and agent reports, use the [Admin API](/developer/admin-api/overview) instead. Its scopes are in the **Usage** group of the same dialog.
+
+## Who can grant which scope
+
+You can only give a key scopes for data you can see yourself. Scopes you can't grant are unavailable in the dialog.
+
+| Scope | Needs | Built-in roles that can grant it |
+|---|---|---|
+| **Activities** | **App Activity** view | Owner, Security reviewer |
+| **Chats and Runs** | **App Activity** view | Owner, Security reviewer |
+| **Members and roles** | Members view | Owner, Admin, Security reviewer |
+
+So an Admin can't create a key that reads activities or conversations. For custom roles, see [Roles](/admin/roles).
+
+## Get a key
+
+Create the key on **API Keys** and choose **Read** for the Compliance scopes you need. Creating, expiring, and revoking keys is described in [Authentication](/developer/authentication). A key belongs to your organization, not to the person who created it, and keeps working if they change role or leave.
+
+<Warning>
+  Treat the key like a password. Anyone who has it can read whatever its scopes allow, including member names and email addresses, and with **Chats and Runs**, conversation content.
+</Warning>
+
+Endpoints, polling, and activity types are in the [Compliance API reference](/developer/compliance-api/overview).
+
+## Feed a SIEM
+
+Use the **Activities** scope. It covers tool calls, the same ones you see on [Integration Activity](/admin/integration-activity), plus admin and security events, in one feed. An activity appears about 30 seconds after it happens, and may be delivered more than once, so your SIEM should deduplicate by its ID.
+
+The older **Integration activity** scope, under **Legacy**, still works but is "Being replaced by Compliance activities". Use **Activities** for new connections.
+
+## Confidential agents
+
+An agent marked [confidential](/admin/integration-activity#confidential-agents) is still listed under **Chats and Runs**, but its messages carry no content.
+
+<AccordionGroup>
+  <Accordion title="Can the Compliance API change anything?">
+    No. Every endpoint only reads.
+  </Accordion>
+  <Accordion title="Why can't I select the Activities scope?">
+    Your role can't see Integration Activity. Ask an Owner or a Security reviewer to create the key.
+  </Accordion>
+</AccordionGroup>

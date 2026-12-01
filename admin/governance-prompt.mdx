@@ -1,0 +1,50 @@
+---
+title: "Governance Prompt"
+description: "The governance prompt is the organization-wide system prompt that Dataleap applies to every agent in your organization."
+---
+
+The governance prompt holds company-wide rules every agent follows, such as working language, PII handling, and tone. Builders never have to remember them: every agent gets them automatically.
+
+<Note>
+  Enterprise plans. Owners and Admins can edit it; Security reviewers can view it.
+</Note>
+
+There is one prompt for the whole organization. Teams and agents don't have their own governance prompt.
+
+## Edit the prompt
+
+<Steps>
+  <Step title="Open it">
+    Open **Workspace Settings** > **Organization** (under **Management**) and scroll to **System prompt**: "Applied to every agent in the organization."
+  </Step>
+  <Step title="Write your rules">
+    Type the rules in the box. The counter shows how much of the 12,000-character limit you use.
+  </Step>
+  <Step title="Save">
+    Click **Save** in the bar at the bottom. To drop your edits, click **Cancel**.
+  </Step>
+</Steps>
+
+If the prompt is longer than 12,000 characters, the bar shows "System prompt is too long" and you can't save.
+
+## See and restore earlier versions
+
+Click **History** next to the counter to open **System prompt history**. It lists every saved version, newest first, with who saved it and when. The newest is marked **Current**.
+
+Select a version to see it:
+
+- **Changes** shows what that version added and removed compared with the one before.
+- **Full text** shows the whole prompt.
+
+A version can also say "Prompt cleared" or "Restored from" an earlier version.
+
+To go back to a version, select it and click **Restore**. Dataleap loads it into the editor and shows "Restoring" with the name and date of that version. It applies only when you click **Save**. If you have unsaved edits, Dataleap asks "Replace your unsaved edits?" first; click **Replace** to continue.
+
+<AccordionGroup>
+  <Accordion title="Can a team have its own governance prompt?">
+    No. There is exactly one governance prompt, and it applies to every agent in the organization. Put team-specific rules in each agent's instructions or in a [skill](/agents/skills).
+  </Accordion>
+  <Accordion title="Does restoring a version change agents right away?">
+    No. Restoring only loads the version into the editor. Agents get it after you click **Save**.
+  </Accordion>
+</AccordionGroup>

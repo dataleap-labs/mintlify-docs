@@ -1,0 +1,91 @@
+---
+title: "Manage Agents"
+description: "Admins can turn any agent in the organization off or on, see every team agent, and give a team agent a new owner."
+---
+
+Admins don't need a role on an agent to stop it from spending, or to hand a team agent to someone else. You do both from Workspace Settings: turning agents off and on in **Analytics**, and owners on a team's **Agents** tab.
+
+<Note>
+  Turning agents off and on is available on Enterprise plans, for Owners and Admins. A custom role needs **Agent controls** set to **Manage** and **Usage and adoption analytics** set to at least **View**.
+
+  A team's **Agents** tab is available on Pro, Max, and Enterprise plans. Owners and Admins can change owners. A custom role needs **Teams** set to **View** to see the tab and **Manage** to change owners. Finance admins open a team's page from **Budgets** and see the tab without changing owners.
+</Note>
+
+## Turn an agent off or on
+
+Turn off an agent that spends credits nobody needs, such as one its owner forgot. This works for every agent in the organization, personal or team-owned.
+
+1. Open **Workspace Settings** > **Analytics** (under **Usage & Billing**).
+2. Scroll to **Details** and switch to the **Agents** tab.
+3. Open the actions menu at the end of the agent's row and choose **Turn off**.
+
+A toast confirms "Agent turned off". Click **Undo** in the toast to turn the agent back on.
+
+What happens when you turn an agent off:
+
+- The agent stops starting new runs. A run that's already going finishes.
+- Dataleap emails the agent's owner, or the admins of the team that owns it, and names who turned it off. The agent's chat records it too.
+- The owner can turn the agent back on.
+
+To turn an agent back on, choose **Turn on** in the same menu. The agent needs at least one trigger, as when its owner turns it on. Nobody gets an email; the agent's chat records it.
+
+The **Status** column shows **Active** or **Inactive**. See [Analytics](/admin/analytics) for the rest of the table.
+
+## See every team agent
+
+Each team's page lists all agents the team owns, including agents hidden from the team. You see them without being in the team.
+
+Open **Workspace Settings** > **Teams** (under **Management**), open a team, and switch to the **Agents** tab.
+
+| Column | What it shows |
+|---|---|
+| **Agent** | The title and the agent's summary. A **Disabled** badge marks an agent that's off. A **Hidden** badge marks an agent whose team doesn't see it unless invited. |
+| **Owner** | The agent's [owner](/share/share-an-agent), or no one. |
+| **Spend this week** | What the agent spent this week, against its weekly limit if it has one. Shown if you can see budgets. |
+
+Find agents with the search box (**Search by agent title or owner**), the status filter (**All statuses**, **Enabled**, **Disabled**), and **No owner**, which shows only agents without an owner. Sort by **Enabled first, then title** or **Newest**. If you can see budgets, you can also sort by **Spend this week** or **Closest to limit**.
+
+Click an agent to open its details: **Summary**, **Status**, **Owner**, **Created**, what it spent **This week**, and **Who can use it**, which lists the team and everyone with a role on the agent.
+
+## Change a team agent's owner
+
+Every team agent has at most one owner. As an admin, you can make any member of the owning team the owner, without a role on the agent yourself.
+
+1. On the team's **Agents** tab, click the agent's owner. For an agent without an owner, the dialog is called **Choose owner**; otherwise **Change owner**.
+2. Pick a member of the team.
+3. If the agent has an owner, choose the role they keep. It starts on **Can manage**.
+4. Click **Make owner**.
+
+What the owner role means is on [Share an Agent](/share/share-an-agent). People who manage the agent can also hand it over themselves, from the agent's own **Share** dialog.
+
+## When a member leaves
+
+When you remove someone from the organization:
+
+- Their personal agents are turned off.
+- Team agents they owned are left without an owner. Dataleap emails everyone with **Can manage** on the agent, or the team admins if nobody has it, once: "*agent* has no owner", or "*N* agents have no owner" for several.
+- A team left with no members has its agents turned off.
+
+Use the **No owner** filter on the team's **Agents** tab to find these agents and choose a new owner. See [Users](/admin/users) for removing members.
+
+## Other ways admins affect agents
+
+Some admin settings change what agents can do without touching the agent:
+
+| Setting | Effect | Page |
+|---|---|---|
+| Restricting a tool | Agents can't call it. | [Permissions for Integrations](/admin/integration-permissions) |
+| Turning off a model | Future runs of agents on it may be blocked until someone changes the agent's model. | [Models](/admin/models) |
+| A budget running out | Runs and chats of the agents it covers stop until the reset. | [Budgets](/admin/budgets) |
+
+<AccordionGroup>
+  <Accordion title="Can I delete or archive someone else's agent?">
+    No. Admins can turn an agent off, and change the owner of a team agent. Deleting and archiving stay with the people who manage the agent.
+  </Accordion>
+  <Accordion title="Can I move someone's personal agent to another person?">
+    No. Only team agents have an owner that admins can change. The person can move their agent into a [team](/share/teams) first.
+  </Accordion>
+  <Accordion title="Does turning an agent off lock it?">
+    No. It stops the agent from spending. The owner can turn it back on.
+  </Accordion>
+</AccordionGroup>

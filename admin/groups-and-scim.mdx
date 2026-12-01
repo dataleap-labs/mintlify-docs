@@ -1,0 +1,107 @@
+---
+title: "Groups & SCIM"
+description: "A group gives organization roles to a set of members, and SCIM directory sync adds, removes, and groups members from your identity provider."
+---
+
+A group gives roles to several members at once. Everyone in the group holds the roles it gives, on top of their own. Groups are either created in Dataleap or synced from your identity provider's directory (SCIM).
+
+<Note>
+  Available on Enterprise plans. Only Owners create and change groups and connect the directory. Admins and Security reviewers can look at them. A custom role can get **Groups and directory** up to **View**.
+
+  Rolling out to Enterprise organizations. If you don't see **Groups**, contact Dataleap.
+</Note>
+
+## Groups
+
+Open **Workspace Settings** > **Groups** (under **Management**). The list shows each group's **Name**, **Kind**, **Roles**, and **Members**.
+
+| Kind | Where it comes from | What you can change in Dataleap |
+|---|---|---|
+| **Manual** | Created in Dataleap. | Name, roles, and members. |
+| **Synced** | Synced from your identity provider. | Only the roles it gives. Your identity provider manages its name and members. |
+
+A member's roles are the ones given to them directly on the [Members](/admin/users) page plus the roles of every group they're in. They get the most access any of those roles gives.
+
+### Create a group
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Groups** page, click **New group**.
+  </Step>
+  <Step title="Name it and choose roles">
+    Enter a **Name** of up to 100 characters. It must be unique. Under **Roles**, tick the roles the group gives, then click **Create group**.
+  </Step>
+  <Step title="Add members">
+    Dataleap opens the group's page. Click **Add members**, search by name or email, select people, and confirm. The button shows how many members you add.
+  </Step>
+</Steps>
+
+Choosing roles needs access to the **Members** page.
+
+### Change or delete a group
+
+Open a group from the list. Its page shows where it comes from ("Created in Dataleap" or "Synced from your identity provider"), the roles it gives, and its members.
+
+- **Edit** changes a manual group's name and roles. On a synced group, the button is **Edit roles**.
+- **Remove** next to a member takes them out of a manual group.
+- **Delete** removes a manual group. Its members lose the roles only this group gave them. Roles they hold directly or through another group stay.
+
+Nobody changes their own roles through a group. If you're in a group, you can't change its roles. You can't add or remove yourself from a group that gives roles, and you can't delete a group you're in while it gives roles.
+
+## Sync members from your identity provider
+
+Connect your identity provider's directory (SCIM), and Dataleap adds and removes members as people are added and removed there. Groups from your identity provider give roles.
+
+The directory's summary is on **Workspace Settings** > **Organization**, under **Identity provider**. It shows the directory's name, its status, and when it last synced. Click **Set up**, **Open**, or **Review changes** to open the **Directory** page.
+
+| Status | What it means |
+|---|---|
+| **Waiting for review** | The directory is connected. Nothing changes for members until an Owner reviews the changes and applies them. |
+| **Syncing** | The directory adds and removes members on its own. |
+| **Paused** | Your organization isn't on the Enterprise plan. Nobody is added or removed, and syncing resumes when the organization is back on Enterprise. |
+
+### Connect the directory
+
+<Steps>
+  <Step title="Connect your identity provider">
+    On the **Directory** page, click **Connect identity provider** and follow the setup. If you connected it already, click **Check for it**. The first sync imports your groups and changes no one.
+  </Step>
+  <Step title="Give the synced groups roles">
+    On the **Groups** page, give each synced group the roles its members get. People in no group with a role aren't added.
+  </Step>
+  <Step title="Review the changes">
+    Back on the **Directory** page, check what applying changes: **Will be removed**, **Will be added**, **Role changes**, and **Group changes**.
+  </Step>
+  <Step title="Apply">
+    Click **Apply** and confirm with **Apply**. From then on, your identity provider decides who is a member, and invitations stop.
+  </Step>
+</Steps>
+
+Applying removes members who are "Not in your identity provider", "Deactivated in your identity provider", or "In no group with a role". If applying would remove you, Dataleap shows "Applying would remove you" and doesn't let you apply. Add yourself to a group with a role first.
+
+<Warning>
+  People who are removed lose access to Dataleap. Review the **Will be removed** list before you apply.
+</Warning>
+
+### After you apply
+
+Dataleap syncs the directory on its own: shortly after every change in your identity provider, and again every three hours. To sync right away, click **Sync now** on the **Directory** page.
+
+- **Invitations stop.** While the directory manages members, **Invite Members** is refused with "Add people in your identity provider."
+- **Large removals wait.** A sync that would remove an unusually large share of members stops: "A sync stopped before removing many members". An Owner reviews the changes and applies them. If the removals are a mistake, fix the groups in your identity provider and sync again instead.
+- **Connection problems.** If the connection to your identity provider breaks, the page shows "The last sync stopped". Click **Open identity provider setup**, fix it, and sync again.
+
+### Disconnect the directory
+
+At the bottom of the **Directory** page, under **Disconnect the directory**, click **Disconnect**, then **Disconnect directory**. Synced groups become manual groups with the same members and roles, and every member stays. People are no longer added or removed automatically, and you can invite people again.
+
+The same happens if your identity provider deletes the directory.
+
+<AccordionGroup>
+  <Accordion title="Do groups give roles on every plan?">
+    No. Groups give roles only on Enterprise plans. If your organization leaves Enterprise, groups stay stored but give no roles, and the directory pauses.
+  </Accordion>
+  <Accordion title="Does a group add people to a team?">
+    No. A group gives organization roles only. Team membership is managed on [Teams](/admin/teams).
+  </Accordion>
+</AccordionGroup>

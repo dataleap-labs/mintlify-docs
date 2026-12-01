@@ -1,0 +1,51 @@
+---
+title: "Billing"
+description: "The Billing page shows the organization's usage against its contract for each billing period, and who gets an email as usage grows."
+---
+
+The **Billing** page shows usage and contract details for the current billing period: how much of your contract the organization has used, and what that adds up to on your invoices.
+
+<Note>
+  Available on Enterprise plans. Owners, Admins, and Finance admins can open it and change the email notifications. A custom role needs **Billing** set to **View** to open it, or **Manage** to change the notifications.
+</Note>
+
+Open it from **Workspace Settings** > **Billing** (under **Usage & Billing**).
+
+## Usage this billing period
+
+The top card shows the total used this billing period against your monthly contract, as an amount and a percentage. It splits the usage into:
+
+- **Vendor tokens**: model usage.
+- **Dataleap and tools**: Dataleap platform and tool usage.
+- **Platform fee**: the monthly fee of your current contract.
+
+If no monthly contract is set up, the card says so.
+
+Use the arrows next to the period to look at earlier billing periods. Past usage is shown with your current contract terms. If your organization's currency isn't US dollars, a switch shows the amounts in your currency, converted at each billing month's fixed exchange rate.
+
+## Billed this period
+
+**Billed this period** shows how the amounts add up:
+
+| Part | Lines |
+|---|---|
+| **Monthly invoice** | **Platform fee**, **Vendor credits**, **Dataleap and tool credits** |
+| **Overage invoice** | **Vendor overage** and **Dataleap and tool overage**, minus **Vendor rolled credits** and **Dataleap and tool rolled credits** |
+| **Total billed** | Both invoices together |
+
+Unused rolled credits carry over to the next billing period. Invoices themselves aren't available on this page yet.
+
+## Email notifications
+
+Under **Email notifications**, add the addresses that get an email at 25%, 50%, 80%, and 100% of the monthly contract, and turn the switch on. Add at least one address first.
+
+These alerts are informational. They never stop runs. To cap spend, set an organization spending limit on [Budgets](/admin/budgets).
+
+<AccordionGroup>
+  <Accordion title="Where do I see what each agent or team costs?">
+    On [Analytics](/admin/analytics).
+  </Accordion>
+  <Accordion title="Can I download invoices here?">
+    No. Invoices aren't available on the Billing page yet.
+  </Accordion>
+</AccordionGroup>

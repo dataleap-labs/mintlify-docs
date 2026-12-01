@@ -1,0 +1,133 @@
+---
+title: "Budgets"
+description: "Budgets cap what members, team agents, and the whole organization can spend each week, with hard limits that stop runs and chats when they're used up."
+---
+
+On the **Budgets** page you set how much the organization, each member, and each team's agents can spend per week, and decide teams' requests for more. Weekly budgets are hard limits: when one is used up, the runs and chats it covers stop until the weekly reset.
+
+<Note>
+  Available on Enterprise plans. Owners, Admins, and Finance admins can open and change it. A custom role needs **Budgets and spend** set to **View** to open it, or **Manage** to change it. On Free, Pro, and Max plans, everyone shares one weekly workspace budget and there's no **Budgets** page.
+</Note>
+
+Open it from **Workspace Settings** > **Budgets** (under **Usage & Billing**). What members see of their budgets is on [Budgets](/agents/budgets) in the User tab.
+
+## How the budgets fit together
+
+| Budget | Covers | Set on |
+|---|---|---|
+| Organization spending limit | All spend in the organization, on top of every other budget. | **Overview** |
+| Weekly member budget | Everything a member's personal agents spend, including other people's chats with them. | **Weekly Member Budgets** |
+| Weekly team-agent budget | All agents a team owns, together. | **Weekly Team Agent Budgets** |
+| Agent weekly limit | One agent. Set by people with **Can edit** on the agent. | The agent's **Usage** tab. See [Limit what one agent can spend](/agents/budgets#limit-what-one-agent-can-spend). |
+
+A run or chat stops as soon as any budget that covers it is used up. Budgets reset every Monday.
+
+## Organization spending limit
+
+The organization spending limit is one weekly amount total spend can't pass. It applies over every member, team-agent, and agent budget, even when they add up to more.
+
+To set it, open **Overview**, click **Set limit** under **Organization spending limit**, enter an amount, and click **Save limit**. To change or remove it later, use **Edit limit** or **Remove limit**.
+
+- Owners, Admins, and Finance admins get an email at 80% and at 100% of the limit.
+- At 100%, runs and chats stop for everyone in the organization, even where a person's, team's, or agent's budget has room left. Turns already running stop at their next step.
+- Everything resumes when the week resets, or as soon as you raise or remove the limit.
+
+Below the limit, **Budgets underneath** shows what every member and team-agent budget would allow if each were used in full, so you can see how much the limit holds back.
+
+<Warning>
+  A limit of 0, or one below this week's spend, stops every run and chat as soon as you save. The button then reads **Stop all spend** or **Save and stop runs**. To have no cap, remove the limit instead.
+</Warning>
+
+The **Organization limit** meter at the top of the Budgets sidebar shows this week's spend against the limit on every Budgets page.
+
+## Overview
+
+Besides the organization spending limit, **Overview** shows:
+
+- **Monthly org spend**: what the organization used this billing period, against the **Token budget** and the **Dataleap budget** of your subscription. Passing these budgets doesn't block runs or stop active agents. They're for monitoring; the weekly budgets are the hard limits.
+- **Weekly Member Budgets**: **Members over budget** and **Members near limit** (at 80% or more).
+- **Weekly Team Agent Budgets**: **Team agents over** and **Team agents near**, counted per team budget.
+
+## Weekly member budgets
+
+Each member's weekly budget comes from the most specific setting:
+
+| Page | What it sets |
+|---|---|
+| **User weekly budget** | A budget for one member. Always wins over team and default budgets. |
+| **Team weekly budget** | A **Per-member budget** for everyone on a team. A member in several teams gets the largest. |
+| **Default weekly budget** | The budget for members without a user or team budget. |
+
+On **User weekly budget**, the list shows each member's budget, where it comes from (**Applied via**), and what they **Used this week**. Filter by **All**, **Over**, **Near**, or **Overridden**. Use **Override** to give someone their own budget, and **Reset** to go back to the inherited one.
+
+Members can't request more personal budget. They ask an admin, who raises it here.
+
+## Weekly team-agent budgets
+
+A team's agents share one weekly budget. Every approved team gets the **Standard weekly budget**, unless you give it a custom amount.
+
+### Standard weekly budget
+
+Set the standard amount on **Standard weekly budget**. Changing it changes the budget of every team on it from this week. Teams with a custom amount keep theirs.
+
+The same page decides what happens to **New teams**:
+
+| Option | What happens |
+|---|---|
+| **Wait for approval** (recommended) | A new team has no budget until an admin approves it, so extra teams don't add spend. |
+| **Start on the standard budget** | A new team gets the standard budget as soon as it's created. |
+
+Switching to **Start on the standard budget** while teams are waiting moves them to the standard budget right away.
+
+### Each team's budget
+
+**Team-agent weekly budget** lists every team with its budget. A team on the standard budget shows **Standard**; one with its own amount shows **Custom**.
+
+- Approve teams waiting for a budget one by one with **Approve**, or select several and click **Approve selected at standard**.
+- To change a team's budget, open its budget menu and choose **Set a custom amount**, or **Switch to standard** to put it back.
+
+You can also change a team's budget from the **Budget** tab on the [team's page](/admin/teams).
+
+## Budget requests
+
+Team admins can ask for a team-agent budget, or for more, with **Request budget** or **Request more budget** on the **Cost** tab in **Activity**. In a team without an admin, any member can. Owners, Admins, and Finance admins get each request by email, and the first decision counts.
+
+Open **Budget requests** to decide. Filter by **Open**, **Approved**, **Declined**, **Closed**, or **All**. A badge on **Budget requests** in the sidebar shows how many are waiting ("*N* to decide").
+
+To approve, pick one of the options and confirm:
+
+- **As requested, every week**: a custom amount for the team.
+- **Standard budget, every week**: the team follows the standard budget.
+- **Another amount**: a different custom amount, for **Every week** or **This week only**.
+
+A new team is always approved for every week. To start small, approve a lower amount and raise it later. To turn a request down, click **Decline**. The person who asked gets an email.
+
+### Approve small requests automatically
+
+On **Standard weekly budget**, under **Budget requests**, choose how requests are handled:
+
+| Option | What happens |
+|---|---|
+| **Every request waits for an admin** (recommended) | Owners, Admins, and Finance admins get an email, and the first decision counts. |
+| **Approve small requests automatically** | Requests up to the amount you set (per team and week) are approved as soon as they're sent. Nobody reviews them and no email goes out. |
+
+Automatically approved requests appear under **Budget requests** › **Approved**. With **Wait for approval** on for new teams, their admins can still reach the automatic amount just by asking.
+
+## Budget settings
+
+Click the currency button at the top of the Budgets sidebar to open **Budget Settings**:
+
+- **Display currency**: the currency for all budget amounts in the organization, **Euro** or **US Dollar**. Saving changes it for everyone.
+- **Subscription budgets**: the **Token budget** and **Dataleap budget** of your subscription, as monthly soft budgets for the billing period. They come from your contract and can't be edited here.
+
+<AccordionGroup>
+  <Accordion title="Why did every agent in the organization stop?">
+    The organization spending limit is reached. Raise or remove it on **Overview**, or wait for the weekly reset.
+  </Accordion>
+  <Accordion title="Does passing the monthly Token or Dataleap budget stop agents?">
+    No. Those are monitoring views. Only the weekly budgets and the organization spending limit stop runs and chats.
+  </Accordion>
+  <Accordion title="Where do I see what the organization spends?">
+    On [Analytics](/admin/analytics) for cost over time, and on [Billing](/admin/billing) for usage against your contract.
+  </Accordion>
+</AccordionGroup>

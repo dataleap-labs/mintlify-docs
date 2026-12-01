@@ -1,0 +1,87 @@
+---
+title: "Workspace Settings"
+description: "Workspace Settings is the admin area where you manage your organization's people, spend, models, integrations, and organization-wide defaults."
+---
+
+Workspace Settings is where admins govern the workspace: who can do what, what it costs, which models members can use, which tools agents can reach, and which chat apps they speak through. It lives at `app.dataleap.ai/admin`.
+
+<Note>
+  You see **Workspace Settings** in your profile menu when your role opens at least one of its pages. Most pages are part of Enterprise plans. See [What your plan includes](#what-your-plan-includes).
+</Note>
+
+## Open Workspace Settings
+
+Open your profile menu and click **Workspace Settings**. Dataleap opens the first page your role can open.
+
+If you manage members, the profile menu also has a **Members** shortcut. When requests wait for you, **Workspace Settings** shows a badge with how many are left to decide.
+
+## Find your way around
+
+The sidebar groups the pages into sections. You only see the pages your role can open.
+
+| Section | Pages |
+|---|---|
+| **Management** | **Organization** (see [below](#organization-page)), **Members** ([Users](/admin/users)), **Roles** ([Roles](/admin/roles)), **Groups** ([Groups & SCIM](/admin/groups-and-scim)), **Teams** ([Teams](/admin/teams)) |
+| **Usage & Billing** | **Budgets** ([Budgets](/admin/budgets)), **Analytics** ([Analytics](/admin/analytics)), **Billing** ([Billing](/admin/billing)) |
+| **Models & Skills** | **Models** and **Skills** ([Models](/admin/models)), **Model Providers** ([Bring Your Own Keys](/admin/bring-your-own-keys)) |
+| **Integrations** | **Integrations & Permissions** ([Permissions for Integrations](/admin/integration-permissions)), **Tool Requests** ([Tool Requests](/admin/tool-requests)), **Custom Integrations** ([Custom Integrations](/admin/custom-integrations)), **API Keys** ([Authentication](/developer/authentication)), **Integration Activity** ([Integration Activity](/admin/integration-activity)) |
+| **Chat Apps** | **Slack** and **Microsoft Teams** ([Slack & Microsoft Teams](/admin/slack-and-microsoft-teams)) |
+
+A page your role can only look at opens with its controls turned off. Search, filters, and paging still work. To see which role opens which page, see [Roles](/admin/roles).
+
+## What your plan includes
+
+Most of Workspace Settings is part of Enterprise plans, including an Enterprise trial:
+
+| Page | Free | Pro and Max | Enterprise |
+|---|---|---|---|
+| **Models** | Yes | Yes | Yes |
+| **Members**, **Teams** | No | Yes | Yes |
+| **Slack**, **Microsoft Teams** | No | Yes | Yes |
+| **Roles** (custom roles) | No | No | Yes |
+| **Groups** (and directory sync) | No | No | Yes, rolling out |
+| **Budgets**, **Analytics**, **Billing** | No | No | Yes |
+| **Organization** | No | No | Yes |
+| **Model Providers**, **Skills** | No | No | Yes |
+| **Integrations & Permissions**, **Tool Requests**, **Custom Integrations** | No | No | Yes |
+| **API Keys**, **Integration Activity** | No | No | Yes |
+
+Enterprise plans also add the **Owner**, **Finance admin**, and **Security reviewer** roles. See [Roles](/admin/roles).
+
+On Free, Pro, and Max, you manage billing in **Settings** instead of on a **Billing** page.
+
+If a subscription is past due or canceled, the Workspace Settings pages disappear until it's paid or renewed. People keep their roles. For what changes when an organization moves off Enterprise, see [When your plan changes](/admin/roles#when-your-plan-changes).
+
+## Organization page
+
+The **Organization** page, under **Management**, holds the workspace defaults, the organization-wide system prompt, and the identity provider.
+
+<Note>
+  Available on Enterprise plans. Owners and Admins can change it. Security reviewers can look at it. A custom role needs **Organization settings** to open it.
+</Note>
+
+### Workspace defaults
+
+| Setting | What it does |
+|---|---|
+| **Region** | "Where this workspace stores its data." Either **EU** or **US**. You choose it when you set up the workspace (**European Union** or **United States**). The **Organization** page shows it but doesn't change it. |
+| **Currency** | "Default budget display currency." Either **USD** or **EUR**. |
+| **Timezone** | "Used for organization analytics and team runs." |
+
+When you change a setting, a bar shows **Unsaved changes**. Click **Save** to apply it, or **Cancel** to drop it.
+
+### System prompt and identity provider
+
+The same page has two more sections, each with its own docs page:
+
+- **System prompt**: instructions applied to every agent in the organization. See [Governance Prompt](/admin/governance-prompt).
+- **Identity provider**: adds and removes members from your identity provider's directory (SCIM). See [Groups & SCIM](/admin/groups-and-scim#sync-members-from-your-identity-provider).
+
+<AccordionGroup>
+  <Accordion title="Can my workspace keep its data in the EU?">
+    Yes. Dataleap supports EU data residency. The **Region** on the **Organization** page shows where your workspace stores its data.
+  </Accordion>
+  <Accordion title="Why don't I see Workspace Settings in my profile menu?">
+    Your role doesn't open any of its pages. Members have no admin access. Ask an Owner or Admin of your organization.
+  </Accordion>
+</AccordionGroup>

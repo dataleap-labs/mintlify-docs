@@ -1,0 +1,94 @@
+---
+title: "Bring Your Own Keys"
+description: "Use models from your own cloud account instead of Dataleap's, so your provider bills the model usage."
+---
+
+Use models from your own cloud account instead of Dataleap's. Connect **Google Cloud** (Claude and Gemini in your own Vertex AI project) or an **OpenAI-compatible** endpoint (OpenAI, Azure OpenAI, or a self-hosted server). For Amazon Bedrock or Anthropic, contact Dataleap to set it up.
+
+A connected account is called a model provider. Your provider bills the usage it serves, and requests never fall back to Dataleap's accounts.
+
+<Note>
+  Available on Enterprise plans. Owners and Admins can add, edit, and remove providers. Security reviewers can look at the page. A custom role needs **Agent controls** set to **View** to open it, or **Manage** to change providers.
+</Note>
+
+Open it from **Workspace Settings** > **Model Providers** (under **Models & Skills**). Until you add a provider, every model runs on Dataleap's accounts.
+
+## Providers you can connect
+
+| Provider | What it runs | Signs in with |
+|---|---|---|
+| **Google Cloud** | Claude and Gemini models in your own Vertex AI project. | A **Service account key**, or **Workload identity federation** (keyless). |
+| **OpenAI-compatible** | Open models such as GLM, Kimi, DeepSeek, or Qwen on your own server: vLLM, SGLang, LiteLLM, or any server that speaks the OpenAI API. | A **Base URL** and an **API key**. |
+
+A provider can serve only models from the Dataleap catalog. The models step lists which ones it can take.
+
+## Add a provider
+
+1. Click **Add provider**.
+2. **Provider**: choose **Google Cloud** or **OpenAI-compatible**.
+3. **Connection**: give the provider a **Name** and enter how Dataleap reaches your account (see below).
+4. **Models**: tick the models this provider should serve.
+5. Click **Test and save**. Dataleap tests every ticked model. Nothing saves until every ticked model passes.
+
+Ticked models move to the provider from the next turn.
+
+### Google Cloud connection
+
+Enter your **Google Cloud project ID** and choose **How Dataleap signs in**:
+
+<Tabs>
+  <Tab title="Service account key">
+    Upload a JSON key of a service account in your project. The service account needs the **Agent Platform User** role on the project. The file is read in your browser and nothing is sent until you test.
+  </Tab>
+  <Tab title="Workload identity federation">
+    Keyless: your project trusts Dataleap's identity for your organization. Click **Copy script** and run it in Cloud Shell, or anywhere `gcloud` is signed in to the project. It lets only your organization's identity use Vertex AI in the project and creates no key. Then enter the **Workload identity provider**. If your organization policy restricts workload identity providers, allow the **Issuer** shown on the page.
+  </Tab>
+</Tabs>
+
+Models run in your organization's Data Region.
+
+### OpenAI-compatible connection
+
+Enter the server's **Base URL**, such as `https://llm.example.com/v1`, and its **API key**. The URL must:
+
+- Use `https://`.
+- Use a public hostname, not an IP address or a local name. Dataleap reaches your server over the public internet.
+- Have no login, query, or fragment. The API key goes in its own field.
+
+Dataleap detects the **Protocol** (**Responses** or **Chat Completions**) when you save. On the models step, pick each model's **Name on your server** from your server's list, or type it.
+
+<Warning>
+  Dataleap sends requests from your Data Region, but your server's location decides where they're processed. The Data Region promise doesn't cover a server you run elsewhere.
+</Warning>
+
+## Where your models run
+
+Once you have a provider, **Where your models run** lists each model it serves, the provider it **Runs on**, and its status: **Answering** or **Failing**. Every other model runs on Dataleap's accounts.
+
+- You can add up to 10 providers.
+- A model can be served by only one provider at a time.
+- There's no fallback. While a provider is failing, its models fail for members and don't move to Dataleap. A banner names the provider, with **Edit connection** to fix it, and the Workspace Settings sidebar flags "A model provider is failing".
+
+On the [Models](/admin/models) page, **Model Access** shows "Runs on your providers:" with your providers, and each served model says it runs on your organization's own provider.
+
+## Edit or remove a provider
+
+Use the provider's actions menu: **Edit** or **Remove**. To change the URL or the names on your server of an OpenAI-compatible provider, enter the API key again.
+
+When you remove a provider, its models go back to Dataleap's accounts. Google stops billing your project for them, or Dataleap stops sending requests to your server. The provider shows as **Removing** until it finishes.
+
+## Billing
+
+Your provider bills the model usage it serves, and Dataleap charges no vendor credits for it. Dataleap usage and tool charges still apply. See [Billing](/admin/billing).
+
+<AccordionGroup>
+  <Accordion title="Do members notice anything?">
+    No. Members keep picking presets or models as before. Requests to the models you connected go to your provider.
+  </Accordion>
+  <Accordion title="What happens if my provider goes down?">
+    Requests to its models fail until you fix the connection. Dataleap doesn't switch them back to its own accounts.
+  </Accordion>
+  <Accordion title="Can I use Amazon Bedrock or Anthropic?">
+    Not from this page. Contact Dataleap to set it up.
+  </Accordion>
+</AccordionGroup>

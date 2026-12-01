@@ -1,0 +1,43 @@
+---
+title: "Tool Requests"
+description: "Tool Requests lists members' requests for tools you blocked, so you can approve or reject each one."
+---
+
+When someone needs a tool that's blocked on [Integrations & Permissions](/admin/integration-permissions), they request it in Dataleap instead of emailing IT. You approve or reject the request on **Tool Requests**. Every request keeps its status, so each decision is documented.
+
+<Note>
+  Available on Enterprise plans. Owners, Admins, and custom roles with **Agent controls** set to **Manage** approve and reject requests. Security reviewers, and custom roles with **Agent controls** set to **View**, can see the list.
+</Note>
+
+Open it from **Workspace Settings** > **Tool Requests** (under **Integrations**). When requests are waiting, the sidebar shows how many, such as "3 to decide".
+
+## How members request a tool
+
+In **Supported Apps**, a blocked tool shows as not available. A member selects the tools they need, clicks **Request**, explains why, and clicks **Submit**. See [Request a tool your admin blocked](/agents/integrations#request-a-tool-your-admin-blocked).
+
+A request made for a team agent belongs to that team. The list shows it as "For team" and the team's name.
+
+## The requests list
+
+The list shows each request's **User**, **Tool** (with its integration), **Status**, and **Time**. Click a row to read the member's reason. Filter by status with **All**, **Open**, **Accepted**, **Rejected**, and **Stale**, by integration with **Integrations:**, and sort by **Newest** or **Oldest** with **Sort:**.
+
+| Status | What it means |
+|---|---|
+| **Open** | The request is waiting for an admin. Only open requests show **Approve** and **Reject**. |
+| **Accepted** | An admin approved the request. |
+| **Rejected** | An admin rejected the request. |
+| **Stale** | The person got access to the tool another way before anyone decided on the request. For example, an admin allowed the tool on **Integrations & Permissions**, or approved another request for the same tool for **Everyone in organization**. There's nothing left to decide. |
+
+## Approve a request
+
+Click **Approve** on an open request. Under **Approve for**, choose who gets the tool, then click **Approve**.
+
+| Option | What it does |
+|---|---|
+| **(name) only** | Creates a user override that allows the tool for this person. Offered for a request from a personal agent. |
+| **(team) team only** | Creates a team override that allows the tool for this team's agents. Offered for a request from a team agent. Other open requests for the same tool from that team become **Stale**. |
+| **Everyone in organization** | Removes the restriction for all users and teams. The tool's team and user overrides are cleared, and every other open request for the tool becomes **Stale**. |
+
+To turn a request down, click **Reject**. The tool stays blocked.
+
+You can change any of these decisions later on [Integrations & Permissions](/admin/integration-permissions).

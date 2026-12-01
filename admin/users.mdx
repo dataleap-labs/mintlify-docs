@@ -1,0 +1,121 @@
+---
+title: "Users"
+description: "The Members page lists everyone in your organization, with their roles, and is where you invite, approve, and remove people."
+---
+
+The **Members** page shows who's in your organization and what they can do in Workspace Settings. You invite people, approve those waiting for access, follow up on invites, change roles, and remove members.
+
+<Note>
+  Available on Pro, Max, and Enterprise plans. Owners and Admins manage members. Security reviewers can look at the page. A custom role needs **Roles and ownership** set to **View** to open it.
+</Note>
+
+Open it from **Workspace Settings** > **Members** (under **Management**), or from **Members** in your profile menu.
+
+The page has three tabs: **Members**, **Pending requests**, and **Pending invites**. Each tab has its own search box.
+
+## The members list
+
+| Column | What it shows |
+|---|---|
+| **User** | Name and email. Your own row is marked **You**. |
+| **Role** | The person's organization roles. See [Change someone's roles](#change-someones-roles). |
+| **Can create confidential agents** | Enterprise only. See [Confidential agents](#confidential-agents). |
+| **Team admin** | How many [teams](/admin/teams) the person administers. Hover over it to see the teams and open one. Whoever creates a team becomes its team admin. |
+
+On Enterprise plans, filter the list by role with **All roles** next to the search box.
+
+## Invite people
+
+<Steps>
+  <Step title="Open the dialog">
+    On the **Members** page, click **Invite Members**.
+  </Step>
+  <Step title="Add emails and roles">
+    Enter an email and choose that person's role. Click **Add more**, or press **Tab** in the last row, to add another person. On Enterprise plans, Owners can also pick a custom role here.
+  </Step>
+  <Step title="Send">
+    Click **Send Invites**. The button shows how many invites go out.
+  </Step>
+</Steps>
+
+<Note>
+  While your organization's identity provider manages members, Dataleap refuses manual invites: "Add people in your identity provider." See [Groups & SCIM](/admin/groups-and-scim#sync-members-from-your-identity-provider).
+</Note>
+
+## Approve access requests
+
+The **Pending requests** tab lists members who joined your organization and are waiting for approval to use Dataleap. Click **Approve** on a request to let the person in.
+
+When requests are waiting, the tab shows a badge with how many are left to decide. Only people who manage members can approve.
+
+## Follow up on a pending invite
+
+The **Pending invites** tab lists everyone who has been invited but hasn't joined yet, with their **Role** and when the invite was **Last Sent**. Each invite shows a status:
+
+| Status | What it means |
+|---|---|
+| **Pending** | The invitation still works. The person hasn't accepted it yet. |
+| **Expired** | The invitation ran out before the person accepted it. |
+| **Needs recovery** | The invitation can no longer be used. |
+
+Hover over an invite to see its actions:
+
+- **Send again** sends the invitation again. For an **Expired** or **Needs recovery** invite, you confirm first and the person gets a new invitation. Their role stays the same.
+- **Cancel** withdraws the invite.
+
+You can also invite the same email again with **Invite Members**. If the earlier invitation has expired or can no longer be used, Dataleap sends a new one. You only get an error if the person has already joined, or if their invite is still **Pending**. Use **Send again** for that.
+
+## Change someone's roles
+
+Every member has at least one organization role. It decides what they can do in Workspace Settings. What each role allows is on [Roles](/admin/roles).
+
+<Tabs>
+  <Tab title="Free, Pro, and Max">
+    Click the person's cell in the **Role** column and choose **Admin** or **Member**.
+  </Tab>
+  <Tab title="Enterprise">
+    Someone can hold several roles and gets the most access any of them gives. Click their cell in the **Role** column, tick the roles they should hold, and close the list to save. Someone with no role ticked is a Member. **Owner** can't be combined with other roles: ticking it clears the rest, and ticking another role clears **Owner**.
+
+    After the change, a message confirms the new roles, such as "Elena Rossi now holds Admin and Finance analyst". Click **Undo** in it to go back.
+  </Tab>
+</Tabs>
+
+<Frame caption="On Enterprise plans, the Role list shows every predefined role except Member, plus your custom roles, as checkboxes.">
+  <img src="/images/admin-members-roles.png" alt="On the Members page, one member's Role cell is open, showing Admin and Finance analyst. The list has Owner, Admin, Finance admin, and Security reviewer under Predefined, and Finance analyst and Support lead under Custom, each with its description. Admin and Finance analyst are ticked." />
+</Frame>
+
+On Enterprise plans, members can also get roles from a [group](/admin/groups-and-scim).
+
+### Who can change what
+
+- **Owners** can give anyone any role, custom roles included.
+- **Admins** can give and remove the **Admin**, **Finance admin**, and **Member** roles. They can't give or remove **Security reviewer** or custom roles, and they can't change or remove an **Owner**.
+- Nobody can change their own role or remove themselves.
+
+## Confidential agents
+
+On Enterprise plans, Owners and Security reviewers see what agents did, including tool input and output, on [Integration Activity](/admin/integration-activity). The **Can create confidential agents** switch "allows members to keep tool activity private on their personal and team agents."
+
+Only Owners can turn the switch on or off. For how a confidential agent works, see [Integration Activity](/admin/integration-activity).
+
+## Remove a member
+
+<Steps>
+  <Step title="Start">
+    Hover over the person's row and click **Remove**.
+  </Step>
+  <Step title="Confirm">
+    Type their email under **Type the email to confirm** and click **Remove member**.
+  </Step>
+</Steps>
+
+The person loses access immediately. Their Personal accounts leave every team with them, and team agents that used them lose those tools and triggers. Their personal agents are turned off, and team agents they owned have no owner until someone picks one. See [What happens when you leave](/share/share-an-agent#what-happens-when-you-leave) and [Manage Agents](/admin/manage-agents).
+
+<AccordionGroup>
+  <Accordion title="Why can't I change someone's role?">
+    Your role can't give or take that role. Admins can't change Owners, Security reviewers, or custom roles, and nobody can change their own role. Ask an Owner.
+  </Accordion>
+  <Accordion title="Why is Invite Members refused?">
+    Your organization's identity provider manages who is a member. Add the person there instead.
+  </Accordion>
+</AccordionGroup>

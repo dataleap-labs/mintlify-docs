@@ -1,0 +1,107 @@
+---
+title: "Custom Integrations"
+description: "Custom integrations bring your organization's own MCP servers and HTTP APIs to agents as tools."
+---
+
+Beyond the built-in integrations, you can give agents your own tools. The **Custom integrations** page ("Connect your own MCP servers and APIs so agents can use them.") has two sections: **MCP servers** and **APIs**.
+
+<Note>
+  Available on Enterprise plans. Owners, Admins, and custom roles with **Integrations** set to **Manage** add and change custom integrations. Security reviewers, and custom roles with **Integrations** set to **View**, can look at the page.
+</Note>
+
+Open it from **Workspace Settings** > **Custom Integrations** (under **Integrations**).
+
+<Frame caption="The Custom integrations page: your MCP servers and your APIs, each with its own add button.">
+  <img src="/images/admin-custom-integrations.svg" alt="The Custom integrations page with an MCP servers list and an APIs list, showing tool counts, connections, credential types, and enabled or disabled status" />
+</Frame>
+
+Once added, a custom integration works like any other: [Integrations & Permissions](/admin/integration-permissions), [Tool Requests](/admin/tool-requests), and [Integration Activity](/admin/integration-activity) all apply. Members find it in the **Workspace** group of **Supported Apps**. See [Use MCP Servers in Agents](/mcp/use-mcp-servers).
+
+Your organization looks after its custom integrations, not Dataleap. Members see "Managed by your workspace admins" on them, and when a tool fails they're told that problems are fixed by your workspace admins.
+
+## MCP servers
+
+**MCP servers** lists the remote MCP servers that give agents their tools, with each server's **Server Name**, **Last synced** and tool count, **Connections**, and **Status** (**Enabled** or **Disabled**).
+
+### Add an MCP server
+
+<Steps>
+  <Step title="Enter the URL">
+    Click **Add MCP server**, enter the **Server URL**, and click **Continue**. Dataleap checks how the server signs in and picks a matching credential option.
+  </Step>
+  <Step title="Name it and choose credentials">
+    Enter a **Name** and an optional **Description**, then choose **Credentials** (see the table below).
+  </Step>
+  <Step title="Fetch and check the tools">
+    For a Bearer token, click **Fetch Tools**, then **Create Server**. For OAuth, click **Create Draft**, then **Connect Account** to sign in once, and **Import Tools**. Dataleap marks each tool as read or write. If it can't tell, it asks you to classify the unclear tools with **Mutation mode**: **Read** or **Write**.
+  </Step>
+</Steps>
+
+| Credentials | How members connect |
+|---|---|
+| **OAuth (automatic)** | Members sign in with their own account. The server supports Dynamic Client Registration, so you enter no client ID or secret. Offered only when the server supports it. |
+| **Members sign in with OAuth** | Members sign in with their own account through an OAuth app you set up. Pick the **OAuth provider** and enter its **Client ID** and, if needed, **Client secret**. Add the callback URL the dialog shows to your OAuth app. Snowflake, NetSuite, and Front come with setup hints. |
+| **Members provide Bearer token** | Each member enters their own token when they connect. You enter a test token to fetch the tools. |
+| **Workspace provides Bearer token** | You enter one **Workspace Bearer token**, stored for all members. |
+
+With a Bearer token, you can add **Connection headers** with **Add Header**. For each header, pick a **Value source**:
+
+- **Member input**: members enter the value when they connect.
+- **User email**: Dataleap fills in the signed-in member's email.
+- **Fixed value**: you enter one value for everyone.
+
+If you stop before an OAuth server's tools are imported, it stays in the list as **Draft**. Choose **Resume setup** in its row menu to finish.
+
+### Keep a server's tools up to date
+
+Dataleap keeps a server's tools in sync with the server. It checks every day, and again when your agents use the server.
+
+- New tools, and changed descriptions, parameters, and server instructions, apply on their own. A new tool reaches no agent until it's granted to that agent, like any other tool.
+- A tool the server stops listing is hidden from agents ("No longer listed, hidden from agents"). It keeps its permissions and comes back if the server lists it again.
+- If the server suddenly lists far fewer tools, Dataleap changes nothing and marks the server for review. Its status shows **Changes paused. Review** or **Review missing tools**.
+- If the daily check fails three days in a row, the status shows **Check failing**. **No working connection** means no saved sign-in to the server works.
+- Admins get an email after each applied change. Owners of agents that lose a tool get an email too. Agents keep running without the tool.
+
+Choose **Change log** in a server's row menu to see every change by day. When a server needs review, click **Review updates**.
+
+To apply changes yourself, choose **Resync** in the row menu and click **Preview resync**. Dataleap reads the server's current tools with your credentials, used only for this resync, and shows new, changed, and removed tools with how many agents use them. Click **Apply resync**. Only a resync deletes tools the server no longer lists; the button then reads **Apply and delete** with the number of tools.
+
+### Edit, disable, or delete a server
+
+The row menu also has:
+
+- **Edit**: change the name and description. The URL and credentials can only change while the server has no connections, and changing them imports the tools again. They're locked for OAuth servers.
+- **Disable** / **Enable**: a disabled server is hidden from new connections, and existing agent tool calls fail until you enable it again.
+- **Delete**: removes the integration and its connections immediately.
+
+## APIs
+
+If your organization has its own HTTP API with an OpenAPI spec, you can turn it into agent tools without building an MCP server first. Click **Add API** and work through four steps:
+
+<Steps>
+  <Step title="Spec">
+    Enter the **Spec URL**, or choose **Paste spec** and paste it in, then click **Load spec**. Swagger 2.0, OpenAPI 3.0, and OpenAPI 3.1 work, as JSON or YAML. A pasted spec isn't stored, so you paste it again whenever you resync.
+  </Step>
+  <Step title="Connection">
+    Pick a **Credential type**: **OAuth2 client credentials**, **API key in a header**, **API key in a query parameter**, **Basic authentication**, or **Bearer token**. Enter one credential for the whole organization, list the **Allowed hosts** agents may call, and test it. The secret is write-only: you can replace it later, but nobody can view it again.
+  </Step>
+  <Step title="Tools">
+    Choose which operations agents may call. Describe what agents should do with the API and click **Suggest with AI** for a proposed selection with names and descriptions, or pick operations yourself. Check each tool's name, description, and read or write mode before you continue.
+  </Step>
+  <Step title="Review">
+    Give the API a **Name**, a **Description**, and optional **Notes for agents**, such as how paging works or where IDs come from. Then click **Create API integration**.
+  </Step>
+</Steps>
+
+Members never see the credential. When an agent needs the API, they connect through a **Connect** dialog that asks for no secret, because your admins manage it.
+
+Each API has its own page with **Tools**, **Connection**, and **Settings** tabs, where you edit tools, test or replace the credential, and check the spec for changes.
+
+<AccordionGroup>
+  <Accordion title="Why don't members see a new tool on our MCP server?">
+    New tools reach no agent until they're granted. Members' agents ask for the tool like any other, and your rules on [Integrations & Permissions](/admin/integration-permissions) apply. If the server isn't listed at all, check that it's **Enabled**.
+  </Accordion>
+  <Accordion title="Can I change a server's URL?">
+    Only while it has no connections. Otherwise, add a new server with the new URL.
+  </Accordion>
+</AccordionGroup>
