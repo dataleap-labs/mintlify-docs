@@ -1,30 +1,7 @@
-# Dataleap Docs
+# Archived: the Dataleap docs moved to tahoe
 
-This repository contains the end-user documentation site for Dataleap, built with Mintlify.
+**Don't edit this repository.** The public docs at https://docs.dataleap.ai now live in the tahoe repo, in the [`public-docs/`](https://github.com/dataleap-labs/tahoe/tree/main/public-docs) folder, with this repository's full history (moved Nov 30 2026, dataleap-labs/tahoe#1393).
 
-## Development
-
-Install the Mintlify CLI if you do not already have it:
-
-```bash
-npm i -g mint
-```
-
-Run the local preview:
-
-```bash
-mint dev
-```
-
-Useful checks:
-
-```bash
-mint broken-links
-mint validate
-```
-
-## Structure
-
-- `docs.json` configures the site navigation and branding.
-- `*.mdx` files define the docs pages.
-- `images/` stores static assets used in documentation.
+- Mintlify deploys `public-docs/` from tahoe `main`, so docs changes go live when `staging` is promoted.
+- Docs PRs target tahoe `staging`. See `public-docs/README.md` and `public-docs/CONTRIBUTING.md` there.
+- The pages here, including `changelog.mdx`, are frozen at the move and are already out of date.
