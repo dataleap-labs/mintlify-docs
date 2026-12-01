@@ -28,7 +28,6 @@
           {
             "group": "Introduction",
             "pages": [
-              "index",
               "introduction/philosophy",
               "introduction/getting-started"
             ]

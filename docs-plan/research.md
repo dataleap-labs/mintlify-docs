@@ -32,7 +32,7 @@ Terminology reminders (AGENTS.md, CLAUDE.md): "integration", never "connected ap
 
 ```
 Introduction
-├── (home)                       index.mdx                         ← index.mdx (cards updated to new groups)
+├── (no home page: removed 2026-11-30 by Jan; the root redirects to the first page, Dataleap's Philosophy)
 ├── Dataleap's Philosophy        introduction/philosophy.mdx       ← introduction/what-is-dataleap.mdx + core of build/shape-agent-behavior.mdx
 └── Getting Started              introduction/getting-started.mdx  ← introduction/getting-started.mdx
 Agents
