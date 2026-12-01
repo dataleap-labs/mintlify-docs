@@ -25,19 +25,21 @@
 - Use "knowledge" for uploaded reference files attached to an agent
 - Use "instructions" for how an agent should behave
 - Use "workflow" only when the UI uses that label or when describing a template's workflow
-- Use "team" for shared group features; do not replace it with "workspace" unless the UI says "workspace"
+- Use "team" for shared group features. Use "Workspace" only for the admin area as a whole (the UI entry is **Workspace Settings**); never use it as a synonym for team
 - Use "usage" and "credits" the way the product UI does
 - Do not use the internal product codename "Tahoe" in end-user docs
 
 ## Style preferences
 
-- Use active voice and second person ("you")
+`STYLE_GUIDE.md` defines the page template and voice (modeled on the Langdock docs). The rules below are the short version.
+
+- Use active voice and second person ("you"). When the product acts, the subject is "Dataleap"; never write "we"
 - Keep sentences concise — one idea per sentence
-- Use sentence case for headings
+- Use Title Case for page titles and sidebar labels, and sentence case for headings inside a page
 - Bold for UI elements: Click **Settings**
 - Code formatting for file names, commands, paths, and code references
 - Start with the user's goal, then explain how to do it
-- Prefer task-based page titles and headings such as "Connect integrations" or "Inspect a run"
+- Keep page titles short: a noun or verb + noun, such as "Triggers" or "Build an App"
 - Match UI capitalization exactly for product labels such as **New Agent**, **Agents**, **Templates**, **Usage**, **Integrations**, **Knowledge**, **Workflow**, **Runs**, and **Settings**
 - Prefer concrete product actions over abstract feature descriptions
 - Avoid marketing language, hype, and claims that are not visible in the product
