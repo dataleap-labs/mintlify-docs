@@ -1,0 +1,27 @@
+---
+title: "Developer Overview"
+sidebarTitle: "Overview"
+description: "Work with Dataleap from outside the app: from an AI client through the MCP server, or from your own scripts through the Dataleap API."
+---
+
+Most work in Dataleap happens in an agent's chat. You can also reach Dataleap from outside the app in two ways. Each uses its own kind of key, and each key acts as someone different.
+
+| | MCP server | Dataleap API |
+|---|---|---|
+| **What it's for** | Working with Dataleap from an AI client such as Claude Code | Scripts and services, such as a nightly cost export or a SIEM |
+| **Key** | A personal **MCP key** you create in **Settings** > **MCP** | An **API key** an admin creates on the **API Keys** page in **Workspace Settings** |
+| **Acts as** | You, with exactly the access you have in the app | Your organization, limited to the key's scopes |
+| **What it can do** | Chat with your agents, create agents, and check runs. Admins can add scopes for their admin areas | Read cost, usage, agent, run, and compliance data. The API is read-only |
+| **Plan** | Every plan | Enterprise |
+
+Both use the same host for every region:
+
+```
+https://api.dataleap.ai
+```
+
+Send the key as a bearer token in the `Authorization` header. The key itself tells Dataleap which region your organization's data lives in.
+
+<Note>
+  Treat both keys like passwords. An MCP key expires after the period you choose when you create it, and you can revoke it in **Settings** > **MCP** at any time.
+</Note>
