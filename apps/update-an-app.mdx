@@ -1,0 +1,83 @@
+---
+title: "Update an App"
+description: "Change an app by asking its agent in chat; each change is published as a new version at the same address."
+---
+
+You change an app the same way you built it: in the agent's chat. There is no code editor and no publish button. Your agent edits the app, checks it, and publishes a new version: **v2**, **v3**, and so on. The address stays the same, so the link you sent keeps working.
+
+<Note>
+  You need **Can edit** or **Can manage** on the agent to change its app.
+</Note>
+
+## Ask for a change
+
+Describe what should change, in the agent's chat:
+
+- "Add a column for the account owner and sort by close date."
+- "Rename the Approve button to Mark as done."
+- "Add a filter for region at the top."
+
+While it publishes, the chat shows **Publishing app version...** and then **App version published**.
+
+## Point at what should change
+
+On a computer, **Request edits** lets you click the part of the app you mean instead of describing where it is.
+
+<Steps>
+  <Step title="Turn on Request edits">
+    Click **Workflow** in the top right of the agent, open the **App** tab, and click **Request edits** in the toolbar. The app shows "Click anything to request an edit".
+  </Step>
+  <Step title="Click a part of the app">
+    Click the button, table, or text you want changed. Describe the change under **What should change?** and click **Add**. The request is added to the chat box. Add more requests the same way.
+  </Step>
+  <Step title="Send the requests">
+    Click **Send** in the app, or send the message from the chat box. Your agent works on the requests.
+  </Step>
+</Steps>
+
+One message holds up to 5 requests. **Request edits** appears when you use a mouse or trackpad.
+
+## Drafts and published versions
+
+As soon as your agent starts editing, the app runs as a draft. When your agent publishes, the draft becomes the next version.
+
+<Warning>
+  **Everyone sees changes while they are being made.** Everyone who opens the app sees the draft, not just you. When the agent publishes, everyone moves to the new version. If a draft gets no changes for 30 minutes, the app goes back to its last published version.
+</Warning>
+
+To see the app on the agent, click **Workflow** in the top right and open the **App** tab. It shows the app with a toolbar above it:
+
+<Frame caption="An app open in the App tab. The toolbar above it shows the published version, the app's name, Reload, Open in new tab, Analytics, and Share.">
+  <img src="/images/app-tab-toolbar.svg" alt="The App tab selected in an agent's side panel. A toolbar shows a v2 badge, the app name Conference radar, Reload, Open in new tab, and Analytics icons, and a Share button. Below it, the app shows its title, three headline figures, and an expandable question." />
+</Frame>
+
+| You see | What it means |
+|---|---|
+| **v3** | The published version people get |
+| **Draft · unpublished changes** | Your agent has changed the app since the last version. Everyone sees the draft. |
+| **Draft · starting…** | The draft is starting up |
+| **Draft · has an error** | The draft didn't start. Tell your agent in the chat, and it fixes the error. |
+| **Reload** | Loads the app again |
+| **Open in new tab** | Opens the app at its own address |
+| **Request edits** | Lets you click parts of the app and describe changes |
+| **Analytics** | Shows who uses the app. See [Share an App](/apps/share-an-app#see-who-uses-it). |
+| **Share** | Chooses who can open the app. See [Share an App](/apps/share-an-app). |
+
+If a build fails, nothing is published, and people keep getting the last version.
+
+## Go back to an earlier version
+
+Ask your agent, for example: "Restore the app to v2." It publishes the old version again as a new version.
+
+Restoring changes only the app. The agent's database keeps its current data. Apps aren't part of the agent's [Versions](/agents/versioning) tab, so restoring the agent doesn't change its app.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I edit the app's code myself?">
+    No. All changes go through the agent's chat. Describe the change, or point at it with **Request edits**.
+  </Accordion>
+  <Accordion title="Does a new version change the app's address?">
+    No. Every version is published at the same address, so links you already sent open the newest version.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,179 @@
+---
+title: "Teams"
+description: "A team is a shared space whose members own, build, and run agents together, so the agents keep running when one person leaves."
+---
+
+Some workflows do work for a whole team. Put those agents in a team. The team owns them, its members work on them together, and they keep running when one person leaves.
+
+<Frame caption="A team space: its own prompt box, and the team's agents, templates, and skills.">
+  <img src="/images/team-space.svg" alt="A team's page in Dataleap. The heading shows the team name, the number of members, and the number of connected integrations. Below are a prompt box for building a team agent and the Agents, Templates, and Skills tabs, with the team's agents as cards that show their integrations, triggers, and an Enabled switch." />
+</Frame>
+
+## Personal or team
+
+| Space | What it's for |
+|---|---|
+| **Personal space** | Your own agents, for experiments and your own productivity. Nobody else sees them unless you [share them](/share/share-an-agent). |
+| **Team space** | Agents the team owns. It has its own prompt box (agents you build there are team agents from the start), its own **Agents**, **Templates**, and **Skills** tabs, its own accounts, and, on Enterprise plans, its own weekly [budget](/agents/budgets). |
+
+## Who can do what in a team
+
+| Who | On the team's agents |
+|---|---|
+| Team members | **Can edit** by default: they can chat with every team agent, change how it works, and see its runs and everyone's chats. |
+| The agent's owner | **Owner** on that agent: everything **Can manage** allows. Whoever creates a team agent, or moves one into the team, starts as its owner. See [The owner of an agent](/share/share-an-agent#the-owner-of-an-agent). |
+| Team admins | Always **Can manage** on every team agent. They also add members and rename or delete the team. |
+
+People with **Can manage** can [change what the team gets](/share/share-an-agent#keep-a-team-agent-to-a-few-people) on one agent: **Can use**, **Can ask for access**, or hidden from the team. They can also share a team agent with people outside the team.
+
+## Create a team
+
+Any member of your organization can create a team. You become its team admin.
+
+<Steps>
+<Step title="Start a new team">
+
+In the sidebar, click **+** next to **Teams**. You can also open **All teams** and click **New Team**.
+
+<Frame caption="All teams lists the teams you're in, with their admins and member count.">
+  <img src="/images/teams-directory.svg" alt="The Teams page with a search box, a New Team button, and the Your teams list. Each row shows a team's name, its admins, and how many members it has." />
+</Frame>
+
+</Step>
+<Step title="Name it">
+
+Enter the team's name. If a team with a similar name already exists, Dataleap shows it, so you can ask to join that team instead of creating a second one.
+
+</Step>
+<Step title="Add members">
+
+Add colleagues under **Add Members**. You can also add people later.
+
+</Step>
+</Steps>
+
+<Note>
+  On Enterprise plans, an organization admin may need to approve a new team's budget before its agents can run. See [Budgets](/agents/budgets#team-budgets).
+</Note>
+
+## Join a team
+
+Open **All teams** in the sidebar. The page lists **Your teams** and **Other teams** in your organization. Click **Request to join** on the team you want, and say why. Every admin of that team gets an email and can approve it. A request closes after 14 days if nobody decides.
+
+A team admin can also add you directly.
+
+## Manage the team
+
+Open the team and click **Settings**. Under **Members**, team admins can:
+
+- Add members with **+**.
+- Make someone a team admin: open the **⋯** menu next to their name and choose **Make team admin**.
+
+Team admins rename or delete the team from the team's actions menu. A team's only admin can't leave it, so make someone else an admin first.
+
+## Accounts in a team
+
+A team's agents use two kinds of account:
+
+- A **Team account** belongs to the team. Any team agent can use it, and the team keeps it when the person who connected it leaves.
+- A **Personal account** is a member's own account, added to the team. An agent can use its tools only after the account's owner approves them, and the team loses it when that person leaves.
+
+When you connect an account for a team, Dataleap asks **Who can use it?**, and your answer sets the kind. See [Integrations](/agents/integrations) for how to choose and how to approve the tools an agent asks for.
+
+## Move an agent into a team
+
+When a personal agent turns into team work, move it. The team then owns the agent, with its chats, runs, and setup. You need **Can manage** on the agent.
+
+<Steps>
+<Step title="Choose Move to team">
+
+Open the agent's actions menu and choose **Move to team**. Pick one of your teams.
+
+</Step>
+<Step title="Review what changes">
+
+Before you confirm, Dataleap lists what the move changes:
+
+- **Your own accounts** stay yours. They're added to the team, so the agent keeps using them. Other team agents need your approval to use them. A personal Slack account is the exception: it comes off the agent, and the agent turns off.
+- **Other people's accounts** and **another team's accounts** stay with their owners and come off the agent. Their tools stop working and their triggers are deleted.
+- **Past chats and runs** become visible to the team. They may contain data from your accounts.
+- **The agent turns off** if anything is removed, or if no trigger is left: "Add a trigger, then turn it back on."
+- **Apps that call other agents** can only call agents in the same space. If an app calls another of your agents, move that agent too.
+
+Everything else comes along: chats, runs, files, database, triggers, versions, the app, and the weekly budget limit.
+
+</Step>
+<Step title="Move">
+
+Click **Move**. The setup chat gets a note that records the move and the steps to bring back anything that was removed.
+
+</Step>
+</Steps>
+
+You become the agent's [owner](/share/share-an-agent#the-owner-of-an-agent) in the team. From now on, the team's budget pays for the agent. Past spend stays with you.
+
+You can't move an agent while it's working. Stop what's running or let it finish, then check again.
+
+<Tip>
+  Want to keep your personal version too? Click **Duplicate** first, then move one of the two.
+</Tip>
+
+## Move a team agent to your personal space
+
+When a team agent should become yours, move it into your personal space. You need **Can manage** on the agent.
+
+<Steps>
+<Step title="Choose Move to personal">
+
+Open the agent's actions menu and choose **Move to personal**. The destination is always **Your personal space**.
+
+</Step>
+<Step title="Review what changes">
+
+<Frame caption="Moving a team agent to your personal space: who loses access, and which accounts are removed.">
+  <img src="/images/move-to-personal.svg" alt="The Move dialog with Move to set to Your personal space. Loses access lists a team member who had Can manage and the Engineering team, which had Can edit. Removed lists a Granola account with the reason: Engineering's Granola connection doesn't allow personal Agents. Buttons: Cancel and Move to personal." />
+</Frame>
+
+- **Loses access** lists the team and the people who can't open the agent after the move. People it was shared with directly keep their access.
+- **Removed** lists the accounts that come off the agent. A Team account comes off unless it can be used in personal agents. Other people's accounts come off too. Their tools stop working and their triggers are deleted.
+- **Your own accounts** stay on the agent.
+- **The agent turns off** if anything is removed, or if no trigger is left.
+
+People who keep access, and were added by name, keep at most **Can edit**. **Loses access** also lists those who drop from **Can manage** to **Can edit**. Other teams it was shared with keep **Can use**. The previous owner and the agent's creator lose their access, if they're someone other than you.
+
+</Step>
+<Step title="Move to personal">
+
+Click **Move to personal**. The setup chat gets a note with the steps to bring back anything that was removed.
+
+</Step>
+</Steps>
+
+The agent is now a personal agent you own, and only you manage it. It runs on your accounts, and it's turned off if you leave the organization.
+
+## Leave a team
+
+Open the team's **Settings** and click **Leave team**. If you're the team's only admin, you don't see **Leave team**. Make someone else an admin first.
+
+Your Personal accounts leave the team with you. Team agents stop using those accounts, and your triggers on those agents are removed. You also lose the access you had to the team's agents.
+
+If one of your personal agents uses one of the team's Team accounts, the account comes off that agent and the agent is turned off. The dialog doesn't list those agents.
+
+A Team account can come along if you connected it yourself with the email you use for Dataleap. The dialog lists it under **Team accounts that look like yours**, and nothing is chosen to start with. Choose the account and click **Continue**. Under **Take your accounts with you?**, check what changes, then click **Leave** and the team's name. The account becomes your Personal account, stays on your personal agents, and the team loses access.
+
+If you own any of the team's agents, the dialog lists them. Choose a new owner for each one. If there are several, you can hand them all to one person at once, and then change single ones. You can leave once every agent has a new owner. The new owners get an email and don't have to accept.
+
+When a team admin removes someone who owns agents, the admin chooses the new owners the same way. The team keeps its Team accounts, even ones that act as that person.
+
+<AccordionGroup>
+  <Accordion title="Who pays for a team agent?">
+    On Enterprise plans, the team's weekly budget, which all of its agents share. On Free, Pro, and Max plans, the workspace budget everyone shares. See [Budgets](/agents/budgets).
+  </Accordion>
+  <Accordion title="What happens to team agents when someone leaves?">
+    They stay with the team and keep running. Agents that person owned have no owner until someone with **Can manage** picks one, and that person's Personal accounts come off them. See [Hand over your agents when you leave](/share/share-an-agent#hand-over-your-agents-when-you-leave).
+  </Accordion>
+</AccordionGroup>
+
+{/* Sources:
+   Teams: dataleap-labs/tahoe PR #985 and follow-ups, agent move (ENG-994), ADRs 0084, 0098, 0099, 0144.
+   Re-read at tahoe main 9f6eaadc4 (2026-11-30): teams/$teamId/index.tsx, team-settings-sidebar.tsx, move-agent-plan.tsx, leave-team-dialog.tsx, leaving-accounts-cards.tsx, request-approval-dialog.tsx. */}

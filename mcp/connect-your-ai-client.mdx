@@ -1,0 +1,114 @@
+---
+title: "Connect Your AI Client"
+description: "Connect Claude Code or another MCP client to Dataleap with a personal MCP key that acts as you."
+---
+
+Dataleap has an MCP server, so you can work with Dataleap from an AI client such as Claude Code. From the client you can chat with your agents, create agents, turn them on or off, and check their runs without opening the app.
+
+The client connects with an **MCP key** that you create for yourself. The key acts as you, with your access.
+
+<Note>
+  Every member can create MCP keys, on every plan. Admin scopes are only offered to people with an admin role.
+</Note>
+
+## Create an MCP key
+
+<Steps>
+  <Step title="Open the MCP settings">
+    Open **Settings** and select **MCP**. Click **Create key**.
+  </Step>
+  <Step title="Name the key">
+    Under **Name**, enter something that tells you where the key is used, such as the client or the computer it's on.
+  </Step>
+  <Step title="Choose when the key expires">
+    Under **Expiration**, pick **30 days**, **90 days**, or **1 year**. The default is **90 days**. Every MCP key expires.
+  </Step>
+  <Step title="Copy the key">
+    Click **Create key**. Copy the key before you click **Done**. Dataleap shows it only once. If you lose it, create a new key and revoke the old one.
+  </Step>
+</Steps>
+
+If you have an admin role, the dialog also shows **Admin scopes**. Without scopes, the key can do everything a member can. Each scope adds one part of your admin role, such as reading every agent in the organization or changing budgets. The [Developer overview](/developer/overview) covers the scopes.
+
+<Warning>
+  Treat the key like a password. Anyone who has it can act in Dataleap as you. Don't commit it to a repository or paste it into a chat.
+</Warning>
+
+## Connect your client
+
+After you create a key, the dialog shows **Connect a client** with ready-to-paste setup for **Claude Code** and a **JSON config**, with your key already filled in.
+
+The server address is:
+
+```text
+https://api.dataleap.ai/v1/mcp
+```
+
+The client sends your key in the `Authorization` header as `Bearer <your MCP key>`. Replace `<MCP_KEY>` in the examples with your key.
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --transport http dataleap https://api.dataleap.ai/v1/mcp --header "Authorization: Bearer <MCP_KEY>"
+```
+
+```json JSON config (Cursor and other clients)
+{
+  "mcpServers": {
+    "dataleap": {
+      "type": "http",
+      "url": "https://api.dataleap.ai/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer <MCP_KEY>"
+      }
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+The client must be able to send the key in a header. Clients that only connect through an OAuth sign-in can't connect.
+
+## What the client can do
+
+The client acts as you. It can do what you can do in the app, with the same [roles on each agent](/share/share-an-agent), and nothing more. Dataleap checks your access again on every call. If your role changes, the key follows it. If you leave the organization, the key stops working.
+
+| Task | What you need |
+|---|---|
+| List your agents, their runs, and the apps they built | Nothing extra |
+| See your cost and token usage | Nothing extra |
+| Read your chat with an agent | **Can use** |
+| Read the agent's setup chat and its runs | **Can edit** |
+| Chat with an agent | **Can use**. To chat in the setup chat and change the agent, **Can edit** |
+| Create an agent, for yourself or a team | Nothing extra |
+| Turn an agent on or off | **Can edit** |
+| Delete an agent | **Can manage** |
+| See your teams and their members | Nothing extra |
+| Add or remove team members | Team admin of that team |
+
+When the client chats with an agent, it waits about 50 seconds for the reply. If the agent is still working, the client can check back for the reply later.
+
+Before the client deletes an agent, removes a team member, or turns off an agent you don't edit yourself, it shows what will happen and asks you to confirm.
+
+## Manage and revoke keys
+
+**Settings** > **MCP** lists your keys. Each one shows when it expires and when it was last used, or **Never used**. Its status is **Active**, **Expired**, or **Revoked**. Expired and revoked keys move to **Inactive**.
+
+To revoke a key, choose **Revoke** in its row and confirm with **Revoke key**. Clients that use the key stop working right away. You can't undo it.
+
+Each key works for up to 120 requests a minute.
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I connect ChatGPT or Claude.ai on the web?">
+    Not yet. Those connectors sign in with OAuth, and the Dataleap MCP server only accepts an MCP key in the `Authorization` header.
+  </Accordion>
+  <Accordion title="Does the client see more than I do in the app?">
+    No. The key acts as you, and Dataleap checks your access on every call. Admin scopes only add parts of an admin role you already have.
+  </Accordion>
+  <Accordion title="Is what the client does recorded?">
+    Yes. Every call through the MCP server is recorded in your organization's activity log with the key that made it. The record names the tool and the IDs it used, never your messages or the replies.
+  </Accordion>
+</AccordionGroup>

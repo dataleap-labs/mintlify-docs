@@ -1,0 +1,91 @@
+---
+title: "Triggers"
+description: "A trigger starts an agent's run on its own: on a schedule, when something happens in an integration, or when a webhook is called."
+---
+
+A trigger starts a run without you. The agent wakes up when its trigger fires, does its job, and stops. You set up and change triggers in the agent's chat: describe when the agent should run, and it sets the trigger up.
+
+To see an agent's triggers, open **Workflow** › **Triggers**. To start a run yourself, use **Run** on the agent page.
+
+## Trigger types
+
+The **Triggers** tab groups an agent's triggers under **Schedules**, **Events**, and **Chat**.
+
+| Type | The agent runs… | Good for |
+|---|---|---|
+| **Scheduled** | on a fixed cadence: hourly, daily, weekly | Digests, briefings, reports that are genuinely time-based |
+| **Event** | when something happens in an integration, such as a new email, a Slack message, or a meeting about to start | Reactive work: "when X happens, do Y" |
+| **Webhook** | when another system calls the agent's webhook URL | Systems that can send a request but have no integration. Copy the address with **Copy webhook URL**. |
+| **Chat** | when someone with **Can use** messages the agent | Agents that people use by talking to them. Who that is is managed in **Sharing**; see [Share an Agent](/share/share-an-agent). |
+
+Open a trigger to see its details. A schedule shows **Runs** and **Next run**. An event shows the **Account** it listens on, **When** it fires, and its **Filter**. A webhook shows its **URL**.
+
+## Pick the trigger
+
+Event triggers are often the best choice. The agent runs only when there is work, and it reacts right away. A schedule runs whether or not there is anything to do.
+
+Whatever the type, make the trigger as precise as possible.
+
+<Info>
+  **Example:** a meeting-briefing agent first ran on a daily 8 AM schedule. Weekend runs found nothing, and meetings booked during the day were missed. With an event trigger that fires 15 minutes before each meeting, it runs only when there is a meeting, always with fresh information.
+</Info>
+
+<Note>
+  **Cost example:** checking for new items on a tight schedule costs around $50 per month, because most runs find nothing. The same workflow with an event trigger costs around $0.50 per month. That is roughly 100x cheaper.
+</Note>
+
+## Make every trigger specific
+
+Use trigger conditions so the agent doesn't run on events that don't matter. Every event you filter out is a run you don't pay for.
+
+| Trigger | What happens |
+|---|---|
+| On any new email | Fires on everything and spends runs on noise. |
+| Filtered by sender, subject, and keywords | Only the relevant emails wake the agent. |
+
+Some schedules can't be made precise enough, such as one that checks for new orders. An Entry command can end those runs in code before the model starts. See [Deterministic Workflows](/agents/deterministic-workflows).
+
+## Use actions you already take
+
+A quick action in a tool you already use often makes a good event trigger:
+
+| Pattern | How it works |
+|---|---|
+| **Notion automations** | A property change, such as a status set to "Done", calls the agent. In Notion, create an automation that fires on the property edit. |
+| **Labels** | In Gmail, HubSpot, Jira, or an ATS, applying a label to an item starts the agent. |
+| **Any one-click action** | Status changes, checkboxes, tags: if it's one click in a tool you already use, it can start an agent. |
+
+## Approvals as triggers
+
+You can build a human approval step with triggers. The agent sets a field, status, or label and stops. A person changing that value is the event that starts the next step. See the human-in-the-loop section in [Your First Agent](/agents/your-first-agent).
+
+This hiring agent uses several triggers at once, including two Slack reactions as approvals (👍 advances the candidate, 👎 rejects):
+
+<Frame caption="One hiring agent, four triggers: a schedule, an application event, and two reaction-based approvals.">
+  <img src="/images/triggers-real-example.png" alt="An agent's trigger list showing a 30-minute schedule, an Application Submitted event, and two Slack Reaction Added triggers for thumbs up and thumbs down" />
+</Frame>
+
+## Turn an agent on or off
+
+The switch at the top of the agent page turns the whole agent on or off. It shows how many triggers the agent has, or **No triggers**. An agent without triggers can't be turned on: the switch says "Add a trigger to enable this agent".
+
+Dataleap turns an agent off in these cases:
+
+- **You duplicate an agent.** The copy keeps the original's schedules and its webhook, with a new webhook URL. Event triggers aren't copied. The copy starts turned off, so check its triggers before you turn it on. Otherwise it runs alongside the original.
+- **You move an agent to a team or to personal, and no trigger is left.** Add a trigger, then turn the agent back on. See [Teams](/share/teams).
+
+<Warning>
+  When an event source sends many events at once, such as a burst of webhook calls, don't count on every event starting a run. If your workflow can't miss an event, add a scheduled catch-up run.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Why didn't my agent run?">
+    Check that the agent is turned on, and that the trigger's filter matches the event. A filter that is too narrow never fires. See [Troubleshooting](/troubleshooting).
+  </Accordion>
+  <Accordion title="Can an agent have more than one trigger?">
+    Yes. An agent can combine schedules, events, a webhook, and chat. Each trigger starts its own run.
+  </Accordion>
+  <Accordion title="Do I set up triggers in the chat or in the Triggers tab?">
+    In the chat. Tell the agent when it should run, and it creates or changes the trigger. The **Triggers** tab shows what is set up.
+  </Accordion>
+</AccordionGroup>

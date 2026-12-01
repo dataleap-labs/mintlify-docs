@@ -1,71 +1,53 @@
 ---
 title: "FAQ"
-description: "The questions builders and admins actually ask — with short answers and where to go deeper."
+description: "Short answers to the questions builders and admins ask most, with links to the pages that go deeper."
 ---
 
-Real questions from Dataleap trainings and customer conversations, answered briefly. Each answer links to the page that goes deeper.
+Questions from Dataleap trainings and customer conversations. For something that's broken, see [Troubleshooting](/troubleshooting).
 
 ## Building and improving
 
 <AccordionGroup>
 
-<Accordion title="My agent times out or underperforms — what now?">
+<Accordion title="How do I know an agent is good, and how do I improve it?">
 
-Two things to try. If the workflow is **data-heavy and deterministic**, ask the agent *"Do you use [PTC](/scale/programmatic-tool-calling)?"* — batching the tool calls in a script often fixes both speed and cost. Otherwise, raise its [preset](/scale/sub-agents-and-intelligence-levels#model-tiers) one tier and test again — complex workflows sometimes need a bigger context window. The reverse also holds: if it runs well but feels expensive, try a tier lower and check the results stay good.
+Judge it on real work. Let it run, then read the results in **Runs**: every run with its [status](/agents/runs), output, duration, and cost. If a result is wrong, correct the run's status and tell the agent in its chat what should change.
 
-</Accordion>
-
-<Accordion title="How do we know an agent is actually good — and how do we improve it?">
-
-Judge it on real work, not on a benchmark. Run it against examples where you already know the right answer, and read the result in **Runs** — every execution with its [status](/build/check-your-runs), output, duration, and cost.
-
-When you change something, [versioning](/build/versioning) keeps the working state one restore away: run the new version on the same examples, compare, and keep whichever wins. If the output drifts, tighten its [instructions](/build/shape-agent-behavior) before you reach for a bigger model.
+[Versioning](/agents/versioning) keeps every working state one restore away, so you can change an agent without losing what worked. If the output drifts, tighten its [instructions](/agents/your-first-agent) before you reach for a bigger model.
 
 </Accordion>
 
 <Accordion title="An agent ran for hours. How do I check the result in minutes?">
 
-Start with the run, not with the work. Open **Runs** on the agent — each execution shows its [status](/build/check-your-runs), output, duration, and cost, so you see what came back before you check anything else. A **Degraded** or **Failed** run also tells you in one line what fell short.
+Start with the run. Open **Runs** on the agent: each run shows its [status](/agents/runs), output, duration, and cost. A **Degraded** or **Failed** run tells you in one line what fell short.
 
-If the result is mostly numbers, ask for a [dashboard](/scale/dashboards) and scan one page instead of a wall of text. To confirm what the agent actually touched in your systems, admins have every tool call in [Integration Activity](/admin/connected-apps-management).
+If the result is mostly numbers, ask the agent to build an [app](/apps/build-an-app) that shows them on one page. To see which tools the agent called in your systems, admins have every tool call in [Integration Activity](/admin/connected-apps-management#integration-activity).
 
 </Accordion>
 
 <Accordion title="Do I have to set up sub-agents or programmatic tool calling myself?">
 
-No. Describe the problem — Dataleap architects the system for you, including [sub-agents](/scale/sub-agents-and-intelligence-levels) and [PTC](/scale/programmatic-tool-calling) where they help. Your job is a clear goal, not a system diagram. The one nudge worth knowing: if a deterministic, data-heavy agent feels slow or expensive, ask it *"Do you use PTC?"* — it will rethink its structure.
+No. Describe the job, and Dataleap structures the agent for you, including [sub-agents](/agents/models-and-cost) and [programmatic tool calling](/agents/deterministic-workflows) where they help. If a data-heavy agent feels slow or expensive, ask it "Would PTC make sense here?"
 
 </Accordion>
 
 <Accordion title="How do I teach agents our data structure and metric names?">
 
-Two ways. Ad hoc: open the relevant page in your data tool (e.g., Snowflake), copy the URL into the chat, and add a short description of how the data is structured. Durable: create an [org-wide skill](/scale/skills#share-a-skill) that defines your metrics once — what each one means and what it's called in the data — and every agent anyone builds uses the same definitions.
+Two ways. For one agent: open the relevant page in your data tool, paste its URL into the chat, and describe how the data is structured. For everyone: create an org-wide [skill](/agents/skills) that defines your metrics once, what each one means and what it's called in the data. Every agent that uses the skill works from the same definitions.
 
 </Accordion>
 
-<Accordion title="What's the file upload limit — and how do I work with bigger files?">
+<Accordion title="Knowledge or a skill: which one do I use?">
 
-Uploads are capped at **50 MB** — the same limit for a chat attachment and a [Knowledge](/build/add-knowledge) document. For anything bigger, don't upload at all — just **link the file**: connect the app where it already lives (SharePoint, Google Drive, OneDrive, …) and let the agent access it there. That handles files of any size. For reference documents an agent should use permanently, see [Add knowledge](/build/add-knowledge).
+[Knowledge](/agents/add-knowledge) is context for one agent: the documents and facts it works from. A [skill](/agents/skills) is a reusable part of an agent, such as your pricing method or report format, that many agents use and that you update in one place.
 
-</Accordion>
-
-<Accordion title="Knowledge or a skill — which one do I use?">
-
-[Knowledge](/build/add-knowledge) is context for one agent: the documents and facts it should work from. A [skill](/scale/skills) is a procedure or standard — your pricing method, your report format — that many agents follow, and that you update in one place.
-
-Rule of thumb: a document is knowledge, a rule that should hold everywhere is a skill.
-
-</Accordion>
-
-<Accordion title="Can agents read text from images or scanned documents?">
-
-Yes — OCR is a [built-in tool](/introduction/what-is-dataleap#anatomy-of-an-agent), along with web search, transcription of voice memos, image generation, and webhooks. No setup needed.
+A document is knowledge. A rule that should hold everywhere is a skill.
 
 </Accordion>
 
 <Accordion title="I copied an agent. Will it start running on its own?">
 
-No. A copy carries the original's [triggers](/build/triggers), but they arrive **disabled**. Reconfigure them for the copy's job before you switch them on — otherwise the copy fires alongside the original.
+No. A copy starts turned off. It carries the original's schedule and webhook triggers, so check that they fit the copy's job before you turn it on. Otherwise the copy runs alongside the original. See [Triggers](/agents/triggers).
 
 </Accordion>
 
@@ -75,17 +57,22 @@ No. A copy carries the original's [triggers](/build/triggers), but they arrive *
 
 <AccordionGroup>
 
-<Accordion title="How do I make my agents more cost-efficient?">
+<Accordion title="How do I make my agents cost less?">
 
-Your costs split into **chat costs** (building — high at first, zero once the agent is done) and **run costs** (every execution). For run costs, the levers in order of impact: use [event triggers instead of schedules](/build/triggers), ask your agent *"Would [PTC](/scale/programmatic-tool-calling) make sense here?"* for data-heavy deterministic work, [dial the model tier down](/scale/sub-agents-and-intelligence-levels#model-tiers) once the agent is proven, and pre-filter data at the source. Full picture: [Credits & usage](/admin/credits-and-usage).
+Costs split into **chat costs** (building and talking to the agent) and **run costs** (every run). For run costs, these help most: use [event triggers instead of schedules](/agents/triggers), let Dataleap move mechanical steps into [code](/agents/deterministic-workflows), keep the run preset on Basic once the agent works, and filter data at the source. See [Models and Cost](/agents/models-and-cost).
 
 </Accordion>
 
 <Accordion title="Can we cap what people spend?">
 
-Yes, and the caps that actually stop a run are the weekly ones. Admins set a **weekly member budget** per person — resolved user → team → org default, most specific wins — and a **weekly team-agent budget** shared by every agent on a team. Both are hard caps, which is also your answer to a run that goes off the rails.
+Yes. All of these limits are weekly, and each one stops runs when it's reached:
 
-The monthly organization figures on the same page are for monitoring: passing one doesn't block anything. [Credits & usage](/admin/credits-and-usage) has both, plus the levers that make agents need fewer credits in the first place.
+- A **personal budget** for each member.
+- A **team budget** shared by all agents of a team.
+- A **Weekly Budget Limit** on a single agent.
+- On Enterprise plans, an **Organization spending limit**. When it's reached, runs and chats are paused for everyone until the weekly reset, unless an organization admin raises it.
+
+See [Budgets](/agents/budgets) for what members see, and [Credits & usage](/admin/credits-and-usage) for how admins set them.
 
 </Accordion>
 
@@ -101,48 +88,45 @@ It depends on how much they should be able to change:
 
 | They should | Share it as |
 |---|---|
-| Talk to it, never edit it | [Share the agent](/share/share-an-agent) with **Can use** — each person gets their own chat |
+| Talk to it, never edit it | [Share the agent](/share/share-an-agent) with **Can use**. Each person gets their own chat. |
 | Help you build it | [Share the agent](/share/share-an-agent) with **Can edit** |
+| Use what it built, without the agent | [Share its app](/apps/share-an-app) |
 | Clone it and adapt their copy | [Template](/share/templates) |
-| Run the identical process, unchanged | [Locked template](/share/locked-templates) — only the owner edits, and updates reach every clone |
-
-[When to share what](/share/when-to-share-what) is the full decision table.
+| Run the same process, unchanged | [Locked template](/share/templates). Only the owner edits, and updates reach every clone. |
 
 </Accordion>
 
 <Accordion title="Who owns an agent after it's shared?">
 
-Whoever holds the space it lives in. [Sharing an agent](/share/share-an-agent) never changes its owner: an agent in your personal space stays yours, whoever you share it with. **Move to team** [moves it into a team](/share/team-spaces#move-an-agent-into-a-team), and then the team owns it.
+Sharing never changes the owner. An agent in your personal space stays yours, whoever you share it with.
 
-A [locked template](/share/locked-templates) stays with its owner — clones follow the owner's updates, but each clone runs on its user's own connections and credentials. Admins can see the owner of every agent in the per-agent list under [Analytics](/admin/credits-and-usage).
-
-</Accordion>
-
-<Accordion title="How do teams manage and distribute their own skills?">
-
-Every [skill](/scale/skills) has a reach: personal, team, or org-wide. A team space has its own **Skills** tab, so a business unit maintains its own standards without touching anyone else's, and publishes org-wide only what genuinely applies to everyone.
-
-Distribution is the same mechanism: change the skill once, and every agent that uses it follows from the next run.
+A team agent has one **Owner**, who is always a member of the team. Whoever creates the agent, or moves it into the team, starts as owner. The owner can hand it over with **Make owner**. See [Share an Agent](/share/share-an-agent) and [Teams](/share/teams).
 
 </Accordion>
 
-<Accordion title="How do we avoid two people building the same agent twice?">
+<Accordion title="How do teams manage their own skills?">
 
-Share early and visibly: proven agents go into the [team space](/share/team-spaces) or become [templates](/share/templates) teammates can clone, and shared standards become [skills](/scale/skills). Many teams pair this with a short weekly or biweekly champions sync — who's building what, with clear ownership per workflow.
+Every [skill](/agents/skills) is personal, shared with a team, or shared with the whole organization. A team keeps its own standards as team skills and shares org-wide only what applies to everyone.
 
-</Accordion>
-
-<Accordion title="What happens to my agents when I'm on vacation — or leave the company?">
-
-Agents in your personal space depend on you and your accounts. For workflows others rely on, use **Move to team** to [move them into a team](/share/team-spaces#move-an-agent-into-a-team): the team owns them, team members see their runs and history, and they keep running when you leave. Connect them with [Team accounts](/share/connected-accounts), because your Personal accounts leave the team with you.
-
-[Hand over agents when you leave](/share/hand-over-agents) walks through it step by step.
+Change a skill once, and every agent that uses it follows from its next run.
 
 </Accordion>
 
-<Accordion title="Where do I find a dashboard again later?">
+<Accordion title="How do we avoid two people building the same agent?">
 
-Through its link. There is no library of dashboards to browse, so keep the link — or the chat it came from. If other people need it, [share the page](/scale/dashboards#share-your-dashboard) instead of sending the file around.
+Share proven agents early: put them in a [team](/share/teams), or turn them into [templates](/share/templates) teammates can clone. Shared standards become [skills](/agents/skills). Many teams add a short regular sync on who's building what, with one owner per workflow.
+
+</Accordion>
+
+<Accordion title="What happens to my agents when I'm away, or leave the company?">
+
+Agents in your personal space depend on you and your accounts. For workflows others rely on, use **Move to team**: the team keeps the agent, its members see its runs and history, and it keeps running when you leave. Connect it with a Team account, because your Personal account leaves with you. See [Integrations](/agents/integrations) and [Share an Agent](/share/share-an-agent).
+
+</Accordion>
+
+<Accordion title="Where do I find an app again later?">
+
+On the agent's **App** tab, or through the app's own address. Bookmark the address, or share the app with the people who need it from its **Share** dialog. See [Share an App](/apps/share-an-app).
 
 </Accordion>
 
@@ -154,37 +138,26 @@ Through its link. There is no library of dashboards to browse, so keep the link 
 
 <Accordion title="How do we let people build freely without risking core systems?">
 
-Put the guardrails on the tools, not on the people. Admins allow or block [each tool of each integration](/admin/connected-apps-management) — they are grouped into read-only and write, so it is visible which ones can act in your systems. Whole integrations can be moved to **Restricted**, usable only on request, and those requests are approved or rejected in one click.
+Put the guardrails on the tools, not on the people. Admins allow or block [each tool of each integration](/admin/connected-apps-management), and members ask for blocked tools with a request that an admin approves or rejects.
 
-Two layers underneath: the [org-wide system prompt](/admin/users-and-roles#organization-defaults) applies rules like PII handling to every agent automatically, and team agents use [Team accounts](/share/connected-accounts), which belong to the team. A team agent can use someone's Personal account only after that person approves the tools it asks for. Every tool call in the organization lands in **Integration Activity**.
+Two more layers: the [org-wide system prompt](/admin/users-and-roles#organization-defaults) applies rules like PII handling to every agent, and team agents use Team accounts, which belong to the team. A team agent can use someone's Personal account only after that person approves the tools it asks for. Every tool call in the organization is recorded in **Integration Activity**.
 
 </Accordion>
 
-<Accordion title="Can we switch off skill or dashboard creation?">
+<Accordion title="Can we switch off skill or app creation?">
 
-There is no on/off switch for either, and neither reaches your systems on its own: a skill is written instructions, and a dashboard is a page built from data the agent could already read.
+There is no switch for either, and neither reaches your systems on its own. A skill is written instructions. An app uses the agent's integrations, so it can only do what the agent can.
 
-What you do govern is the access underneath — which [tools agents can use](/admin/connected-apps-management), who a [skill](/scale/skills) is shared with, and who can open a [dashboard](/scale/dashboards#share-your-dashboard).
+What you govern is the access underneath: which [tools agents can use](/admin/connected-apps-management), who a [skill](/agents/skills) is shared with, and who can open an [app](/apps/share-an-app). Admins can also disable org-shared skills.
 
 </Accordion>
 
 <Accordion title="Who can see what my agent did?">
 
-Everyone with **Can edit** or **Can manage** on an agent sees its **Runs** and everyone's chats with it, including the chats of people with **Can use**. People with **Can use** see only their own chat. In a [team space](/share/team-spaces), team members have **Can edit** on team agents by default, so the team sees their runs and history.
+Everyone with **Can edit** or **Can manage** on an agent sees its **Runs** and everyone's chats with it, including the chats of people with **Can use**. People with **Can use** see only their own chat. On a team agent, what the team sees depends on its general access in the **Share** dialog. See [Share an Agent](/share/share-an-agent).
 
-Admins see it organization-wide: every tool call in [Integration Activity](/admin/connected-apps-management), and cost and run counts per agent in Analytics.
+Admins see it organization-wide: every tool call in [Integration Activity](/admin/connected-apps-management#integration-activity), and cost and runs per agent in Analytics.
 
 </Accordion>
 
 </AccordionGroup>
-
-<CardGroup cols={2}>
-  <Card title="Your first agent" icon="sparkles" href="/build/your-first-agent">
-    Ready to build? Start here.
-  </Card>
-  <Card title="Credits & usage" icon="chart-line" href="/admin/credits-and-usage">
-    All the cost levers in one place.
-  </Card>
-</CardGroup>
-
-{/* Sources: real Q&A from customer Level 2 workshops (Jul 2026 transcripts); enterprise question list reviewed Aug 2026 */}

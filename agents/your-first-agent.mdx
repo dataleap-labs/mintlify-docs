@@ -1,0 +1,146 @@
+---
+title: "Your First Agent"
+description: "Build an agent by describing the job in chat, then make it reliable through instructions, checkpoints, and feedback."
+---
+
+One chat is one agent. You describe the job, Dataleap builds the agent, and everything after that happens in the same chat: refining it, connecting integrations, and giving feedback.
+
+## Build from a prompt
+
+<Steps>
+<Step title="Describe the job">
+
+In the prompt box on **Home**, describe the outcome you want. If you know exactly what you need, be precise. If not, ask Dataleap to interview you:
+
+> "Ask me questions so you understand thoroughly what I need."
+
+Answering questions is easier than writing a spec. Attach supporting files if you have them.
+
+</Step>
+<Step title="Answer the questions">
+
+Dataleap asks about inputs, outputs, and edge cases. Answer all of them. This is where the agent gets the context it needs.
+
+</Step>
+<Step title="Connect what it needs">
+
+Dataleap tells you which integrations the workflow needs. An **Activate connections** card lists them, and you confirm with **Approve all** or **Approve**. See [Integrations](/agents/integrations).
+
+</Step>
+<Step title="Test it once">
+
+Run the agent and check the output against what you expected.
+
+</Step>
+<Step title="Let it run">
+
+When the output looks right, turn the agent on and let it work. You refine it from real results.
+
+</Step>
+</Steps>
+
+The setup chat starts on the **Pro** model tier, and you can switch to **Expert**. **Basic** isn't offered for setup. See [Models and Cost](/agents/models-and-cost).
+
+## Write a good first prompt
+
+- Describe one job, not a list of unrelated tasks.
+- Name the source of truth the agent should use.
+- State the final output you want.
+- Add an example if the format matters.
+
+## What instructions contain
+
+Dataleap writes the agent's instructions from your conversation. You can read them under **Workflow** › **Instructions**. Complete instructions cover four parts:
+
+| Part | What it covers |
+|---|---|
+| **Job to be done** | What this agent is responsible for, and by implication what it isn't. |
+| **Inputs** | What the agent receives: the messages, records, files, or events it works from. |
+| **Outputs** | The format, tone, and structure of what it produces. Add an example if the format matters. |
+| **Constraints** | What the agent must not do: systems it shouldn't touch, decisions it shouldn't make alone, content it shouldn't produce. |
+
+When the agent behaves inconsistently, one of these parts is usually vague. Describe the change in chat, and the agent updates its own instructions.
+
+## Add a human checkpoint
+
+Don't let an agent take irreversible actions without a human review step. For example, have it create email drafts instead of sending emails. You review the draft and send it yourself. When you trust the output, you can remove the checkpoint. The same pattern works for posting messages, updating records, or deleting anything.
+
+<Warning>
+  An agent without a checkpoint sends, posts, or changes something the moment it runs. Have it draft first, let a person approve, and then let it complete the action.
+</Warning>
+
+One way to build an approval: the agent sets a field, status, or label, and a person's change of that value starts the next step. See [Triggers](/agents/triggers).
+
+## Show, don't just tell
+
+The more context you give, the better the result. Instead of "the output looks off", attach a screenshot and say exactly what to change: "make the headers bold, keep the emojis, and split the text into short paragraphs."
+
+Screenshots, reference posts, style guides, images, and links all help.
+
+## Type while the agent is working
+
+You don't have to wait for the agent to finish before you type again. While it works and you have something typed, a menu next to the send button offers two ways to send:
+
+| Option | Shortcut | What happens |
+| --- | --- | --- |
+| **Send now** | **Enter** | Your message joins the work already running. The agent picks it up after the step it's on, and nothing restarts. |
+| **Queue message** | **⌘ + Enter** (**Ctrl + Enter** on Windows) | Your message waits in a queue and is sent on its own when the current work finishes. |
+
+The option you pick decides what **Enter** and the send button do. Holding **⌘** or **Ctrl** always queues.
+
+### Work with the queue
+
+The queue appears above the message box as soon as it holds something. Its header reads **Queue · N of 10**: up to ten messages at once, counting any you already sent into the running work. When it's full, the menu shows **Queue is full**.
+
+<Frame>
+  <img src="/images/chat-queue-tray.png" alt="The queue shown above the message box" />
+</Frame>
+
+Messages are numbered in the order they will be sent. Each has three actions:
+
+| Action | What it does |
+| --- | --- |
+| **Send now** | Sends that message into the running work instead of waiting its turn. |
+| **Edit** | Puts the message back in the message box so you can change it. |
+| **Discard** | Removes the message. |
+
+The queue sends one message at a time, when the current work finishes or fails. If a message can't be sent, it stays at the top and holds the rest back until you **Retry** or discard it.
+
+<Note>
+  The queue lives in your browser, for this chat. It survives a page reload and is shared between tabs in the same browser, but it doesn't follow you to another browser or device.
+</Note>
+
+When someone else's message is being worked on, you see "{Name}'s message is being worked on. Yours sends next."
+
+## A tour of the agent page
+
+The agent's chat is on the left. The **Workflow** button opens a side panel with these tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Workflow** | The agent's setup in three sub-tabs: **Triggers** (what starts it), **Instructions** (how it behaves), and **Tools** (the integrations and built-in tools it can use). |
+| **App** | The web app the agent hosts, if it has one. See [Build an App](/apps/build-an-app). |
+| **Storage** | The agent's **Knowledge** files and its **Database**. See [Add Knowledge](/agents/add-knowledge) and [Database](/agents/database). |
+| **Usage** | What the agent costs, split into runs and chat. See [Budgets](/agents/budgets). |
+| **Versions** | Every saved change to the setup, with **Restore to this version**. See [Versioning](/agents/versioning). |
+
+Next to the tabs, **Runs** lists every run and **Run** starts one by hand. See [Runs](/agents/runs).
+
+With **Can use** on an agent, you see only **Workflow** and **App**. See [Share an Agent](/share/share-an-agent).
+
+## Improve it from real runs
+
+When a result isn't what you wanted, say in the same chat what was wrong and what it should have been. You don't need to open any settings.
+
+Every correction is saved and applies to every run after it. The first version might disappoint you; a new coworker also needs time to learn your preferences.
+
+Every run gets a status, such as **Success**, **Degraded**, or **Failed**. [Runs](/agents/runs) explains each status and how to correct one that's wrong.
+
+<CardGroup cols={2}>
+  <Card title="Integrations" icon="plug" href="/agents/integrations">
+    How connections work when Dataleap asks for them.
+  </Card>
+  <Card title="Triggers" icon="bolt" href="/agents/triggers">
+    Decide what starts the agent.
+  </Card>
+</CardGroup>

@@ -1,0 +1,111 @@
+---
+title: "Budgets"
+description: "A budget is the weekly amount you, your team's agents, or a single agent can spend before runs and chats stop until the reset."
+---
+
+Every run and every chat with an agent costs credits. Budgets cap that spend per week. When a budget is used up, the agents it covers stop until it resets.
+
+<Note>
+  Personal and team budgets are available on Enterprise plans. On Free, Pro, and Max plans, everyone in the workspace, and every team agent, shares one weekly workspace budget. The weekly limit on a single agent works on every plan.
+</Note>
+
+## Which budget pays
+
+On Enterprise plans, who pays depends on who owns the agent, not on who uses it.
+
+| Agent | Paid from |
+|---|---|
+| Your personal agent | Your weekly budget. This includes other people's chats with it when you've shared it with **Can use**. |
+| A team agent | The team's weekly budget, which all of the team's agents share. |
+
+When an agent [moves to a team](/share/teams#move-an-agent-into-a-team) or back to you, past spend stays with whoever paid it. Only new spend goes to the new owner.
+
+## Your weekly budget
+
+On Enterprise plans, your weekly budget comes from the most specific setting an admin made:
+
+1. A budget set for you personally.
+2. Otherwise, the largest budget of the teams you're in.
+3. Otherwise, the organization's default budget.
+
+Only an admin can change it. There's no request button for your own budget, so ask an admin of your organization to raise it.
+
+### See what you've spent
+
+- **Activity** in the sidebar, on the **Cost** tab: your weekly budget, a chart of your chat and run costs, and what each of your agents costs. Click **View Details** to open the same budget in your settings.
+- **Settings** › **Usage**: **Budget usage** and when it resets.
+- Your profile menu: how much you've used and when it resets.
+
+<Frame caption="The Cost tab: your weekly budget, your teams' budgets, and the usage chart.">
+  <img src="/images/activity-cost.png" alt="The Activity Cost tab showing $10.12 of a $25.00 weekly budget used, budget cards for three teams, and a chart of chat and run costs for the week" />
+</Frame>
+
+From 80% of your budget, **Home** shows a pill with how much you've used.
+
+### When your budget is used up
+
+- A dialog says "You've hit your weekly limit" and when your credits reset.
+- A message you send to an agent isn't sent: "Not sent. The weekly budget is used up."
+- Scheduled and triggered runs of your agents are skipped. Dataleap emails you: "Agent run skipped: Credit quota exceeded".
+
+Everything starts again when the budget resets.
+
+## Team budgets
+
+On Enterprise plans, a team's agents share one weekly budget. Your teams' budgets show on the **Cost** tab, below your own. To see a team's spend, switch from **Your agents** to that team.
+
+A team budget can be in one of these states:
+
+| State | What it means |
+|---|---|
+| **Waiting for budget approval** | A new team needs an organization admin's approval before its agents can run. |
+| **No team budget yet** | The team's agents can't run until an organization admin sets a weekly budget. |
+| **Team budget nearly used up** | The team has used 80% or more of its budget. |
+| **Team budget used up** | The team's agents can't run until the budget resets. |
+
+Team admins can click **Request more budget** (or **Request budget** when the team has none yet) and enter an amount. In a team without an admin, any member can. Every organization admin gets an email and can approve it. While the request waits, the person who sent it can click **Withdraw request**. Other members see which team admins to ask.
+
+## Limit what one agent can spend
+
+You can give a single agent a weekly limit, so one busy agent can't use up your whole budget. You need [**Can edit**](/share/share-an-agent) on the agent.
+
+<Tabs>
+  <Tab title="On the agent">
+    Open the agent's **Usage** tab. Next to **Weekly run budget**, click **Add budget**, enter an amount, and click **Save**. To change or remove it, use **Edit budget** or **Remove budget**.
+  </Tab>
+  <Tab title="In Activity">
+    On the **Cost** tab, keep **Your agents** selected and find the agent in **Agent List**. Hover over its row, click the pencil in **Weekly Budget Limit**, enter an amount, and click the check mark. To remove the limit, click the trash icon.
+  </Tab>
+</Tabs>
+
+An agent without a limit shows **Unlimited**.
+
+<Frame caption="Agent List: two agents have a weekly limit, and two are Unlimited.">
+  <img src="/images/activity-agent-list.png" alt="The Agent List table with the Weekly Budget Limit column showing $10.00 and $3.00 for two agents and Unlimited for the other two" />
+</Frame>
+
+The agent's runs and the paid calls its [app](/apps/build-an-app) makes count toward the limit. Building the agent in its setup chat doesn't count.
+
+From 80%, the agent page shows "Weekly budget almost reached". At the limit, it shows "Weekly budget exceeded", and the agent's runs and chats stop until the reset. Your own weekly budget still applies on top.
+
+## See what one agent costs
+
+The agent's **Usage** tab shows **Total cost**, **Runs cost**, **Chat cost**, **Number of runs**, **Avg cost per run**, and **Avg tool cost per run**, for the period you pick. You need **Can edit** to open it.
+
+To lower what an agent costs, see [Models and Cost](/agents/models-and-cost) and [Deterministic Workflows](/agents/deterministic-workflows).
+
+## Organization spending limit
+
+On Enterprise plans, an organization admin can set a weekly spending limit for the whole organization. When the organization reaches it, runs and chats are paused for everyone, whatever is left in personal, team, or agent budgets. You see "Organization limit reached" and the day it lifts. An organization admin can raise the limit.
+
+<AccordionGroup>
+  <Accordion title="Why did my agent stop running?">
+    One of the budgets that covers it is used up: yours, the team's, the agent's own weekly limit, or the organization's spending limit. Check the **Cost** tab in **Activity**, then the agent's **Usage** tab. See [Troubleshooting](/troubleshooting).
+  </Accordion>
+  <Accordion title="Do other people's chats with my agent count against my budget?">
+    Yes. When you share a personal agent with **Can use**, their chats with it are paid from your budget. On Enterprise plans, move the agent into a [team](/share/teams) to have the team's budget pay instead.
+  </Accordion>
+  <Accordion title="When does a budget reset?">
+    Every week. **Settings** › **Usage** and your profile menu show when yours resets.
+  </Accordion>
+</AccordionGroup>

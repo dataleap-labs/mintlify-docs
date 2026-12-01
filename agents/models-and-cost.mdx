@@ -1,0 +1,85 @@
+---
+title: "Models and Cost"
+description: "A model preset sets how capable, and how expensive, the model behind an agent's setup chat, its runs, and its sub-agents is."
+---
+
+Every agent uses a model in two places: the setup chat, where you build and refine it, and its runs. You pick the model with a **preset**. Higher presets are more capable and cost more: a higher tier can cost 3–4x as much as the one below it.
+
+## Presets
+
+<Frame caption="The model selector: Basic, Pro, Expert, or Customize.">
+  <img src="/images/admin-models-member-selector.png" alt="The model selector in the chat bar showing Basic, Pro, Expert, and Customize" />
+</Frame>
+
+| Preset | Use it for |
+|---|---|
+| **Basic** | Runs. The fastest and most cost-efficient preset, and the default for runs. Not available in the setup chat. |
+| **Pro** | Building. New agents start their setup chat on **Pro**. Also for runs that need more than **Basic**. |
+| **Expert** | Building complex workflows, and runs that still struggle on **Pro**. |
+| **Customize** | A specific model and its **Effort**, instead of a preset. |
+
+Admins decide which model each preset uses and which models appear under **Customize**. See [Models](/admin/models).
+
+## Where to set it
+
+| What | Where |
+|---|---|
+| The setup chat | The model selector in the chat bar |
+| Runs (the main agent) | **Workflow** › **Instructions**, on the **Main agent** |
+| A sub-agent | **Workflow** › **Instructions** › **Subagents**, on that sub-agent |
+
+## Pick a preset by evidence
+
+Build on **Pro** or **Expert**, then let the agent run on **Basic**. Change the run preset only when the runs give you a reason:
+
+- **Runs work fine:** keep **Basic**, the cheapest way to run the agent. If you raised the preset earlier, try lowering it again.
+- **Runs miss information or time out:** raise the preset to **Pro**, then to **Expert** if needed, and check the next runs.
+
+An agent that pulls from many sources may need a higher preset, because a smaller model can't hold everything the workflow touches. When the work is data-heavy and follows fixed rules, moving it into code is often the better fix. See [Deterministic Workflows](/agents/deterministic-workflows).
+
+## Sub-agents
+
+For some jobs, Dataleap splits an agent into a main agent and **sub-agents**. The main agent breaks the job apart, hands parts to sub-agents, and combines the results, all in one run. Dataleap does this on its own, typically for batch work (the same task many times), large amounts of intermediate data, or phases that each need their own instructions. You don't create or manage sub-agents.
+
+<Frame caption="One run, a main agent and its sub-agents.">
+  <img className="block dark:hidden" src="/images/subagents-light.svg" alt="Diagram: a main agent delegating to three sub-agents — research, copywriting, and a scraper called fifty times" />
+  <img className="hidden dark:block" src="/images/subagents-dark.svg" alt="Diagram: a main agent delegating to three sub-agents — research, copywriting, and a scraper called fifty times" />
+</Frame>
+
+An agent's sub-agents are listed under **Workflow** › **Instructions** › **Subagents**, each with its own preset. A sub-agent belongs to its agent. Behavior that several agents should share belongs in a [skill](/agents/skills).
+
+## Chat costs and run costs
+
+An agent's costs come from two places. The agent's **Usage** tab shows both, as **Chat cost** and **Runs cost**.
+
+- **Chat costs** come from the setup chat while you build and refine the agent. They are high at the start and drop to zero once the agent is finished, unless it has an [app](/apps/build-an-app) that people use. When someone uses the app and it calls an integration that costs credits, that counts as a chat cost for the agent's owner, not for the person using the app.
+- **Run costs** come from every run. They recur, so this is where the levers below matter.
+
+## Ways to lower run costs
+
+| Lever | Effect |
+|---|---|
+| [Event triggers instead of frequent schedules](/agents/triggers) | The agent runs only when there's work. An event trigger can cost about 100x less than a tight schedule. |
+| [An Entry command](/agents/deterministic-workflows) | A script ends runs that have nothing to do before the model starts, so those runs have no model cost. |
+| [Programmatic tool calling](/agents/deterministic-workflows) | Scripts do the mechanical work inside a run, 30–80% cheaper. |
+| Model presets | **Pro** or **Expert** to build, **Basic** to run; raise the preset only when runs struggle. |
+| Clear instructions | Fewer iterations per run, so fewer credits. |
+| Filter at the source | Filter in the source system, such as a database view or an email filter, so the agent reads less data. |
+
+To cap spend, see [Budgets](/agents/budgets).
+
+## When a model is retired
+
+If a model you picked under **Customize** is being retired, the model selector shows a **Retiring** badge. Hover it to see which model the agent switches to, and when. On that date Dataleap moves the agent to the new model; you don't need to do anything. Afterwards the selector shows "Updated from" and the old model's name. An agent on **Basic**, **Pro**, or **Expert** stays on its preset. See [When Dataleap retires a model](/admin/models#when-dataleap-retires-a-model).
+
+<AccordionGroup>
+  <Accordion title="Why can't I pick Basic in the setup chat?">
+    Building an agent needs stronger judgment than running it, so the setup chat offers **Pro** and **Expert** only. **Basic** is for runs.
+  </Accordion>
+  <Accordion title="Can I add or remove sub-agents?">
+    No. Dataleap decides when an agent uses sub-agents. You can change a sub-agent's preset under **Workflow** › **Instructions** › **Subagents**.
+  </Accordion>
+  <Accordion title="Why don't I see a model under Customize?">
+    Admins choose which models are available in your workspace. Ask an admin to enable it on **Models**.
+  </Accordion>
+</AccordionGroup>

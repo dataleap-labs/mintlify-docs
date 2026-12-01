@@ -1,0 +1,149 @@
+---
+title: "Skills"
+description: "A skill is a reusable part of an agent: define a standard once, such as your ICP, your pricing methodology, or a report format, and every agent that needs it follows it."
+---
+
+<Frame caption="One skill, written once, used by every agent that needs it. Update the skill, and all three follow.">
+  <img className="block dark:hidden" src="/images/skill-shared-light.svg" alt="Diagram: three agents side by side — Lead Qualifier, Outreach Writer, Pipeline Report — each with the same ICP Definition skill as a building block in its workflow" />
+  <img className="hidden dark:block" src="/images/skill-shared-dark.svg" alt="Diagram: three agents side by side — Lead Qualifier, Outreach Writer, Pipeline Report — each with the same ICP Definition skill as a building block in its workflow" />
+</Frame>
+
+## What makes a good skill
+
+| Use a skill to | Example |
+|---|---|
+| Encode knowledge | Your Ideal Customer Profile, so every agent qualifies leads the same way. |
+| Standardize a method | Your pricing methodology, applied the same way by every agent that prices anything. |
+| Define your data | What each metric or field means, and what it's called in your systems. |
+| Standardize outputs | How a report is structured and worded. |
+| Keep a design | The look of your documents and apps. |
+
+When you type the same definition or procedure into a second agent, make it a skill.
+
+Inside, a skill is a set of clear instructions:
+
+<Frame caption="A skill from the inside: the ICP Scoring Methodology.">
+  <img src="/images/skill-example-icp.png" alt="An open skill showing the ICP Scoring Methodology with scoring criteria tables and an Edit dropdown offering Edit in Chat and Edit Manually" />
+</Frame>
+
+## Create a skill
+
+<Tabs>
+<Tab title="From an agent's chat">
+
+When one part of an agent you built is reusable, tell Dataleap in the agent's chat: *"Create a skill out of the scoring logic for new candidates."* It drafts the name, description, and instructions from what you built, and saves the skill once you confirm.
+
+The agent decides who else gets the skill. A skill created through a personal agent stays private to you. A skill created through a [team agent](/share/teams) is still yours, but it's shared with that team as **Can edit**, so teammates can use it and refine it.
+
+You can also ask for a script, a template, or a long reference document. The agent adds them as [bundled files](#bundled-files).
+
+<Frame caption="One sentence in the agent's chat, and the reusable part becomes a skill.">
+  <img src="/images/skills-create-in-chat.png" alt="A chat where the user asks to create a skill out of the scoring logic and Dataleap drafts the Candidate Scoring Model skill" />
+</Frame>
+
+</Tab>
+<Tab title="From the Skills section">
+
+Open **Skills** in the sidebar, click **Add Skill**, and choose **Create in Chat**, **Create Manually**, or **Import Skill**.
+
+<Frame caption="Add Skill: create in chat, write it manually, or import a skill file.">
+  <img src="/images/skills-add-skill-menu.svg" alt="The Add Skill dropdown with the options Create in Chat, Create Manually, and Import Skill" />
+</Frame>
+
+Skills you create here start private.
+
+</Tab>
+</Tabs>
+
+<Tip>
+  A skill's instructions can be up to 256 KB, but every rule costs tokens on every run that loads the skill. Keep the instructions lean, and move long reference material into a [bundled file](#bundled-files) that the agent reads only when it needs it.
+</Tip>
+
+## Use a skill
+
+Agents don't pick skills on their own. Reference the skill when you build or refine an agent:
+
+> "When it comes to pricing, use the *Pricing Methodology* skill."
+
+From then on, that step runs on the skill's definition. When the method changes, update the skill once, and every agent that uses it follows.
+
+## Share a skill
+
+A skill can reach three levels:
+
+| Level | Who can use it |
+|---|---|
+| Personal | Only you. New skills start here, unless you create them through a team agent. |
+| Team | Everyone in a [team](/share/teams), with **Can view and use** or **Can edit**. |
+| Org | Everyone in your organization, with **Can view and use**. Use this for company-wide standards, such as metric definitions. |
+
+To share a skill, open it, open its actions menu, and choose **Share**. You can also share with individual people. The **Skills** section lists your own skills under **Your Skills**, and skills others shared with you under **Shared With You**.
+
+Your workspace admin can turn off skills shared with the whole organization. See [Models](/admin/models).
+
+## Import and export skills
+
+### Import a skill
+
+In **Skills**, click **Add Skill** and choose **Import Skill**. Drop a file onto the dialog or click **Browse files**. Dataleap accepts `.md`, `.zip`, and `.skill` files, including an Agent Skills ZIP exported from another platform.
+
+**Review Skill Import** shows the **Name**, **Description**, **Bundled Files**, and **Instructions** it found. Fix the name or description if needed. Skill names must be unique. Click **Import Skill** to save.
+
+| Limit | Maximum |
+|---|---|
+| Upload size | 30 MB, both as sent and unpacked |
+| Files in one bundle | 100, including the skill's instructions file |
+| One bundled file | 25 MB |
+| The skill's instructions | 256 KB |
+
+An upload over a limit is refused with a message that names the limit. A larger file shows "File is too large. The maximum is 30 MB."
+
+### Export a skill
+
+Open the skill, open its actions menu, and choose **Export**. You get a ZIP with the instructions and bundled files, in the Agent Skills format.
+
+### Replace a skill's contents
+
+Open the skill, click **Edit**, and choose **Upload**. **Upload Skill Content** accepts the same files as an import. You need edit access to the skill.
+
+<Frame caption="Edit: rewrite the skill here, take it to chat, or upload a file that replaces it.">
+  <img src="/images/skills-upload-menu.svg" alt="The Edit dropdown on a skill page with the options Edit, Edit in Chat, and Upload" />
+</Frame>
+
+Under **Replace Skill Contents**, Dataleap lists the bundled files your upload doesn't include. Click **Replace Contents** to apply it.
+
+<Warning>
+  Replacing swaps the whole skill. Bundled files missing from your upload are removed. Export the skill first if you want a backup.
+</Warning>
+
+## Bundled files
+
+A skill can carry files next to its instructions. On the skill's page, they're under **Other Files**, with each file's path and size. The agent sorts them into three folders:
+
+| Folder | What goes there |
+|---|---|
+| `scripts/` | Helpers the agent runs instead of working the same logic out again. |
+| `references/` | Longer documentation the agent reads only when it needs it. |
+| `assets/` | Templates and files the workflow uses. |
+
+You can download any bundled file, and edit Markdown files in place if you have edit access. To add or remove files, upload new contents, or ask the agent in chat:
+
+> "Add this report template to the *Pricing Methodology* skill, and point the instructions at it."
+
+The agent shows the name, description, instructions, and the resulting list of bundled files, and waits for your approval.
+
+<Warning>
+  Read the file list before you approve. A file missing from it is removed from the skill.
+</Warning>
+
+## Hand over your skills
+
+Skills you own are deleted when you leave your organization, even if a team agent uses them. Before you leave, export each skill others need. A teammate imports it, shares it with the team, and asks the team's agents to use the new copy.
+
+<Note>
+  Skills and knowledge are different. [Knowledge](/agents/add-knowledge) gives one agent documents and facts to read. A skill is a procedure that many agents can reuse.
+</Note>
+
+{/* Sources: scale/skills.mdx and share/hand-over-agents.mdx § Hand over your skills, re-read at tahoe 9f6eaadc4.
+   Sharing roles: frontend/src/routes/(app)/skills/-components/skill-sharing-dialog.tsx:51-57; tabs: skills/index.tsx:135-136;
+   team-agent sharing: backend/runtime/tools/internal_tools/user_skill_authoring_tool.go:43; limits: backend/service/skillbundle/codec.go:30-37. */}

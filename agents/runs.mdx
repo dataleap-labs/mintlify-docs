@@ -1,0 +1,111 @@
+---
+title: "Runs"
+description: "A run is one time an agent does its job; each run gets a status that says whether it did the job."
+---
+
+Every time a trigger fires or someone starts the agent, Dataleap records a run. The agent's **Runs** list shows each one with its status, so you can tell which runs did their job and which need a look.
+
+## Run statuses
+
+A finished run shows one of four statuses. A run that is still going shows **Running**, and a run someone stopped shows **Stopped**.
+
+| Status | In the **Runs** list | What it means | What to do |
+| --- | --- | --- | --- |
+| **Success** | Green check | The run did its job. A run that correctly found nothing to do, such as no new emails, is a success too. | Nothing. |
+| **Degraded** | Yellow warning | The main result arrived and is usable, but a smaller part fell short: an FYI wasn't sent, optional details are missing, or a few non-critical items were skipped. | Read the reason. If that part matters to you, tell the agent in chat. |
+| **Failed** | Red cross | The main result is missing or wrong. For example, a connection or permission problem blocked the work, the run stopped early, something went to the wrong place or went out twice, or the agent reported results that didn't happen. | Open the run and read the reason. Fix the cause, such as reconnecting an integration, or tell the agent in chat what it should have done. |
+| **Completed** | Grey check | The run finished, but it has no status yet. | If you need to know now, look at the output yourself. |
+
+A **Degraded** or **Failed** run comes with a one-line reason, such as *A connection, permission or quota problem blocked the work.* You see it in the **Runs** list and when you open the run.
+
+## Open a run
+
+Open a run from the **Runs** list to see everything the agent did, step by step. The top shows the run's status, its **Cost** (hidden when the run cost nothing), how long it took, and when it was **Triggered at**. Use **Newer run** and **Older run** to step through the list, and **Back to runs** to return.
+
+If a run failed, see [Troubleshooting](/troubleshooting) for the common causes.
+
+## Check all your agents at once
+
+Open **Activity** in the sidebar. The **Runs** tab counts runs as **Success**, **Degraded**, or **Failed** for each agent and each day, so you can see which agents have problems without opening each one. The number on the tab is the number of runs that were **Degraded** or **Failed**.
+
+<Frame caption="The Runs tab, with run counts per day and per agent.">
+  <img src="/images/activity-runs.png" alt="The Activity Runs tab with 167 Success, 6 Degraded, and 2 Failed runs, a chart of runs per day, and the Agent Activity table with each agent's owner, success rate, run count, and last run" />
+</Frame>
+
+The tab includes an agent if you have [**Can edit** or **Can manage**](/share/share-an-agent) on it. Agents where you have **Can use** aren't included.
+
+At first, the tab shows **All agents** and **Last 7 days**. Use the two filters at the top to change that:
+
+- In the agent filter, pick **Your agents** to see the agents that aren't in a team, or pick a team to see its agents. The filter lists the teams whose agents had runs in the date range.
+- In the date filter, pick **Last 7 days**, **Last 14 days**, or **Last 30 days**. To choose your own dates within the last 30 days, pick **Custom range…**.
+
+Some runs don't have the status **Success**, **Degraded**, or **Failed**. The tab counts them as follows:
+
+- A **Completed** run counts as **Success**.
+- A chat that someone with **Can use** has with an agent counts as **Success**.
+- A run that was stopped or hasn't finished doesn't count.
+
+### Find out what went wrong
+
+Click an agent in **Agent Activity** to open its panel. The panel shows the agent's success rate, its recent runs, and the reason for its latest **Degraded** or **Failed** run.
+
+Click a run to open its panel. The panel shows the run's status, cost, and duration, and an excerpt of its log. For a **Degraded** or **Failed** run, it also shows the reason.
+
+<Frame caption="The panel of an agent with failed runs, with Fix error at the bottom.">
+  <img src="/images/activity-agent-panel.png" alt="The Runs tab with a panel open for the Invoice matcher agent, marked Failing. The panel shows 28 runs, an 89% success rate, the reason for the failure, runs per day, recent runs, and the Fix error button." />
+</Frame>
+
+If the run is **Failed**, or the agent had a **Failed** run in the date range, click **Fix error** at the bottom of the panel. The agent's chat opens with a message that asks the agent what went wrong and how to fix it. The message isn't sent yet. Send it, then fix the problem with the agent in the chat.
+
+To go to the agent, click **Open agent**. To go to the run, click **Open run**. If the panel shows **Fix error**, the link is the icon next to it.
+
+### See failed runs on Home
+
+If an agent had a **Failed** run in the last 7 days, **Home** shows a notice under the prompt box. The notice names an agent that failed and gives the reason. If other agents failed too, it says how many. If no reason is available, it says only how many agents failed.
+
+Click **Review** to open **Activity** with only the **Failed** runs listed. If the notice names the only agent that failed, that agent's panel opens too. If you dismiss the notice, it stays hidden until there's a new failure.
+
+## Correct a run's status
+
+If a run got the wrong status, for example **Failed** for something you meant it to do, you can change it. You need [**Can edit**](/share/share-an-agent) on the agent, and the run has to be finished.
+
+<Steps>
+<Step title="Open the run">
+
+In the agent's **Runs** list, open the run.
+
+</Step>
+<Step title="Pick the right status">
+
+Next to **Status**, click **Change**, then choose **Mark as Success**, **Mark as Degraded**, or **Mark as Failed**. The menu leaves out the status the run already has.
+
+<Frame caption="The Change menu on a run marked Success.">
+  <img src="/images/run-status-change-menu.svg" alt="A run's Status row showing Success, Confirm, and Change, with the Change menu open on Mark as Degraded and Mark as Failed" />
+</Frame>
+
+</Step>
+<Step title="Say why">
+
+Write what was intended and why, then click **Save**. A reason is required and can be up to 500 characters.
+
+</Step>
+</Steps>
+
+The run now shows the status you picked, in the **Runs** list and everywhere else it appears. Your reason becomes its one-line reason, followed by *Corrected by* and your name.
+
+Later runs of the same agent in the same situation get that status too, so describe the situation in your reason, not just this one run. A later run that got its status this way shows a one-line reason that explains why, even when it's a **Success**. Later runs can take up to a day to pick up a new correction.
+
+To change your mind, click **Change** again. **Edit reason** lets you rewrite the reason, and **Remove correction** puts back the status the run had before.
+
+If a run's status is right, click **Confirm** next to it. The run keeps its status and shows *Confirmed by* and your name. **Remove confirmation** in the **Change** menu undoes it.
+
+You can also do this in the agent's chat: tell the agent which run got the wrong status and why, and it corrects the status for you.
+
+<AccordionGroup>
+  <Accordion title="Does a run that found nothing to do count as a failure?">
+    No. A run that correctly found nothing to do, such as no new emails, is a **Success**.
+  </Accordion>
+  <Accordion title="Why don't I see some agents in Activity?">
+    The **Runs** tab lists only agents where you have **Can edit** or **Can manage**. Agents where you have **Can use** aren't included.
+  </Accordion>
+</AccordionGroup>

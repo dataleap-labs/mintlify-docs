@@ -1,103 +1,134 @@
 ---
 title: "Templates"
-description: "Turn any agent into a template teammates can clone — and adapt to their own needs."
+description: "A template is a copy of an agent that others deploy as their own agent, with their own accounts and data."
 ---
 
-A template is the IKEA manual of your agent: others clone the skeleton, connect their own credentials, and adapt it freely. Your original stays untouched.
+A template lets others start from an agent you've proven. Each person who deploys it gets their own agent, connects their own accounts, and runs it in their own work. Your agent stays untouched.
 
-## Open vs. locked at a glance
+## Open or locked
 
-| | **Open template** | **[Locked template](/share/locked-templates)** |
+There are two kinds of template.
+
+| | **Template** | **Locked Template** |
 |---|---|---|
-| Clone & run | ✅ | ✅ |
-| Adapt instructions | ✅ fully editable | ❌ only placeholders |
-| Owner updates reach existing clones | ❌ new deploys only | ✅ all clones, instantly |
-| Best for | letting others make it their own | standardizing one process at scale |
+| Deploy and run | Yes | Yes |
+| Change the instructions | Yes, fully | No, only the placeholders you mark |
+| Your later updates reach existing copies | No, only new deploys | Yes, every copy |
+| Use it when | People should adapt the workflow to their own work | Many people must run the identical process |
 
-This page covers open templates — the right choice for most use cases. For admin-controlled standardization, see [Locked templates](/share/locked-templates).
+Most templates are open. See [Locked templates](#locked-templates) for when to lock one.
 
 ## Create a template
 
+You need **Can manage** on the agent, and the agent needs instructions.
+
 <Steps>
-<Step title="Click Share on your agent">
+<Step title="Open the Template tab">
 
-From any agent, hit **Share** — a copy of your agent becomes the template, **credentials never included**.
-
-<Frame caption="Share as a Template: a link to a copy of your agent — no credentials included.">
-  <img src="/images/template-share-popover.png" alt="The Share popover on an agent offering Share as a Template with a Create Template button" />
-</Frame>
+On the agent, click **Share** and switch to the **Template** tab. Click **Create Template**. The template is a link to a copy of your agent, with no credentials included.
 
 </Step>
 <Step title="Choose the type">
 
-**Template** (people can clone, edit, and change anything) or **[Locked Template](/share/locked-templates)** (people can clone, but can't change the instructions — with placeholders for customizable fields).
+Pick **Template** or **Locked Template**.
 
-<Frame caption="Step 1: open Template or Locked Template.">
+<Frame caption="The Type step: Template or Locked Template.">
   <img src="/images/template-wizard-type.png" alt="The template wizard's type step asking how this should be shared, with Template and Locked Template options" />
 </Frame>
 
 </Step>
-<Step title="Name it & guide setup">
+<Step title="Mark the placeholders (locked templates only)">
 
-Name and description, plus a **setup prompt** that tells the AI how to walk each new user through setup — Dataleap generates all of it for you.
+For a locked template, the **Instructions** step lets you mark the parts of the instructions each person fills in, such as their region or their team's channel. Everything else stays fixed.
 
-<Frame caption="Step 2: name, description, and the auto-generated setup prompt.">
+</Step>
+<Step title="Describe it">
+
+On **About**, give the template a name and a description, and a setup prompt that tells Dataleap how to walk each new person through setup. Dataleap writes a first version of all three for you.
+
+<Frame caption="The About step: name, description, and the generated setup prompt.">
   <img src="/images/template-wizard-about.png" alt="The template wizard's about step with name, description, and a setup prompt being generated" />
 </Frame>
 
 </Step>
 <Step title="Publish">
 
-You get a **template link**, and you can additionally publish to your **workspace library** or into specific **team spaces**.
+On **Publishing**, you get the **Template Link**. Turn on **Publish to Library** to also show the template in your organization's template library, or in the libraries of specific teams.
 
-<Frame caption="Step 3: template link + publish to the library or team spaces.">
+<Frame caption="The Publishing step: the template link, and publishing to the library.">
   <img src="/images/template-wizard-publish.png" alt="The template wizard's publishing step showing the template link and a Publish to Library toggle with workspace and team options" />
 </Frame>
 
 </Step>
 </Steps>
 
-## Deploy from a template
+### Update a template
+
+A template stays linked to the agent it came from. When you change the agent, the agent page shows "Your template has unpublished changes". Click **Review**, then publish the update.
+
+For an open template, the update reaches only people who deploy it afterwards. Copies that already exist keep their state. For a locked template, see [Updates reach every copy](#updates-reach-every-copy).
+
+## Deploy a template
 
 <Steps>
-<Step title="Open the library">
+<Step title="Find the template">
 
-**Templates** in the sidebar — or the **Templates** tab of a team space.
-
-</Step>
-<Step title="Review the workflow">
-
-Each template shows what it does step by step, and which integrations it needs.
+Open **Templates** in the sidebar, or the **Templates** tab of a team. You can also open a template link someone sent you.
 
 </Step>
-<Step title="Clone it">
+<Step title="Review it">
 
-Click **Deploy** — you get your own clone, connect your own credentials, and you're running in minutes. From there, adapt it like any agent you built yourself.
+The template's page shows what it does.
+
+</Step>
+<Step title="Deploy">
+
+Click **Deploy the agent**. Dataleap opens a new agent and walks you through setup in its chat, including connecting your own accounts. From there, the agent is yours: refine it like any agent you built yourself.
 
 </Step>
 </Steps>
 
-{/* TODO(simon): Screenshot der Template-Library (Sidebar > Templates oder Team-Space-Templates-Tab). */}
+{/* TODO(simon): Screenshot of the template library (sidebar > Templates or a team's Templates tab). */}
 
-## Good to know
+### What a copy includes
 
-- **Templates share the skeleton, never your data.** The creator's credentials and content are always stripped — each clone runs with its own connections and context.
-- **A template stays linked to its source agent.** Improve your agent, and the template shows *unpublished changes* — click **Update** to publish. Existing clones keep their state; new deploys get the update.
-- **Don't publish half-baked agents** — everyone clones the flaws too. Share proven workflows.
+- **The setup, never the data.** Credentials and content of the original are never included. Each copy runs with its own accounts.
+- **No app.** If the original agent has an [app](/apps/build-an-app), the copy doesn't. Ask the new agent to build one if you need it.
 
-<Card title="Watch: Templates (open and locked)" icon="clapperboard" href="/video-series/section-4#templates-open-and-locked" horizontal>
-  See both template types in action.
-</Card>
+## Locked templates
 
-<CardGroup cols={2}>
-  <Card title="Locked templates" icon="lock" href="/share/locked-templates">
-    Next: standardize one process at scale.
-  </Card>
-  <Card title="Your first agent" icon="sparkles" href="/build/your-first-agent">
-    Deployed a template? Refine it like any other agent.
-  </Card>
-</CardGroup>
+A locked template is how one owner standardizes a process for a whole group. Everyone deploys and runs it, but nobody can change the core logic. Only the fields marked as placeholders stay editable.
+
+### Updates reach every copy
+
+A locked template stays in the owner's hands after people deploy it. When the owner publishes an update, Dataleap brings every copy to the latest version. There's one central version, so copies don't drift apart.
+
+Copies of a locked template are managed agents. Their users can't share, duplicate, or restore them to an earlier version. The menu says "Managed agents cannot be shared", "Managed agents cannot be duplicated", or "Managed agents cannot be restored".
+
+### What stays yours in each copy
+
+The owner manages the instructions, the process, and the updates. Every copy runs with the access of the person who deployed it: their own accounts, channels, and data. Everyone works the same way, each with their own access.
+
+### When to lock
+
+| Lock it when | Keep it open when |
+|---|---|
+| Many people, or less experienced people, must run the identical process. | People need to adapt the instructions to their own work. |
+| Compliance or consistency matters. | The workflow is still changing. |
+
+<Warning>
+  Lock a template only once the workflow is proven. Everyone who deploys it inherits its flaws until you publish a fix.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Do people who deploy my template see my data?">
+    No. A template copies the setup, not your credentials or content. Each person connects their own accounts.
+  </Accordion>
+  <Accordion title="Can I share an agent instead of a template?">
+    Yes, if people should use your agent with its accounts. If they should run it with their own accounts, use a template. See [Share an Agent](/share/share-an-agent#choose-how-to-share).
+  </Accordion>
+</AccordionGroup>
 
 {/* Sources:
-   https://www.notion.so/39522bd1f6b681e89fb1ff11dfadc183
-   Dataleap Workshop 2 deck + transcripts; Simon's review (Jul 2026): split open/locked, share→steps flow */}
+   Workshop 2 deck; Simon's review (Jul 2026).
+   Re-read at tahoe main 9f6eaadc4 (2026-11-30): share-agent-content.tsx, share-agent-template-section.tsx, template-builder-steps.ts, publishing-settings-panel.tsx, agent-notification-banner.tsx, example-detail.tsx, agent-action-dropdown.tsx, linked_clone_update.go, ADRs 0072 and 0118. */}

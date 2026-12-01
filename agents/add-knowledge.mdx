@@ -1,0 +1,56 @@
+---
+title: "Add Knowledge"
+description: "Knowledge is the set of reference files you upload for an agent to read while it works."
+---
+
+Knowledge gives an agent context. Upload the documents it should work from, such as playbooks, policies, product notes, or price lists. The agent searches them during its runs with the built-in **Knowledge Base** tool.
+
+<Note>
+  You need **Can edit** or more on the agent to open its knowledge.
+</Note>
+
+## Upload files
+
+<Steps>
+  <Step title="Open the agent's storage">
+    Open the agent, click **Workflow** in the top right, and select the **Storage** tab. Then open **Knowledge**.
+  </Step>
+  <Step title="Add your files">
+    Drag files onto the upload area, or click **Browse files**.
+  </Step>
+  <Step title="Wait for processing">
+    Each file shows "Processing document..." while Dataleap prepares it. When it's done, it appears in the agent's document list.
+  </Step>
+</Steps>
+
+## Supported files
+
+| Type | Extension |
+|---|---|
+| PDF | `.pdf` |
+| Plain text | `.txt` |
+| Microsoft Word | `.docx` |
+| Microsoft PowerPoint | `.pptx` |
+| Microsoft Excel | `.xlsx` |
+| Markdown | `.md` |
+| CSV | `.csv` |
+| HTML | `.html` |
+
+Each file can be up to 50 MB. Archives (`.zip`) aren't supported in Knowledge.
+
+<Tip>
+  For a file that's too big to upload, connect the app where it already lives, such as SharePoint or OneDrive, and let the agent read it there. See [Integrations](/agents/integrations).
+</Tip>
+
+## Manage uploaded files
+
+The document list shows every file attached to the agent. Open a file's menu to **Download** it or **Delete** it.
+
+Keep knowledge current. An outdated file leads to outdated answers or actions.
+
+<Note>
+  Knowledge and [skills](/agents/skills) are different. Knowledge gives one agent facts and documents to read. A skill is a reusable procedure that many agents can follow. If you upload the same "how we do X" document to several agents, make it a skill.
+</Note>
+
+{/* Sources: build/add-knowledge.mdx, re-read at tahoe 9f6eaadc4.
+   File types: frontend/src/routes/(app)/agents/$id/-components/knowledge/knowledge-dropzone.tsx:51-72; size: frontend/src/constants/upload.ts:3. */}

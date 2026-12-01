@@ -1,0 +1,69 @@
+---
+title: "Versioning"
+description: "Every change you make to an agent in the setup chat saves a version that you can restore later."
+---
+
+Each message you send in the setup chat that changes the agent saves a version of its setup. When a change doesn't work out, restore an earlier version instead of undoing the change by hand.
+
+## Restore a version
+
+You can restore from two places. Both open the same **Restore this version?** dialog.
+
+<Tabs>
+  <Tab title="In the chat">
+    Every message in the setup chat has a **Restore to this version** link. It brings the agent back to the state it was in before that message.
+
+    <Frame caption="Restore to this version, right where the change happened.">
+      <img src="/images/versioning-restore-chat.png" alt="The agent chat with Restore to this version links under each message" />
+    </Frame>
+  </Tab>
+  <Tab title="In the Versions tab">
+    Open the agent's **Versions** tab. It lists each version with its time, who made the change, and the message that made it. Open a version's menu and click **Restore to this version**.
+
+    <Frame caption="The Versions tab: the agent's history, restorable at any point.">
+      <img src="/images/versioning-versions-tab.png" alt="The Versions tab showing the version history of an agent with restore options" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+Click **Restore version** to confirm. Dataleap shows **Version restored** when it's done, and puts the message you sent at that point back into the chat box, so you can edit it and try again.
+
+## What a restore changes
+
+| Part of the agent | After a restore |
+|---|---|
+| The agent's setup and the files in version history | Back to the restored version |
+| Later messages in the setup chat | Permanently deleted |
+| Run outputs and files not in version history | Unchanged |
+| Database tables and saved records | Unchanged |
+| The agent's app | Unchanged. Apps have their own versions; see [Update an App](/apps/update-an-app) |
+
+If the restore deletes files, the dialog lists them before you confirm.
+
+<Warning>
+  Messages after the restored version are deleted for good. Copy anything you still need from them first.
+</Warning>
+
+## When runs changed the agent's scripts
+
+A run can change the agent's scripts. The **Versions** tab then shows a **Current version** row with the runs' changes on top of the last **Setup version**. To undo what the runs changed, click **Restore setup version** in the run's details, or **Restore to this version** on the **Setup version** row.
+
+The **Restore the setup version?** dialog undoes the scripts the runs changed. Instructions, the setup chat, and data files stay as they are, and no messages are deleted. If a run is still going, the button reads **Restore after run finishes**, and the restore happens once that run ends.
+
+## Versions you can't restore
+
+- Some older versions show "This version's files can't be restored." Their restore option is turned off.
+- Agents created from a [locked template](/share/templates) are managed by the template's creator. Their versions can't be viewed or restored.
+
+## Try a change safely
+
+Your current setup is always a version you can return to. Make the change in the setup chat, let the agent run, and compare the results with what it did before. If the change doesn't help, restore the previous version and try a different approach.
+
+<AccordionGroup>
+  <Accordion title="Does restoring undo what the agent saved in its database?">
+    No. Database tables and saved records stay as they are. Ask the agent in chat to change or remove data if you need to.
+  </Accordion>
+  <Accordion title="Can I restore a version and keep the later messages?">
+    No. Restoring a version from the setup chat deletes the later messages. Restoring the setup version after runs changed scripts is the one restore that deletes no messages.
+  </Accordion>
+</AccordionGroup>

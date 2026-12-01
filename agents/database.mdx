@@ -1,0 +1,82 @@
+---
+title: "Database"
+description: "Every agent has its own database, where it keeps the data it saves from one run to the next."
+---
+
+Every agent has a database of its own. When the agent saves something there, it's still there on the next run, hours or weeks later. That lets an agent add up totals over time, remember what it already handled, and build on its own earlier work.
+
+There is nothing to set up. Ask the agent to keep track of something, and it saves it.
+
+<Note>
+  You need **Can edit** or more on the agent to open its database. **Can use** isn't enough.
+</Note>
+
+<Frame caption="One database per agent, carried from one run to the next.">
+  <img className="block dark:hidden" src="/images/agent-database-light.svg" alt="Diagram: three runs of the same agent all write into one database that belongs to that agent, and a person opens that database in a read-only viewer" />
+  <img className="hidden dark:block" src="/images/agent-database-dark.svg" alt="Diagram: three runs of the same agent all write into one database that belongs to that agent, and a person opens that database in a read-only viewer" />
+</Frame>
+
+## Database and knowledge
+
+| | What it holds | Who puts it there |
+|---|---|---|
+| **Knowledge** | Reference files for the agent to read | You |
+| **Database** | Rows the agent writes as it works | The agent |
+
+[Knowledge](/agents/add-knowledge) is what you give the agent to read. The database is what the agent writes down for itself.
+
+## Ask the agent to keep something
+
+Say what to remember and why. The agent works out the tables it needs.
+
+| You want to | Ask the agent |
+|---|---|
+| Never handle the same item twice | "Keep a record of every invoice you process, so you never process the same one twice." |
+| Follow a number over time | "Save the weekly totals you report, so you can show me the trend later." |
+| Remember who you've already reached | "Remember which candidates you've already contacted, and when." |
+| Compare against earlier runs | "Compare this week's totals with the last four weeks you saved." |
+| See what's stored | "What have you saved so far? List your tables and what each one holds." |
+| Fix a wrong entry | "Remove the duplicate entry for invoice 1042 from your records." |
+| Start fresh | "Clear the weekly totals and start tracking again from today." |
+
+## Open the data
+
+Open the agent, click **Workflow** in the top right, and select the **Storage** tab. **Database** lists the agent's tables under **Tables**. Pick a table to read its rows. Use **Refresh** to load the latest data.
+
+If the agent hasn't saved anything yet, you see "Database keeps the data your agent saves, like the leads or records it tracks." Click **Ask the agent to store data** to start in the chat.
+
+Click **Open full view** to open the database on its own page. There you can sort by any column, search every row of a table, and page through with **Previous** and **Next**. The search covers the whole table, not just the page you see.
+
+<Frame caption="A table open in the full view.">
+  <img src="/images/agent-database-view.png" alt="The read-only database viewer with a table open" />
+</Frame>
+
+The viewer is **Read only**. You can read, sort, search, and download, but not add, edit, or delete rows. To correct or clear data, ask the agent.
+
+## Export a table
+
+Click **Export**, then choose **Export as CSV** or **Export as Excel**. If a search is active, you get only the matching rows, in the order shown. One export is capped at 32 MiB. For a very large table, choose CSV, the smaller format.
+
+## Protect rows
+
+A table can be **Protected**, so that each person sees only the rows meant for them. This matters most for an [app](/apps/build-an-app) that many people use, or for an agent shared with **Can use**. Ask the agent in its chat, for example: *"Make sure each person who opens the app sees only their own requests."*
+
+A protected table shows a **Protected** badge and a plain sentence about who sees which rows. Hover **Policies** to see the rules themselves. **Not in effect** means the table has rules, but its protection is off, so everyone sees every row.
+
+The agent's setup chat and its triggered runs always read every row.
+
+## Before you rely on it
+
+| If you | What happens to the data |
+|---|---|
+| Restore an earlier version of the agent | Nothing. Restoring covers the agent's setup and files. The database isn't rolled back. |
+| Copy the agent, or use it as a template | The new agent starts with an empty database. No data and no row rules are copied. |
+| Archive the agent | The database closes right away, and nobody can open it. |
+
+<Warning>
+  An archived agent's database is deleted 10 days after you archive it. Un-archiving after that doesn't bring the data back. Export anything you want to keep first.
+</Warning>
+
+{/* Sources: build/agent-database.mdx, re-read at tahoe 9f6eaadc4.
+   Storage tab: frontend/src/routes/(app)/agents/$id/-components/storage/storage-section.tsx; empty state: database/database-section.tsx:252-258;
+   Protected: frontend/src/components/database-viewer/database-protection.tsx; ADR 0115. */}

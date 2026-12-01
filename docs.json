@@ -29,58 +29,54 @@
             "group": "Introduction",
             "pages": [
               "index",
-              "introduction/overview",
-              "introduction/what-is-dataleap",
+              "introduction/philosophy",
               "introduction/getting-started"
             ]
           },
           {
-            "group": "Build your own agent",
+            "group": "Agents",
             "pages": [
-              "build/overview",
-              "build/your-first-agent",
-              "build/shape-agent-behavior",
-              "build/connect-your-tools",
-              "build/add-knowledge",
-              "build/agent-database",
-              "build/triggers",
-              "build/check-your-runs",
-              "build/versioning"
+              "agents/your-first-agent",
+              "agents/integrations",
+              "agents/add-knowledge",
+              "agents/database",
+              "agents/skills",
+              "agents/triggers",
+              "agents/runs",
+              "agents/deterministic-workflows",
+              "agents/models-and-cost",
+              "agents/versioning",
+              "agents/agent-to-agent",
+              "agents/budgets"
             ]
           },
           {
-            "group": "Scale your craft",
+            "group": "Sharing",
             "pages": [
-              "scale/overview",
-              "scale/apps",
-              "scale/dashboards",
-              "scale/sub-agents-and-intelligence-levels",
-              "scale/agent-to-agent-communication",
-              "scale/skills",
-              "scale/programmatic-tool-calling"
-            ]
-          },
-          {
-            "group": "Sharing is Caring",
-            "pages": [
-              "share/overview",
-              "share/team-spaces",
-              "share/connected-accounts",
               "share/share-an-agent",
-              "share/templates",
-              "share/locked-templates",
-              "share/when-to-share-what",
-              "share/hand-over-agents"
+              "share/teams",
+              "share/templates"
             ]
           },
           {
-            "group": "Video Series",
+            "group": "Apps",
             "pages": [
-              "video-series/overview",
-              "video-series/section-1",
-              "video-series/section-2",
-              "video-series/section-3",
-              "video-series/section-4"
+              "apps/build-an-app",
+              "apps/update-an-app",
+              "apps/share-an-app"
+            ]
+          },
+          {
+            "group": "MCP",
+            "pages": [
+              "mcp/connect-your-ai-client",
+              "mcp/use-mcp-servers"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting"
             ]
           },
           {
@@ -153,19 +149,19 @@
     },
     {
       "source": "/create-your-first-agent",
-      "destination": "/build/your-first-agent"
+      "destination": "/agents/your-first-agent"
     },
     {
       "source": "/shape-agent-behavior",
-      "destination": "/build/shape-agent-behavior"
+      "destination": "/agents/your-first-agent"
     },
     {
       "source": "/connect-apps",
-      "destination": "/build/connect-your-tools"
+      "destination": "/agents/integrations"
     },
     {
       "source": "/add-knowledge",
-      "destination": "/build/add-knowledge"
+      "destination": "/agents/add-knowledge"
     },
     {
       "source": "/use-templates",
@@ -173,10 +169,126 @@
     },
     {
       "source": "/usage-and-runs",
-      "destination": "/admin/credits-and-usage"
+      "destination": "/agents/budgets"
     },
     {
       "source": "/share/use-only",
+      "destination": "/share/share-an-agent"
+    },
+    {
+      "source": "/introduction/overview",
+      "destination": "/introduction/philosophy"
+    },
+    {
+      "source": "/introduction/what-is-dataleap",
+      "destination": "/introduction/philosophy"
+    },
+    {
+      "source": "/build/overview",
+      "destination": "/agents/your-first-agent"
+    },
+    {
+      "source": "/build/your-first-agent",
+      "destination": "/agents/your-first-agent"
+    },
+    {
+      "source": "/build/shape-agent-behavior",
+      "destination": "/agents/your-first-agent"
+    },
+    {
+      "source": "/build/connect-your-tools",
+      "destination": "/agents/integrations"
+    },
+    {
+      "source": "/build/add-knowledge",
+      "destination": "/agents/add-knowledge"
+    },
+    {
+      "source": "/build/agent-database",
+      "destination": "/agents/database"
+    },
+    {
+      "source": "/build/triggers",
+      "destination": "/agents/triggers"
+    },
+    {
+      "source": "/build/check-your-runs",
+      "destination": "/agents/runs"
+    },
+    {
+      "source": "/build/versioning",
+      "destination": "/agents/versioning"
+    },
+    {
+      "source": "/scale/overview",
+      "destination": "/agents/models-and-cost"
+    },
+    {
+      "source": "/scale/apps",
+      "destination": "/apps/build-an-app"
+    },
+    {
+      "source": "/scale/dashboards",
+      "destination": "/apps/build-an-app"
+    },
+    {
+      "source": "/scale/sub-agents-and-intelligence-levels",
+      "destination": "/agents/models-and-cost"
+    },
+    {
+      "source": "/scale/agent-to-agent-communication",
+      "destination": "/agents/agent-to-agent"
+    },
+    {
+      "source": "/scale/skills",
+      "destination": "/agents/skills"
+    },
+    {
+      "source": "/scale/programmatic-tool-calling",
+      "destination": "/agents/deterministic-workflows"
+    },
+    {
+      "source": "/share/overview",
+      "destination": "/share/share-an-agent"
+    },
+    {
+      "source": "/share/team-spaces",
+      "destination": "/share/teams"
+    },
+    {
+      "source": "/share/connected-accounts",
+      "destination": "/agents/integrations"
+    },
+    {
+      "source": "/share/locked-templates",
+      "destination": "/share/templates"
+    },
+    {
+      "source": "/share/when-to-share-what",
+      "destination": "/share/share-an-agent"
+    },
+    {
+      "source": "/share/hand-over-agents",
+      "destination": "/share/share-an-agent"
+    },
+    {
+      "source": "/video-series/overview",
+      "destination": "/introduction/philosophy"
+    },
+    {
+      "source": "/video-series/section-1",
+      "destination": "/introduction/philosophy"
+    },
+    {
+      "source": "/video-series/section-2",
+      "destination": "/agents/your-first-agent"
+    },
+    {
+      "source": "/video-series/section-3",
+      "destination": "/agents/models-and-cost"
+    },
+    {
+      "source": "/video-series/section-4",
       "destination": "/share/share-an-agent"
     }
   ],
