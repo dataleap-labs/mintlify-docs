@@ -13,7 +13,7 @@
   },
   "fonts": {
     "heading": {
-      "family": "Inter Tight"
+      "family": "Inter"
     },
     "body": {
       "family": "Inter"
@@ -21,119 +21,164 @@
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "groups": [
+    "tabs": [
       {
-        "group": "Introduction",
-        "pages": [
-          "index",
-          "introduction/overview",
-          "introduction/what-is-dataleap",
-          "introduction/getting-started"
+        "tab": "User",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "index",
+              "introduction/overview",
+              "introduction/what-is-dataleap",
+              "introduction/getting-started"
+            ]
+          },
+          {
+            "group": "Build your own agent",
+            "pages": [
+              "build/overview",
+              "build/your-first-agent",
+              "build/shape-agent-behavior",
+              "build/connect-your-tools",
+              "build/add-knowledge",
+              "build/agent-database",
+              "build/triggers",
+              "build/check-your-runs",
+              "build/versioning"
+            ]
+          },
+          {
+            "group": "Scale your craft",
+            "pages": [
+              "scale/overview",
+              "scale/apps",
+              "scale/dashboards",
+              "scale/sub-agents-and-intelligence-levels",
+              "scale/agent-to-agent-communication",
+              "scale/skills",
+              "scale/programmatic-tool-calling"
+            ]
+          },
+          {
+            "group": "Sharing is Caring",
+            "pages": [
+              "share/overview",
+              "share/team-spaces",
+              "share/connected-accounts",
+              "share/share-an-agent",
+              "share/templates",
+              "share/locked-templates",
+              "share/when-to-share-what",
+              "share/hand-over-agents"
+            ]
+          },
+          {
+            "group": "Video Series",
+            "pages": [
+              "video-series/overview",
+              "video-series/section-1",
+              "video-series/section-2",
+              "video-series/section-3",
+              "video-series/section-4"
+            ]
+          },
+          {
+            "group": "FAQ",
+            "pages": [
+              "faq"
+            ]
+          }
         ]
       },
       {
-        "group": "Build your own agent",
-        "pages": [
-          "build/overview",
-          "build/your-first-agent",
-          "build/shape-agent-behavior",
-          "build/connect-your-tools",
-          "build/add-knowledge",
-          "build/agent-database",
-          "build/triggers",
-          "build/check-your-runs",
-          "build/versioning"
+        "tab": "Developer",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "developer/overview"
+            ]
+          }
         ]
       },
       {
-        "group": "Scale your craft",
-        "pages": [
-          "scale/overview",
-          "scale/apps",
-          "scale/dashboards",
-          "scale/sub-agents-and-intelligence-levels",
-          "scale/agent-to-agent-communication",
-          "scale/skills",
-          "scale/programmatic-tool-calling"
-        ]
-      },
-      {
-        "group": "Sharing is Caring",
-        "pages": [
-          "share/overview",
-          "share/team-spaces",
-          "share/connected-accounts",
-          "share/share-an-agent",
-          "share/templates",
-          "share/locked-templates",
-          "share/when-to-share-what",
-          "share/hand-over-agents"
-        ]
-      },
-      {
-        "group": "Admin",
-        "pages": [
-          "admin/overview",
-          "admin/users-and-roles",
-          "admin/credits-and-usage",
-          "admin/models",
-          "admin/connected-apps-management",
-          "admin/slack-apps"
-        ]
-      },
-      {
-        "group": "Video Series",
-        "pages": [
-          "video-series/overview",
-          "video-series/section-1",
-          "video-series/section-2",
-          "video-series/section-3",
-          "video-series/section-4"
-        ]
-      },
-      {
-        "group": "FAQ",
-        "pages": [
-          "faq"
+        "tab": "Admin",
+        "groups": [
+          {
+            "group": "Admin",
+            "pages": [
+              "admin/overview",
+              "admin/users-and-roles",
+              "admin/credits-and-usage",
+              "admin/models",
+              "admin/connected-apps-management",
+              "admin/slack-apps"
+            ]
+          }
         ]
       }
     ],
     "global": {
       "anchors": [
         {
-          "anchor": "Website",
-          "href": "https://dataleap.ai",
-          "icon": "globe"
+          "anchor": "Changelog",
+          "icon": "newspaper",
+          "href": "/changelog"
+        },
+        {
+          "anchor": "Status",
+          "icon": "signal-bars",
+          "href": "https://status.dataleap.ai"
         }
       ]
     }
   },
   "logo": {
-    "light": "/logo.svg",
-    "dark": "/logo.svg"
+    "light": "/logo-light.svg",
+    "dark": "/logo-dark.svg",
+    "href": "/"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Website",
-        "href": "https://dataleap.ai"
-      }
-    ],
     "primary": {
       "type": "button",
-      "label": "Open app",
+      "label": "Back to app",
       "href": "https://app.dataleap.ai"
     }
   },
   "redirects": [
-    { "source": "/getting-started", "destination": "/introduction/getting-started" },
-    { "source": "/create-your-first-agent", "destination": "/build/your-first-agent" },
-    { "source": "/shape-agent-behavior", "destination": "/build/shape-agent-behavior" },
-    { "source": "/connect-apps", "destination": "/build/connect-your-tools" },
-    { "source": "/add-knowledge", "destination": "/build/add-knowledge" },
-    { "source": "/use-templates", "destination": "/share/templates" },
-    { "source": "/usage-and-runs", "destination": "/admin/credits-and-usage" },
-    { "source": "/share/use-only", "destination": "/share/share-an-agent" }
+    {
+      "source": "/getting-started",
+      "destination": "/introduction/getting-started"
+    },
+    {
+      "source": "/create-your-first-agent",
+      "destination": "/build/your-first-agent"
+    },
+    {
+      "source": "/shape-agent-behavior",
+      "destination": "/build/shape-agent-behavior"
+    },
+    {
+      "source": "/connect-apps",
+      "destination": "/build/connect-your-tools"
+    },
+    {
+      "source": "/add-knowledge",
+      "destination": "/build/add-knowledge"
+    },
+    {
+      "source": "/use-templates",
+      "destination": "/share/templates"
+    },
+    {
+      "source": "/usage-and-runs",
+      "destination": "/admin/credits-and-usage"
+    },
+    {
+      "source": "/share/use-only",
+      "destination": "/share/share-an-agent"
+    }
   ],
   "contextual": {
     "options": [

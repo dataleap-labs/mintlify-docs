@@ -11,12 +11,16 @@ This file adds the working context from the docs rebuild (July 2026).
 - Ch4 decisions: templates split into `share/templates.mdx` (open) + `share/locked-templates.mdx`; NO "sharing by copying" anti-pattern anywhere; no trigger-copy warning on team-spaces (canonical stays on triggers page); team-spaces kept short and purpose-first.
 - Chapter overview pages list ONLY their own chapter's pages (no cross-chapter cards); cards are title + one sentence, no bullets.
 - Admin chapter reflects the real admin panel (app.dataleap.ai/admin): Organization (org-wide system prompt), Members/Teams, Budgets (hard weekly caps, user→team→org-default resolution), Analytics (per-agent list with AI summaries), Integrations & Permissions (tool-level allow/deny), Tool Requests, Integration Activity, MCP servers. (Renamed from Apps & Permissions / App Activity in Oct 2026.)
-- Chat upload limit is 5 MB (FAQ); Knowledge panel limit 10 MB (add-knowledge).
+- Upload limit is 50 MB for both a chat attachment and a Knowledge document (FAQ + add-knowledge, Aug 2026).
 
 ## Structure & storyline
 
 Chapters are numbered and mirror the video series, plus Admin:
 Ch1 `introduction/` → Ch2 `build/` → Ch3 `scale/` → Ch4 `share/` → Ch5 `admin/`, then `video-series/` and `faq.mdx` (FAQ is deliberately LAST, own nav group).
+
+Navigation has three tabs (Nov 2026, modeled on Langdock's docs layout): **User** (Ch1–4, video series, FAQ), **Developer** (`developer/`: MCP server with personal MCP keys, Dataleap API with admin API Keys), **Admin** (Ch5). Sidebar anchors above the groups: **Changelog** (`changelog.mdx`, our own page) and **Status** (https://status.dataleap.ai). No language switcher, no Support link. Navbar = search + one **Back to app** button. Logo = the app's wordmark (`logo-light.svg`/`logo-dark.svg`, copied from the app's `frontend/public/logo-with-text.svg`).
+
+Changelog: one `<Update>` per month, newest first, `### Title` + 1–2 sentences + a link to the docs page per change; tags from a small fixed set (Agents, Apps, Sharing, Integrations, Admin, Runs, Skills, Models, Developer). Date a change by when every org got it (flag removal), not first merge. Add a month's entries when you document its features.
 Chapter overview pages are titled "Chapter N: <Name>" with NO sidebarTitle — Mintlify's prev/next pagination uses that title, so chapter transitions are explicit. Old flat URLs redirect via `docs.json`.
 
 ## Voice & product truths (from Simon's reviews — do not regress)
@@ -44,4 +48,3 @@ Chapter overview pages are titled "Chapter N: <Name>" with NO sidebarTitle — M
 ## Open items
 
 - One screenshot TODO: the template library (sidebar > Templates or a team space's Templates tab) for the deploy section on share/templates.
-- Confirm the Knowledge panel upload limit (docs say 10 MB; chat is confirmed 5 MB).
