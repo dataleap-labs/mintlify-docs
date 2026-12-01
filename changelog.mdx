@@ -1,0 +1,179 @@
+---
+title: "Changelog"
+description: "What's new in Dataleap, month by month."
+rss: true
+---
+
+New features and changes in Dataleap, newest first. Most entries link to the page that explains the change in full.
+
+<Update label="November 2026" description="Agent owners, General access for team agents, and Team and Personal accounts" tags={["Sharing", "Integrations", "Apps", "Runs", "Admin", "Developer"]}>
+
+### Owner role for team agents
+
+Each team agent can now have one owner, shown on its card, in its header, and in the **Share** dialog. The owner gets the agent's alerts, and anyone with **Can manage** can hand ownership to someone else with **Make owner**. See [Share an agent](/share/share-an-agent).
+
+### General access for team agents
+
+In the **Share** dialog, **General access** sets what the owning team gets: **Can edit**, **Can use**, or **Can ask for access**. Choose **People invited to this agent** to hide the agent from everyone else in the team. The dialog also groups people by role, and access requests now have a panel of their own. See [Share an agent](/share/share-an-agent).
+
+### Team accounts and Personal accounts
+
+When you connect an account for a team, you choose under **Who can use it?** between a **Team account** that any team agent can use and your own **Personal account**. For a Personal account, you approve the tools each agent asks for, and you can see every agent that uses it. You can also turn a Team account that's signed in as you into your Personal account. See [Who can use your connected accounts](/share/connected-accounts).
+
+### Apps for every organization
+
+Every organization can now ask an agent to build an app, a web app with its own address on the agent's **App** tab. You can share an app with people outside your organization, who confirm their email address to open it. Turn on **Request edits** to point at part of the app and tell the agent what to change. An app can also show each person their own view. See [Build an app](/scale/apps).
+
+### Activity, Home, and a new sidebar
+
+The sidebar has a new layout, with a new **Activity** page. Its **Runs** tab shows how every agent you edit or manage is doing. Click **Fix error** to open a failing agent's chat with a message about the failure, ready to send. The **Cost** tab shows your own usage. **Home** now tells you when an agent had a failed run. See [Check your runs](/build/check-your-runs).
+
+### Connect AI clients with an MCP key
+
+Create a personal **MCP key** in **Settings** > **MCP** to work in Dataleap from AI clients such as Claude Code or Cursor. The key acts as you, with the same access you have in the app. See the [Developer overview](/developer/overview).
+
+### Skip quiet runs with an Entry command
+
+A triggered run can now start with a short script that checks whether there's anything to do and ends the run if there isn't. A run that ends this way uses no credits, except for paid tool calls the script makes. The agent offers an Entry command when one fits, or you can ask for one in the chat. See [Triggers](/build/triggers).
+
+### Correct a run's status
+
+With **Can edit**, you can change a finished run's status with **Change** and say why. Later runs of the agent in the same situation get the status you chose. See [Check your runs](/build/check-your-runs).
+
+### Agent Impact
+
+Every organization can now record what an agent saves on its **Impact** tab: the process it replaces and what each run is worth, in money or time. Dataleap multiplies that by the agent's successful runs and shows the total next to its cost, on the agent's **Usage** tab, in **Activity**, and in the admin **Analytics** page.
+
+### Organization roles and custom roles
+
+On Enterprise plans, members can be an **Owner**, **Admin**, **Finance admin**, **Security reviewer**, or **Member**. Owners can also create custom roles on the **Roles** page, and one member can hold several roles. See [Users, teams & organization](/admin/users-and-roles).
+
+### New integrations
+
+Connect Meta Marketing, Salesloft, Google Cloud Logging, Phrase TMS, Atlar, and Zip. Admins can now install the Dataleap app for Microsoft Teams from the Teams Store. See [Connect, use, and disconnect integrations](/build/connect-your-tools).
+
+</Update>
+
+<Update label="October 2026" description="Can use, Can edit, and Can manage, and moving agents into teams" tags={["Sharing", "Integrations", "Runs", "Admin", "Models"]}>
+
+### New roles for sharing an agent
+
+Share an agent with people or teams as **Can use**, **Can edit**, or **Can manage**. Anyone with a link to an agent can ask for access, and the people who manage it can approve the request from the email they get. See [Share an agent](/share/share-an-agent).
+
+### Can use opens the full agent page
+
+People with **Can use** now open the same agent page as builders, with one ongoing chat each. They can read the agent's instructions, triggers, and tools, but can't change them. See [Share an agent](/share/share-an-agent).
+
+### Move agents between your personal space and a team
+
+**Move to team** and **Move to personal** move an agent with its chat history, files, and database. Before you confirm, you see what comes along, what needs fixing, and who loses access. These replace **Copy to team**. You can also add your own account to more than one team. See [Team spaces & team agents](/share/team-spaces).
+
+### Team budgets and an organization spending limit
+
+On Enterprise plans, a new team's agents can run once an admin approves the team's budget. Admins can also set an **Organization spending limit** on the **Budgets** page, a weekly cap on the organization's total spend. See [Credits & usage](/admin/credits-and-usage).
+
+### Connected Apps is now Integrations
+
+**Settings** > **Integrations** replaces Connected Apps. In the admin panel, look for **Integrations & Permissions** and **Integration Activity**. See [Connect, use, and disconnect integrations](/build/connect-your-tools).
+
+### Run statuses you can trust
+
+After each run, Dataleap checks how it went instead of relying on the agent's own report. A run shows **Success**, **Degraded**, or **Failed**, with a short reason when something went wrong. It shows **Completed** while the check is still running or if the check fails. See [Check your runs](/build/check-your-runs).
+
+### Knowledge and the database in one tab
+
+The agent's side panel now shows its database and its knowledge files in one tab, with **Database** and **Knowledge** inside. The tab is now called **Storage**. See [Database](/build/agent-database).
+
+### Attach any file type in chat
+
+Chat attachments now accept any file type, such as JSON exports or Python files, up to 50 MB each. See the [FAQ](/faq).
+
+### Always use Dataleap's recommended models
+
+Admins can turn on **Always use Dataleap's recommended models** on the **Models** page. **Basic**, **Pro**, and **Expert** then always use the model and **Reasoning Level** Dataleap recommends. See [Models](/admin/models).
+
+### New integrations
+
+Connect Pipedrive, Braze, Bitly, Lattice, Clay, PandaDoc, Zoho CRM, Workday, Candis, and Metaview. Outlook gets a **New Email in Shared Mailbox** trigger. See [Connect, use, and disconnect integrations](/build/connect-your-tools).
+
+</Update>
+
+<Update label="September 2026" description="A database for every agent, and typing while the agent works" tags={["Agents", "Skills", "Models", "Integrations", "Admin"]}>
+
+### A database for every agent
+
+Each new agent gets its own database for data it should keep between runs. Ask the agent to store something, then open a read-only view of the tables yourself, search them, and export them. See [Database](/build/agent-database).
+
+### Type while the agent is working
+
+You can send a message while the agent is still working. It either steers the current work or waits in a queue until the agent is done. See [Your first agent](/build/your-first-agent).
+
+### Import and export skills
+
+Import a skill from a `.md`, `.zip`, or `.skill` file, including skills exported from other platforms, and export your own. Skills can carry bundled files alongside their instructions. A skill you create through a team agent is now shared with that team. See [Skills](/scale/skills).
+
+### Dashboards keep their link and can run an agent
+
+A dashboard keeps one link, and the people it's shared with, when the agent rebuilds it. You can also ask for a button on the dashboard that asks one of your agents to do some work, such as refreshing the report. See [Build a dashboard](/scale/dashboards).
+
+### Search everything
+
+Press **⌘K** to search your agents, skills, templates, teams, and pages from anywhere. A preview shows whether the result you found is the right one and whether it's working.
+
+### New agents run on Basic
+
+New agents now start their setup chat on **Pro** and run on **Basic**, the fastest and lowest-cost preset. Raise the preset only when your runs show you need to. See [Sub-agents & model tiers](/scale/sub-agents-and-intelligence-levels).
+
+### Notice before a model is retired
+
+When Dataleap retires a model, the model selector marks it **Retiring** and shows which model replaces it and when. On that date, agents move to the replacement on their own. Admins get an email and can pick a different replacement. See [Models](/admin/models).
+
+### Add your own APIs as integrations
+
+On Enterprise plans, admins can turn their organization's own HTTP API into agent tools from its OpenAPI spec, on the **Custom integrations** page. See [Integrations & permissions](/admin/connected-apps-management).
+
+### Add your own Slack app
+
+Admins can add a custom Slack app under **Admin** > **Slack**, so agents post with your own bot name, scopes, and credentials. See [Slack apps](/admin/slack-apps).
+
+### Export cost and usage with an API key
+
+On Enterprise plans, admins can create API keys that read your organization's cost and usage, for example to feed your own reports. See [Credits & usage](/admin/credits-and-usage).
+
+</Update>
+
+<Update label="August 2026" description="Agents can call other agents" tags={["Agents", "Models", "Admin", "Integrations"]}>
+
+### Agents can call other agents
+
+An agent can now find another agent you have access to, hand it a task, and use the result to keep going. Dataleap decides when this helps, so there's nothing to set up. See [Agent-to-agent communication](/scale/agent-to-agent-communication).
+
+### Pick a model and its Reasoning Level
+
+Besides **Basic**, **Pro**, and **Expert**, the model selector has **Customize**, where you pick a specific model and its **Reasoning Level**. See [Sub-agents & model tiers](/scale/sub-agents-and-intelligence-levels).
+
+### Models page for admins
+
+Admins choose which models members can use and which model powers each preset on the **Models** page in the admin panel. A preset change applies to new agents only, so existing agents keep running as before. See [Models](/admin/models).
+
+### More models
+
+New models include Claude Opus 5, Grok 4.6, and DeepSeek V4 Flash. Which ones you see depends on what your admin enables.
+
+### Upload files up to 50 MB
+
+Chat attachments and knowledge documents can now be up to 50 MB each. See [Add knowledge](/build/add-knowledge).
+
+### Billing page for admins
+
+On Enterprise plans, the new **Billing** page in the admin panel shows usage for each billing period against your contract. Admins also choose who gets the billing alert emails.
+
+### Agents turn off when their last trigger is removed
+
+When you remove an agent's last trigger, the agent turns off, so it doesn't sit enabled with nothing to start it. See [Triggers](/build/triggers).
+
+### New integrations
+
+Connect Leapsome, Chili Piper, ADONIS, Transporeon (Carrier), and Google Trends. See [Connect, use, and disconnect integrations](/build/connect-your-tools).
+
+</Update>
